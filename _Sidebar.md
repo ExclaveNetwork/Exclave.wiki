@@ -1,0 +1,15 @@
+[Home](https://github.com/dyhkwong/Exclave/wiki)
+---
+* [Configuration](https://github.com/dyhkwong/Exclave/wiki/Configuration)
+* [Group](https://github.com/dyhkwong/Exclave/wiki/Group)
+* [Route](https://github.com/dyhkwong/Exclave/wiki/Route)
+* [Settings](https://github.com/dyhkwong/Exclave/wiki/Settings)
+
+[主页](https://github.com/dyhkwong/Exclave/wiki)
+---
+* [配置](https://github.com/dyhkwong/Exclave/wiki/%E9%85%8D%E7%BD%AE)
+* [分组](https://github.com/dyhkwong/Exclave/wiki/%E5%88%86%E7%BB%84)
+* [路由](https://github.com/dyhkwong/Exclave/wiki/%E8%B7%AF%E7%94%B1)
+* [设置](https://github.com/dyhkwong/Exclave/wiki/%E8%AE%BE%E7%BD%AE)
+
+<!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->

@@ -1,0 +1,254 @@
+# Settings
+
+### Service mode
+
+- VPN: Use the proxy as a "pseudo-VPN" and take over the traffic globally through the [VPN service](https://developer.android.com/reference/android/net/VpnService) (TUN virtual interface) provided by the system.
+
+  - As a proxy rather than a VPN, it obviously only supports transport layer protocols TCP and UDP, and does not support other transport layer protocols or protocols on lower layers (e.g. ICMP in the network layer), unless you want to twistedly fork the existing proxy protocols to support carrying network layer traffic.
+
+  - ICMP Echo Replies and ICMPv6 Echo Replies are forged. gVisor TCP/IP stack [does not provide an approach](https://github.com/google/gvisor/issues/8657) to disable this behavior.
+
+- Proxy only: Only launch the proxy instance and do not take over the traffic.
+
+### TCP/IP stack
+
+Proxies like SOCKS or HTTP CONNECT operate at the transport layer, while most VPNs operate at the network layer. In order to use the proxy as a "pseudo-VPN", TCP/IP stack is required to proceed the  conversion between the network layer (IP packet) and the transport layer (TCP or UDP).
+
+- gVisor: Use the userspace TCP/IP stack implemented by [gVisor](https://github.com/google/gvisor) to proceed the conversion between the network layer and the transport layer.
+
+- System: Use the operating system's TCP/IP stack (through a trick called "[double NAT](https://github.com/MatsuriDayo/NekoBoxForAndroid/issues/122#issuecomment-1532803505)" by some) to proceed the conversion between the network layer and the transport layer. This approach does not have a precious name and the word "system" may be invented by Clash.
+
+### MTU
+
+[Maximum transmission unit](https://en.wikipedia.org/wiki/Maximum_transmission_unit). Defaults to 1500 in this software.
+
+- In practice, Clash and others use an MTU of 9000 only for a higher score in benchmarks. However, such a large MTU may lead to some network transmission issues.
+
+### Enable PCAP
+
+When using gVisor as the TCP/IP stack, enable its packet capture function and dump traffic. Dumped PCAP files help in network analysis and troubleshooting.
+
+### App traffic statistics
+
+App traffic statistics only applies to TUN under VPN mode. Many "Android" devices from China modified the permission of querying installed packages, you may need to manually grant it in system settings or other locations.
+
+### Root CA provider
+
+- System: Use system Root CA store. Read CA files in `/system/etc/security/cacerts` only. This is consistent with the behavior on Android of most TLS libraries. However, this is in fact a [bug](https://github.com/golang/go/issues/71258) of Go, not the expected behavior.
+
+- Mozilla: Use the Root CA store provided by Mozilla<sup>[[1]](https://www.ccadb.org/resources) [[2]](https://ccadb.my.salesforce-sites.com/mozilla/IncludedRootsPEMTxt?TrustBitsInclude=Websites)</sup>. It is useful for some devices which lack system updates and are unable to update Root CA store.
+
+- System and user: Until Go fixes the [bug](https://github.com/golang/go/issues/71258), correct its behavior of reading certificate store. If Go eventually fixes this, this option will get removed.
+
+  - Prefer system certificates in `/apex/com.android.conscrypt/cacerts` (path since Android 14), and fallback to `/system/etc/security/cacerts`
+  - Trust user-installed certificates in `/data/misc/user/[user id]/cacerts-added`
+  - Do not trust user-disabled system certificates in `/data/misc/user/[user id]/cacerts-removed`
+
+- Custom: Place a custom `root_store.certs` file (in PEM format) in `Android/data/[package name]/files` or import it as a route asset to use a custom root store.
+
+### IPv6 route
+
+Only set IPv4 address for VPN if disabled. Set both IPv4 address and IPv6 address for VPN if enabled.
+
+### Per-app VPN
+
+Exclude selected applications from VPN or include selected applications in VPN.
+
+In "proxy" mode, only the traffic from selected applications are proceed by VPN. In "bypass" mode, all traffic except for those from selected applications are proceed by VPN.
+
+- Many "Android" devices from China [modified](https://web.archive.org/web/20231109124337/https://www.taf.org.cn/upload/AssociationStandard/TTAF%20108-2022%20%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%BA%94%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%88%97%E8%A1%A8%E6%9D%83%E9%99%90%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) the the declare-only "query all packages" (`android.permission.QUERY_ALL_PACKAGES`) permission and break the normal behavior of software. You may need to manually grant the so-called "get installed apps" (or other similar names, `com.android.permission.GET_INSTALLED_APPS`) runtime permission in system settings or other locations.
+
+- Applications with no Internet permission are not shown. e.g. Gemini (com.google.android.apps.bard) does not have Internet permission and it connects to the Internet through the app named "Google" (com.google.android.googlequicksearchbox). You should search for "Google" rather than "Gemini".
+
+- Multi-user support: Android VpnService only applies to the current user. You need to install this application separately for each and every user that needs to use this application.
+
+- "Per-app VPN" is actually "per-UID VPN". Applications with the same UID (android:sharedUserId) share whether they are included or excluded from the VPN. Therefore, selecting one of these applications in the user interface will automatically select all others.
+
+### Allow apps to bypass VPN
+
+Allow applications to use system-provided methods such as `bindProcessToNetwork` to bypass VPN on their own.
+
+- Enable this if you want the attempt of bypassing VPN from FCM<sup>[[1]](https://web.archive.org/web/20250915064044/https://firebase.google.com/docs/cloud-messaging/concept-options#vpns) [[2]](https://firebase.google.com/docs/cloud-messaging/network-configuration#vpns)</sup> to take effect.
+
+### Bypass private addresses
+
+Exclude private addresses from VPN. Some LAN communication applications need this enabled to work. TUN route addresses are set to `0.0.0.0/0` and `::/0` if disabled.
+
+### Domain strategy
+
+See [V2Ray documentation](https://www.v2fly.org/en_US/config/routing.html#routingobject) "domainStrategy".
+
+It is for the distorting demand that enables traffic with a domain name destination able to match IP rules, yet uses the domain name as the destination address.
+
+- In the case of TUN, the destination address is always an IP address. If you don't use fake DNS or "override destination" or HTTP/SOCKS inbound, these options have almost no difference.
+
+### Enable sniffing
+
+`sniffing` in V2Ray. Sniff the domain name (from HTTP Host, TLS SNI and QUIC SNI) and protocol type of the traffic.
+
+It is for the distorting demand that enables traffic with an IP address destination able to match domain name rules.
+
+### Override destination
+
+Sniffed domain name from "enable sniffing" is used for route only if disabled. Sniffed domain name from "enable sniffing" is used as the destination address if enabled.
+
+It is for the distorting demand that enables traffic with an IP address destination able to match domain name rules, yet uses the sniffed domain name as the destination address.
+
+- Enable this only when you know about its side effects. These are some examples stop working with it enabled: Tor, Apple Push, MTProto.
+
+### Hijack DNS
+
+Hijack DNS queries not sent to TUN DNS address (e.g. `dig` in Termux) with DNS sniffer, so that they are handled by the internal DNS module.
+
+- Some false positives and false negatives are expected. This option is not enabled by default.
+
+- DNS queries sent to TUN DNS address are always handled by the internal DNS module.
+
+- This software complements V2Ray's built-in DNS module and make it able to handle non-A/AAAA DNS queries according to DNS rules. So-called "[nonIPQuery](https://xtls.github.io/config/outbounds/dns.html#outboundconfigurationobject)" is meaningless for this software.
+
+- This software complements V2Ray's built-in DNS module and make it able to return the correct TTL except for system DNS. So-called "[responseTtl](https://github.com/v2fly/v2ray-core/commit/c3be0e2622944c7708b68505e208ff3ca30c396f)" is meaningless for this software.
+
+### Resolve destination
+
+For proxied traffic, if the destination address is a domain name, resolve the domain name to an IP address as the destination address.
+
+- In the case of TUN, the destination address is always an IP address. If you don't use fake DNS or "override destination" or HTTP/SOCKS inbound, this option takes almost no effect. Enable fake DNS If you must make it work.
+
+- Do not report "Prefer IPv4/6 not working" like [SagerNet/sing-box#932](https://github.com/SagerNet/sing-box/issues/932) and those linked duplicate issues.
+
+- You may not want the server receives UDP traffic with a domain name as the destination address, because the NAT mapping behavior of UDP traffic with a domain name as the destination address is nearly impossible to handle correctly.
+
+### Resolve destination (direct)
+
+For direct traffic, if the destination address is a domain name, resolve the domain name to an IP address as the destination address.
+
+If disabled, the operating system resolves the domain name to IP address through upstream interface DNS address.
+
+- In the case of TUN, the destination address is always an IP address. If you don't use fake DNS or "override destination" or HTTP/SOCKS inbound, this option takes almost no effect. Enable fake DNS If you must make it work.
+
+- Do not report "Prefer IPv4/6 not working" like [SagerNet/sing-box#932](https://github.com/SagerNet/sing-box/issues/932) and those linked duplicate issues.
+
+### Resolve destination (server address)
+
+If the server address is a domain name, resolve the domain name to an IP address and establish connection to the IP address.
+
+If disabled, the operating system resolves the domain name to IP address through upstream interface DNS address.
+
+### Connection test URL
+
+URL to test proxies connectivity. Set it to an HTTPS URL to prevent "airports" from hijacking traffic and spoof the latency.
+
+- Some other software use HTTP RTT or other values as test results to pleasure the eyeballs of users, which does not reflect the actual experience.
+
+### Enable TLS Client Hello fragmentation
+
+Apply TLS record fragmentation or TCP Segmentation or both to TLS Client Hello. It may help circumvent SNI censorship in some regions. This is only applicable to protocols that core supports, and not applicable to plugins.
+
+- Around 2023 to 2025, it was reported<sup>[[1]](https://gfw.report/publications/sp25/zh/) [[2]](https://upb-syssec.github.io/blog/2023/record-fragmentation/)</sup> exempted from SNI censorship in certain regions, but it also creates extremely obvious characteristics. Use it only if you know what you are doing.
+
+- Due to too large post-quantom key size that leads to too large TLS Client Hello, Go standard TLS library, and uTLS library, has had to apply TCP Segmentation to TLS Client Hello, but  the complete SNI is still present in the first segment.
+
+- Not TLS Client Hello fragmentation, but related to it: for the TLS variant that QUIC uses, it was [reported](https://gfw.report/publications/usenixsecurity25/en/) in 2025 that fragmenting and re-ordering QUIC Client Initial and its CRYPTO frames were exempted from SNI censorship in certain regions, although originally it is so-called "[Chaos Protection](https://quiche.googlesource.com/quiche/+/cb6b51054274cb2c939264faf34a1776e0a5bab7)" for preventing protocol ossification in Chromium quiche. The de facto standard Go QUIC library quic-go has integrated and adopted to this mechanism.
+
+- Do NOT abuse exemption mechanism if NOT backed into a corner.
+
+### Remote DNS/Direct DNS
+
+Format: one per line. No parallel queries.
+
+Supported DNS server type:
+
+|Format|Explanation|Bypass route component|
+|---|---|---|
+|`host` (domain name or IP)|UDP DNS with port 53||
+|`udp://host[:port]`|UDP DNS||
+|`udp+local://host[:port]`|UDP DNS|✓|
+|`tcp://host[:port]`|TCP DNS||
+|`tcp+local://host[:port]`|TCP DNS|✓|
+|`https://[username:password]@host[:port]/dns-query`|DNS over HTTPS (HTTP/1.1 and HTTP/2 only)||
+|`https+local://[username:password]@host[:port]/dns-query`|DNS over HTTPS (HTTP/1.1 and HTTP/2 only)|✓|
+|`quic://host[:port]`|DNS over QUIC||
+|`quic+local://host[:port]`|DNS over QUIC|✓|
+|`tls://host[:port]`|DNS over TLS||
+|`tls+local://host[:port]`|DNS over TLS|✓|
+|`h3://[username:password]@host[:port]/dns-query`|DNS over HTTPS (HTTP/3 only)||
+|`h3+local://[username:password]@host[:port]/dns-query`|DNS over HTTPS (HTTP/3 only)|✓|
+|Use system DNS|Use system API to query DNS through upstream interface DNS address. Querying non-A/AAAA with system DNS is only supported on Android 10+. On Android 9 or lower, it returns "not implemented (NOTIMP)" for non-A/AAAA queries.|✓|
+
+Some are added by this software and does not exist in the original V2Ray.
+
+- **EDNS client IP**: Fill in a valid IP address. [According to V2Ray source code](https://github.com/v2fly/v2ray-core/blob/f5938647a065133a32b259a6c7d446c4e45db242/app/dns/dnscommon.go#L67), IPv4 uses a CIDR of `/24` and IPv6 uses a CIDR of `/96`.
+
+- **Remote/Direct DNS resolve strategy**:
+
+  - This is obviously applicable for cleartext hijackable A/AAAA queries only.
+
+  - It is for the distorting demand that control the so-called "IP address preference" of DNS resolving.
+
+  - "UseIPv4" always returns empty response (NOERROR) for AAAA queries, "UseIPv6" always returns empty response (NOERROR) for A queries.
+
+  - `PreferIPv4` or `PreferIPv6` does not exist. Do not report "Prefer IPv4/6 not working" like [SagerNet/sing-box#932](https://github.com/SagerNet/sing-box/issues/932) and those linked duplicate issues.
+
+  - If remote DNS address is a domain, the domain is resolved by direct DNS; If direct DNS is a domain without `+local` and "Resolve destination" enabled, the domain is resolved by **Bootstrap DNS**. Bootstrap DNS can only be filled with DNS whose address an IP, or DNS with `+local`.
+
+- **Domain rewriting**: "hosts". Resolve the specified domain name to the specified IP address and spoof replies. This is obviously applicable for cleartext hijackable A/AAAA queries only. The format is as the following.
+    ```
+    example.com 127.0.0.1 127.0.0.2
+    www.example.com 127.0.0.1
+    www1.example.com www2.example.com
+    ```
+
+- **Enable DNS routing**: If enabled, bypassed domains in routing are resolved by direct DNS and proxied domains are resolved by remote DNS. If disabled, both are by resolved by remote DNS. However, the addresses of proxy servers are always resolved by system DNS or direct DNS to prevent loop.
+
+- **Enable fake DNS**: Use "fake DNS" to spoof DNS replies locally to eliminate the RTT introduced by DNS queries. The spoofed "fake IP" addresses that are unique for each domain name will be recovered to the domain name on connecting.
+  - This is obviously applicable for cleartext hijackable A/AAAA queries only.
+  - It is also for the distorting demand that enables traffic with an IP address destination able to match domain name rules and optionally uses the recovered domain name as the destination address.
+  - It is also for the distorting demand that control the "IP address preference" of DNS resolving.
+ - You should understand computer networking enough and know the countless side effects and limitations for fake DNS. These issues include but are not limited to: break applications relying on the correct DNS responses to work; break UDP NAT mapping behavior; break proxy-in-proxy.
+
+### Enable SOCKS inbound
+
+Enable a SOCKS inbound listening on TCP and UDP `127.0.0.1` (`::` if "allow connections from LAN" is enabled).
+
+Some applications can explicitly configured to use a SOCKS proxy.
+
+### Enable HTTP inbound
+
+Enable an HTTP inbound listening on TCP `127.0.0.1` (`::` if "allow connections from LAN" is enabled).
+
+Some applications can explicitly configured to use an HTTP proxy.
+
+#### Append HTTP proxy to VPN
+
+Some applications respect HTTP proxy appended to VPN and their traffic will not go through the TUN interface. Available on Android 10+.
+
+- [Some applications](https://github.com/MetaCubeX/ClashMetaForAndroid/blob/bc8c24af3b3c9375df41ac9172494ea19dd17747/service/src/main/java/com/github/kr328/clash/service/TunService.kt#L227-L247) refuse to work normally if they detect the appended HTTP proxy. You can add their domain names in the exception list (one per line). A better method is to bypass them in "per-app VPN".
+
+### Enable transparent proxy inbound
+
+Enable an inbound listening on TCP `127.0.0.1` and `::1` (`::` if "allow connections from LAN" is enabled) used for Netfilter REDIRECT.
+
+You need to use iptables DNAT/REDIRECT to redirect TCP traffic to the transparent proxy port.
+
+TPROXY is not supported because it requires running JNI code under root privilege. Use the transparent proxy modules for root solutions like Magisk/KernelSU for this purpose.
+
+### Enable DNS inbound
+
+Enable a DNS forwarder listening on TCP and UDP `127.0.0.1` (`::` if "allow connections from LAN" is enabled).
+
+### Allow connections from LAN
+
+Set the listening address to `::` (this is [dual-stack](https://github.com/golang/go/commit/424b0654f8e6c72f69e096f69009096de16e30fa) in Go) instead of `127.0.0.1`, to allow other devices to connect to the proxy server through this device by **actively** configuring a SOCKS or HTTP proxy.
+
+This does not mean that traffic from other devices will **unconsciously** go through your proxy via hotspot. Unless the system of your device supports "VPN tethering" (vanilla Android does not support this), you need to use [VPN Hotspot](https://github.com/Mygod/VPNHotspot) for this purpose (root required).
+
+Interrupting reused-connections when network changes
+
+Interrupt existing connections when network changes (such as switching between Wi-Fi access points or switching between cellular data and Wi-Fi) to mitigate issues caused by connection-reuse or multiplexing that improperly utilizes obsolete connections. This option only applies to the following connection-reuse or multiplexing protocols (excluding protocols implemented via plugins):
+- HTTP/2, HTTP/3, SSH, WireGuard, AnyTLS, Hysteria 2, TUIC, Juicity, mieru
+- Protocols with the following "transport": HTTP (also known as H2), gRPC, QUIC, Hysteria 2, XHTTP (only when using HTTP/2 or HTTP/3)
+- Protocols with Mux.Cool or sing-mux enabled
+- UDP DNS, DNS over HTTPS, DNS over HTTP3, DNS over QUIC (excluding DNS over TCP and DNS over TLS, which can reuse connection but it is not implemented by this software)
+
+
+<!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->
