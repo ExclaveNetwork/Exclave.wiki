@@ -333,14 +333,14 @@ Derived from [Tor pluggable transport "meek"](https://gitlab.torproject.org/tpo/
 
 ### XHTTP
 
-Previously known as "[SplitHTTP](https://github.com/XTLS/Xray-core/discussions/4113)". It is designed to encapsulate uplink traffic into HTTP/1.1 POST requests (packet-up) to abuse almost any CDN, or into HTTP/2 streams or HTTP/3 streams (stream-up and stream-one) to abuse Cloudflare CDN.
+Previously known as "[SplitHTTP](https://github.com/XTLS/Xray-core/discussions/4113)". It is designed to encapsulate uplink traffic into HTTP/1.1 POST requests (`packet-up`) to abuse almost any CDN, or into HTTP/2 streams or HTTP/3 streams (`stream-up` and `stream-one`) to abuse Cloudflare CDN.
 
-* stream-up and stream-one will add gRPC header to mislead Cloudflare into thinking it is gRPC in order to facilitate abuse of Cloudflare CDN. stream-one is an incompatible fork of "HTTP transport".
+* `stream-up` and `stream-one` will add gRPC header to mislead Cloudflare into thinking it is gRPC in order to facilitate abusing Cloudflare CDN. `stream-one` is an incompatible fork of "HTTP transport".
 * Because Xray often makes breaking changes to this protocol, if this software is not updated (or you are using an older version of this software), you may not be able to connect to a newer version of Xray server.
-* Xray XHTTP servers refuse to provide services for clients with Mux enabled. So do not enable Mux on client side when using this protocol.
-* To prevent Xray servers from providing differentiated treatment or even refusing to provide services for non-Xray clients, this software partially supports the `extra` parameter that is used by the server to restrict the behavior of the client. Features like XMUX, upstream/downstream separation, etc. that do not affect the ability to connect to the server are not supported by this software.
-* Browser forwarding (Browser dialer): Use Android System WebView to forward HTTP to achieve the goal of "using browser fingerprint".
-  * If you use a custom config, you need to connect with a browser yourself and exclude the browser from per-app VPN.
+* A client with Mux enabled is not accepted by an Xray XHTTP server. So do not enable Mux on client side when using this protocol.
+* To prevent Xray servers from providing differentiated treatment or even refusing to provide services for non-Xray clients, this software partially supports the `extra` parameter that is used by the server to restrict the behavior of the client. Features like upstream/downstream separation, etc. that do not affect the ability to connect to the server are not supported by this software. (Upstream/downstream seperation besides sockopt is supported in custom config, but you can not simply copying Xray's `extra` without modification.)
+* Browser forwarding (browser dialer): Use Android System WebView to forward HTTP to achieve the goal of "using browser fingerprint".
+  * If you use a custom config, you need to connect to a browser yourself and exclude the browser from per-app VPN.
   * Most of the TLS parameters are ignored (see [Xray documentation](https://xtls.github.io/config/features/browser_dialer.html) for details).
 
 ### Mekya

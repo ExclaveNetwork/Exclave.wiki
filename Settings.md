@@ -16,17 +16,23 @@ Proxies like SOCKS or HTTP CONNECT operate at the transport layer, while most VP
 
 - gVisor: Use the userspace TCP/IP stack implemented by [gVisor](https://github.com/google/gvisor) to proceed the conversion between the network layer and the transport layer.
 
-- System: Use the operating system's TCP/IP stack (through a trick called "[double NAT](https://github.com/MatsuriDayo/NekoBoxForAndroid/issues/122#issuecomment-1532803505)" by some) to proceed the conversion between the network layer and the transport layer. This approach does not have a precious name and the word "system" may be invented by Clash.
+- System: Use the operating system's TCP/IP stack (through a trick called "[double NAT](https://github.com/MatsuriDayo/NekoBoxForAndroid/issues/122#issuecomment-1532803505)" by some) to proceed the conversion between the network layer and the transport layer. This approach does not have a precise name and the word "system" may be invented by Clash.
 
 ### MTU
 
 [Maximum transmission unit](https://en.wikipedia.org/wiki/Maximum_transmission_unit). Defaults to 1500 in this software.
 
-- In practice, Clash and others use an MTU of 9000 only for a higher score in benchmarks. However, such a large MTU may lead to some network transmission issues.
+- In practice, Clash and others use an MTU value of 9000 only for a higher score in benchmarks. However, such a large MTU may lead to some network transmission issues.
+
+- An MTU value greater than 16384 is out of the consideration of this software. Using an MTU value greater than 16384 may lead to unpredictable consequences.
 
 ### Enable PCAP
 
 When using gVisor as the TCP/IP stack, enable its packet capture function and dump traffic. Dumped PCAP files help in network analysis and troubleshooting.
+
+### Metered hint
+
+Only available on Android 10+. If enabled, the VPN will be marked as metered. If disabled, the VPN will inherit the meteredness from the upstream interface.
 
 ### App traffic statistics
 
@@ -56,9 +62,9 @@ Exclude selected applications from VPN or include selected applications in VPN.
 
 In "proxy" mode, only the traffic from selected applications are proceed by VPN. In "bypass" mode, all traffic except for those from selected applications are proceed by VPN.
 
-- Many "Android" devices from China [modified](https://web.archive.org/web/20231109124337/https://www.taf.org.cn/upload/AssociationStandard/TTAF%20108-2022%20%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%BA%94%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%88%97%E8%A1%A8%E6%9D%83%E9%99%90%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) the the declare-only "query all packages" (`android.permission.QUERY_ALL_PACKAGES`) permission and break the normal behavior of software. You may need to manually grant the so-called "get installed apps" (or other similar names, `com.android.permission.GET_INSTALLED_APPS`) runtime permission in system settings or other locations.
+- Many "Android" devices from China [modified](https://web.archive.org/web/20231109124337/https://www.taf.org.cn/upload/AssociationStandard/TTAF%20108-2022%20%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%BA%94%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%88%97%E8%A1%A8%E6%9D%83%E9%99%90%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) the declare-only "query all packages" (`android.permission.QUERY_ALL_PACKAGES`) permission and break the normal behavior of software. You may need to manually grant the so-called "get installed apps" (or other similar names, `com.android.permission.GET_INSTALLED_APPS`) runtime permission in system settings or other locations.
 
-- Applications with no Internet permission are not shown. e.g. Gemini (com.google.android.apps.bard) does not have Internet permission and it connects to the Internet through the app named "Google" (com.google.android.googlequicksearchbox). You should search for "Google" rather than "Gemini".
+- Applications without the "have full network access" permission (`android.permission.internet`) are not shown. e.g. Gemini (com.google.android.apps.bard) does not have Internet permission and it connects to the Internet through the app named "Google" (com.google.android.googlequicksearchbox). You should search for "Google" rather than "Gemini".
 
 - Multi-user support: Android VpnService only applies to the current user. You need to install this application separately for each and every user that needs to use this application.
 
@@ -220,7 +226,7 @@ Some applications can explicitly configured to use an HTTP proxy.
 
 #### Append HTTP proxy to VPN
 
-Some applications respect HTTP proxy appended to VPN and their traffic will not go through the TUN interface. Available on Android 10+.
+Only available on Android 10+. Some applications respect HTTP proxy appended to VPN and their traffic will not go through the TUN interface.
 
 - [Some applications](https://github.com/MetaCubeX/ClashMetaForAndroid/blob/bc8c24af3b3c9375df41ac9172494ea19dd17747/service/src/main/java/com/github/kr328/clash/service/TunService.kt#L227-L247) refuse to work normally if they detect the appended HTTP proxy. You can add their domain names in the exception list (one per line). A better method is to bypass them in "per-app VPN".
 
@@ -248,7 +254,23 @@ Interrupt existing connections when network changes (such as switching between W
 - HTTP/2, HTTP/3, SSH, WireGuard, AnyTLS, Hysteria 2, TUIC, Juicity, mieru
 - Protocols with the following "transport": HTTP (also known as H2), gRPC, QUIC, Hysteria 2, XHTTP (only when using HTTP/2 or HTTP/3)
 - Protocols with Mux.Cool or sing-mux enabled
-- UDP DNS, DNS over HTTPS, DNS over HTTP3, DNS over QUIC (excluding DNS over TCP and DNS over TLS, which can reuse connection but it is not implemented by this software)
+- UDP DNS, DNS over HTTPS, DNS over HTTP3, DNS over QUIC
 
+Although DNS over TCP and DNS over TLS can utilize connection reuse, it is not implemented in this software. Some UDP/QUIC-based protocols are included because they may be carried over a UDP over TCP protocol.
+
+### Use alternative method to query installed packages
+
+Instead of using `getInstalledPackages` or `getInstalledApplications` to query installed packages, add
+```
+<queries>
+    <intent>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+</queries>
+```
+and use `getPackagesHoldingPermissions` to query packages with the "have full network access" permission (`android.permission.internet`). This method does not require the `android.permission.QUERY_ALL_PACKAGES` permission or the so-called `com.android.permission.GET_INSTALLED_APPS` permission, circumventing the one-size-fits-all regulation (even fair use is prohibited) of `android.permission.QUERY_ALL_PACKAGES` by some app stores (e.g. Google Play Store) and the deliberate sabotage of `android.permission.QUERY_ALL_PACKAGES` under the guise of so-called "protecting user privacy" by many "Android" devices from China.
+
+The output result of this method may not be exactly the same as `getInstalledPackages` or `getInstalledApplications`. Do not enable if you are not experiencing the issue of being unable query installed apps.
 
 <!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->
