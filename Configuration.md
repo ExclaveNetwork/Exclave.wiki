@@ -208,7 +208,7 @@ SSH-2 dynamic port forwarding. password authentication and public key authentica
 
 ## WireGuard
 
-User-space [WireGuard](https://www.wireguard.com/papers/wireguard.pdf) used as a proxy (TCP and UDP) rather than not a VPN.
+User-space [WireGuard](https://www.wireguard.com/papers/wireguard.pdf) used as a proxy (TCP and UDP) rather than a VPN.
 
 * This protocol is a VPN protocol rather than a proxy protocol, and is not designed for bypassing firewall. It is not a main function of this software. Since it requires a userspace conversion from the network layer to the transport layer and then to the network layer, it is only barely working in this software, please do not complain about its poor performance.
 * The format of "Local address": one per line.
