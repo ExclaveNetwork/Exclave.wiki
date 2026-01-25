@@ -386,6 +386,7 @@ Yet another [protocol](https://github.com/XTLS/REALITY) that "steals" the certif
 * This protocol relies on specific TLS key agreements. It [has made](https://github.com/XTLS/REALITY/commit/f07c896f719a28e829cb9071d927a73ff30341e9) and will have to continuously make breaking changes to adapt for new TLS key agreements. Enable "disable REALITY X25519MLKEM768" if the target website you "steal" supports X25519MLKEM768 and you are using a uTLS fingerprint that supports X25519MLKEM768 and the server does not support the breaking change of REALITY X25519MLKEM768.
 * Short ID: Usually used by servers to provide differentiated treatment or even refuse to provide services for various clients.
 * uTLS fingerprint: Use uTLS library to imitate the TLS Client Hello of some popular browsers. Xray enforces uTLS for this protocol.
+* Xray explicitly disallows using REALITY with WS or HTTPUpgrade, but sing-box does not have this restriction. No matter how, such usage is not recommended.
 
 ## Proxy chain
 
@@ -442,6 +443,13 @@ A QUIC-like [protocol](https://github.com/spongebob888/shadowquic/blob/main/PROT
 [JLS](https://github.com/JimmyHuang454/JLS) is used to "steal" the QUIC certificates of other websites.
 
 Installing a standalone plugin is required.
+
+### TrustTunnel
+
+[TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md). This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
+
+* For TCP, it is a standard HTTP/2 or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP protocol with magic address.
+* Its private ICMP echo over TCP protocol with magic address and private health-check over TCP protocol with magic address are not implemented by this software.
 
 </details>
 
