@@ -135,7 +135,7 @@ Change source port and destination port regularly. It does not cause any data lo
   Key2: value2
   ```
   The app will replace LF (`\n`) by CRLF (`\r\n`) automatically.
-* Proxying UDP traffic (RFC 9298) is not supported.
+* Proxying UDP is not supported.
 
 #### Why not use [cronet-go](https://github.com/SagerNet/cronet-go) to eliminate the need for plugin?
 
@@ -179,7 +179,7 @@ SOCKS4 proxy (CONNECT), SOCKS4A proxy (CONNECT) and SOCKS5 proxy (CONNECT and UD
 
 HTTP CONNECT tunnel (HTTP/1.1) and HTTPS CONNECT tunnel (HTTP/1.1). HTTP/2 CONNECT tunnel is supported if TLS is enabled and ALPN negotiates `h2`.
 
-* Basic authentication is supported. Proxying UDP (as in RFC 9298) is not supported.
+* Basic authentication is supported. Proxying UDP (as in RFC 9298 or draft-ietf-masque-connect-udp-listen) is not supported.
 * A typical HTTP/2 CONNECT tunnel server is Caddy with forwardproxy plugin.
 * V2Ray (as a HTTPS CONNECT tunnel server) does not support HTTP/2, but includes ALPN `h2` in negotiation, causing clients fail to connect when ALPN `h2` is negotiated. Set the ALPN of client to `http/1.1` to avoid this.
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
@@ -188,7 +188,7 @@ HTTP CONNECT tunnel (HTTP/1.1) and HTTPS CONNECT tunnel (HTTP/1.1). HTTP/2 CONNE
 
 HTTP/3 CONNECT tunnel (compatible with Caddy with forwardproxy plugin).
 
-* Basic authentication is supported. Proxying UDP (as in RFC 9298) is not supported.
+* Basic authentication is supported. Proxying UDP (as in RFC 9298 or draft-ietf-masque-connect-udp-listen) is not supported.
 * A typical HTTP/3 CONNECT tunnel server is Caddy with forwardproxy plugin.
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP/3 server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
