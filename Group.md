@@ -24,15 +24,19 @@ Although this software supports parsing the configuration of some other software
 
 Only general information necessary for connecting to a server will be parsed. Users should control their own preference and behavior. It is recommended to use other software if you want the software to do all things for you.
 
+Only UTF-8 encoding is supported for URI encoding and decoding and config parsing.
+
+In this software, QR code is only for URI encoding and decoding. A URI has been percent-encoded and is therefore compatible with the ASCII character set. For the supported character sets for QR code decoding, please refer to ZXing.
+
 ## Subscription type
 
 ### Raw
 
-Due to the URI schemes of a mess and the JSON and YAML formats full of private features invented by popular proxy software, parsing is done on a best-effort basis, and the success rate and accuracy are not guaranteed.
+Due to the URI schemes of a mess and the JSON-like and YAML-like formats full of private features invented by popular proxy software, parsing is done on a best-effort basis, and the success rate and accuracy are not guaranteed.
 
-#### Share link (URI and URI-like non-URI strings)
+#### Share link (URI and URI-like strings)
 
-Share link with public specification, or a collection of share links separated by newline, or the Base64 encoded form of a collection.
+Share link with public specification, or a collection of share links joint by newline (`\n` or `\r\n` or `\r`), or the Base64 (standard or URL-safe, with or without padding) encoded form of the collection.
 
 While it is possible to parse some undocumented shared link fields of unknown origin, there is no guarantee.
 
@@ -55,32 +59,31 @@ The backup link starts with `exclave://` is from SagerNet's private "SN link" st
 
 #### mihomo/Clash configuration
 
-YAML with private features. Parse `proxies` only.
+YAML-like format. Parse `proxies` only.
 
 #### V2Ray JSONv4 configuration
 
-JSON with private features. Parse `outbounds` only. Can also parse a single `OutboundObject`. "V2Ray" here means V2Ray, the modified V2Ray by this software, or Xray.
+JSON-like format. Parse `outbounds` only. Can also parse a single `OutboundObject`. "V2Ray" here means V2Ray, the modified V2Ray by this software, or Xray.
 
 #### V2Ray JSONv5 configuration
 
-JSON with private features. Parse `outbounds` only. Can also parse a single `OutboundObject`.
+JSON-like format. Parse `outbounds` only. Can also parse a single `OutboundObject`.
 
 #### sing-box configuration
 
-JSON with private features. Parse `outbounds` and `endpoints`. Can also parse a single `outbound` or `endpoint`.
-
-#### Shadowsocks SIP008
-
-Shadowsocks [SIP008](https://shadowsocks.org/doc/sip008.html).
+JSON-like format. Parse `outbounds` and `endpoints`. Can also parse a single `outbound` or `endpoint`.
 
 #### WireGuard configuration
 
 WireGuard configuration (INI format).
 
+#### Shadowsocks configuration
+
+Shadowsocks configuration (JSON format).
+
 ### SIP008
 
-[SIP008 Online Configuration Delivery](https://shadowsocks.org/doc/sip008.html)
-
+[SIP008 Online Configuration Delivery](https://shadowsocks.org/doc/sip008.html), for Shadowsocks only. A superset of Shadowsocks configuration.
 
 ## Used traffic, remaining traffic and expiration time
 

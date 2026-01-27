@@ -254,7 +254,7 @@ Interrupt existing connections when network changes (such as switching between W
 - HTTP/2, HTTP/3, SSH, WireGuard, AnyTLS, Hysteria 2, TUIC, Juicity, mieru
 - Protocols with the following "transport": HTTP (also known as H2), gRPC, QUIC, Hysteria 2, XHTTP (only when using HTTP/2 or HTTP/3)
 - Protocols with Mux.Cool or sing-mux enabled
-- UDP DNS, DNS over HTTPS, DNS over HTTP3, DNS over QUIC
+- UDP DNS, DNS over HTTPS, DNS over HTTP/3, DNS over QUIC
 
 Although DNS over TCP and DNS over TLS can utilize connection reuse, it is not implemented in this software. Some UDP/QUIC-based protocols are included because they may be carried over a UDP over TCP protocol.
 
@@ -272,5 +272,9 @@ Instead of using `getInstalledPackages` or `getInstalledApplications` to query i
 and use `getPackagesHoldingPermissions` to query packages with the "have full network access" permission (`android.permission.internet`). This method does not require the `android.permission.QUERY_ALL_PACKAGES` permission or the so-called `com.android.permission.GET_INSTALLED_APPS` permission, circumventing the one-size-fits-all regulation (even fair use is prohibited) of `android.permission.QUERY_ALL_PACKAGES` by some app stores (e.g. Google Play Store) and the deliberate sabotage of `android.permission.QUERY_ALL_PACKAGES` under the guise of so-called "protecting user privacy" by many "Android" devices from China.
 
 The output result of this method may not be exactly the same as `getInstalledPackages` or `getInstalledApplications`. Do not enable if you are not experiencing the issue of being unable query installed apps.
+
+### Experimental flags
+
+[Click to view](https://github.com/dyhkwong/Exclave/wiki/_Experiments)
 
 <!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->

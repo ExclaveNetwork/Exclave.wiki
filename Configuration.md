@@ -72,7 +72,7 @@ A UUID of version 4.
 
 ## VLESS
 
-[VLESS Protocol](https://github.com/v2ray/v2ray-core/issues/2636). Use with "TLS or REALITY" and/or "VLESS Encryption" and/or "underlying transport protocol".
+[VLESS Protocol](https://github.com/v2ray/v2ray-core/issues/2636). Use with TLS/REALITY and/or VLESS Encryption and/or "transport".
 
 ### Flow
 
@@ -234,9 +234,10 @@ A fork of Shadowsocks with various obfuscation header added in early years.
 
 ## Mux
 
-"Multiplexing". It is actually a private protocol named [Mux.Cool](https://www.v2fly.org/developer/protocols/muxcool.html) invented by V2Ray that carries other proxy protocols, and is not part of Shadowsocks, Trojan, etc.
+TCP "multiplexing". It is actually a private protocol named [Mux.Cool](https://www.v2fly.org/developer/protocols/muxcool.html) invented by V2Ray that carries other proxy protocols, and is not part of Shadowsocks, Trojan, etc.
 
 * It is incompatible with and not related to other popular "multiplex" protocols (e.g. sing-mux, Smux).
+* Mux.Cool operates on UDP in the form of "UDP over TCP".
 * This protocol uses the domain name [`v1.mux.cool`](https://github.com/v2fly/v2ray-core/blob/1cf24f44b4f984a98616bf037a4555fc595cbb80/common/mux/client.go#L189) as the magic address. `mux.cool` is an existing real domain name rather than a reserved one. While it appears to be controlled by V2Fly members and not used, this will not always be true and could cause issues if it is actually used in the future.
 * What's worse, this protocol was forked by Xray and became part of XUDP and became mandatory in XTLS, while the magic address remains unchanged.
 
@@ -416,24 +417,26 @@ V2Ray (the modified version by this software) JSONv4 `OutboundObject`.
 
 ## Protocols that exist in this software but are not supported
 
-These protocols do exist in this software but are not shown to the users by default, and may get changed or removed at any time. You need to explore how to enable them yourself if you must use them.
+These protocols do exist in this software but are not shown to the users by default, and may get changed or removed at any time (bug reports are still accepted). You need to enable them through "experimantal flags" yourself if you must use them.
 
 <details>
 
-### sing-uot
+### sing-uot (v2)
 
-UDP over TCP. This is a [private protocol](https://sing-box.sagernet.org/configuration/shared/udp-over-tcp/) (UDP over TCP Protocol v2) that uses magic address invented by sing-box. It is NOT part of Shadowsocks or Shadowsocks 2022 or SOCKS5 or SOCKS4A.
+This is a magic address [private protocol](https://sing-box.sagernet.org/configuration/shared/udp-over-tcp/) for UDP over TCP (also known as "UoT") invented by sing-box. It is NOT part of the original protocol (i.e. Shadowsocks, Shadowsocks 2022, TUIC, SOCKS5, SOCKS4A and NaïveProxy).
 
-UDP over stream: This is the [variant](https://sing-box.sagernet.org/zh/configuration/outbound/tuic/#udp_over_stream) on QUIC of the private UDP over TCP protocol v2 from sing-box. However, it is NOT part of TUIC. It uses QUIC Stream to relay UDP.
+UDP over stream: This is the [variant](https://sing-box.sagernet.org/zh/configuration/outbound/tuic/#udp_over_stream) on QUIC of the private UDP over TCP protocol v2 from sing-box. It uses QUIC Stream to relay UDP.
 
 ### sing-mux
 
-This is a [private protocol](https://sing-box.sagernet.org/configuration/shared/multiplex/) for multiplexing that uses magic address from sing-box. It is NOT part of the original protocols (i.e. Shadowsocks, Shadowsocks 2022, Trojan, VMess and VLESS).
+This is a magic address [private protocol](https://sing-box.sagernet.org/configuration/shared/multiplex/) for multiplexing from sing-box. It is NOT part of the original protocol (i.e. Shadowsocks, Shadowsocks 2022, Trojan, VMess and VLESS).
 
-* h2mux: Based on HTTP/2 connection reuse ([x/net/http2](https://golang.org/x/net/http2)).
-* smux: Based on Smux ([xtaci/smux](https://github.com/xtaci/smux)).
-* yamux: Based on Yamux ([hashicorp/yamux](https://github.com/hashicorp/yamux)).
-* Padding: Pad TLS handshake to mitigate so-called "TLS over TLS" issue. You should only enable "padding" for protocols based on TLS (or REALITY). This "padding" is largely derived from the padding mechanism of NaïveProxy.
+sing-mux operates on UDP in the form of "UDP over TCP", and it conflicts with sing-uot.
+
+* h2mux: The mutiplexing mechanism from [Go HTTP/2 library](https://golang.org/x/net/http2) is used.
+* smux: [Smux](https://github.com/xtaci/smux) is used.
+* yamux: [Yamux](https://github.com/hashicorp/yamux) is used.
+* Padding: Pad TLS handshake to mitigate so-called "TLS in TLS" issue. You should only enable "padding" for protocols based on TLS (or REALITY). This "padding" is largely inspired by the padding mechanism from NaïveProxy.
 * Brutal: The [port](https://github.com/apernet/tcp-brutal) of Hysteria's bandwidth-robbing Brutal "congestion control" on TCP. This functionality is intentionally not supported by this software.
 
 ### ShadowQUIC
@@ -448,8 +451,8 @@ Installing a standalone plugin is required.
 
 [TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md). This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
 
-* For TCP, it is a standard HTTP/2 or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP protocol with magic address.
-* Its private ICMP echo over TCP protocol with magic address and private health-check over TCP protocol with magic address are not implemented by this software.
+* For TCP, it is a standard HTTP/2 or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
+* Its private ICMP echo over TCP magic address protocol and private health-check over TCP magic address protocol are not implemented by this software.
 
 </details>
 
