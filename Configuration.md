@@ -192,6 +192,13 @@ HTTP/3 CONNECT tunnel (compatible with Caddy with forwardproxy plugin).
 * A typical HTTP/3 CONNECT tunnel server is Caddy with forwardproxy plugin.
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP/3 server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
+### TrustTunnel
+
+[TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md). This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
+
+* For TCP, it is a standard HTTP/2 or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
+* Its private ICMP echo over TCP magic address protocol and private health-check over TCP magic address protocol are not implemented by this software.
+
 ## SSH
 
 SSH-2 dynamic port forwarding. password authentication and public key authentication are supported.
@@ -446,13 +453,6 @@ A QUIC-like [protocol](https://github.com/spongebob888/shadowquic/blob/main/PROT
 [JLS](https://github.com/JimmyHuang454/JLS) is used to "steal" the QUIC certificates of other websites.
 
 Installing a standalone plugin is required.
-
-### TrustTunnel
-
-[TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md). This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
-
-* For TCP, it is a standard HTTP/2 or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
-* Its private ICMP echo over TCP magic address protocol and private health-check over TCP magic address protocol are not implemented by this software.
 
 </details>
 
