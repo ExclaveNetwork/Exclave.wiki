@@ -37,7 +37,6 @@ key3=value3,value4
 * `shadowquic`: Show ShadowQUIC settings (compile the plugin yourself). **This may get changed or removed at any time.**
 * `singuot=true`: Show sing-uot settings. **This may get changed or removed at any time.**
 * `singmux=true`: Show sing-mux settings. **This may get changed or removed at any time.**
-* `trusttunnel=true`：Show TrustTunnel settings. **This may get changed or removed at any time.**
 * `lookupAsExchange=true`: Handle A/AAAA queries in the same approach as non-A/AAAA queries. This will disable internal DNS cache mechanism as well. This is a temporarily option.
 
 <!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->
