@@ -80,6 +80,8 @@ Allow applications to use system-provided methods such as `bindProcessToNetwork`
 
 Exclude private addresses from VPN. Some LAN communication applications need this enabled to work. TUN route addresses are set to `0.0.0.0/0` and `::/0` if disabled.
 
+If "allow clients to use VPNs" LineageOS (and other systems) does not work with this enabled: [Click to view](https://github.com/dyhkwong/Exclave/wiki/_Experiments)
+
 ### Domain strategy
 
 See [V2Ray documentation](https://www.v2fly.org/en_US/config/routing.html#routingobject) "domainStrategy".
