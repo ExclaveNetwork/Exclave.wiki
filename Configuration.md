@@ -92,7 +92,7 @@ A UUID of version 4.
 
 ### Encryption
 
-[VLESS Encryption](https://github.com/XTLS/Xray-core/pull/5067). If the value is `none`, no encryption is used. If the value starts with `x25519mlkem768plus`, post-quantum X25519MLKEM768 for key agreement is used and traffic is encrypted with AEAD ciphers. This field also contains information such as appearance, RTT, paddings, X25519 public key, and MLKEM768 public keys.
+[VLESS Encryption](https://github.com/XTLS/Xray-core/pull/5067). If the value is `none`, no encryption is used. If the value starts with `x25519mlkem768plus`, post-quantum X25519MLKEM768 is used for key agreement and traffic is encrypted with AEAD ciphers. This field also contains information such as appearance, RTT, paddings, X25519 public key, and MLKEM768 public keys.
 
 ## Hysteria 2
 
