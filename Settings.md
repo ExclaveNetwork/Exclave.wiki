@@ -6,7 +6,7 @@
 
   - As a proxy rather than a VPN, it obviously only supports transport layer protocols TCP and UDP, and does not support other transport layer protocols or protocols on lower layers (e.g. ICMP in the network layer), unless you want to twistedly fork the existing proxy protocols to support carrying network layer traffic.
 
-  - ICMP Echo Replies and ICMPv6 Echo Replies are forged. Enable "discard ICMP" to discard ICMP and ICMPv6if you don't like this behavior.
+  - ICMP echo replies and ICMPv6 echo replies are forged. Enable "discard ICMP" to discard ICMP and ICMPv6if you don't like this behavior.
 
 - Proxy only: Only launch the proxy instance and do not take over the traffic.
 
