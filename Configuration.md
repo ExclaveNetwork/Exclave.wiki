@@ -2,6 +2,8 @@
 
 ## Shadowsocks
 
+[Shadowsocks](https://shadowsocks.org/doc/what-is-shadowsocks.html) protocol.
+
 ### Shadowsocks AEAD ciphers
 
 [Shadowsocks AEAD ciphers](https://shadowsocks.org/doc/aead.html). `aes-128-gcm`, `aes-256-gcm`, `chacha20-poly1305`, and non-standard but de facto popular `aes-192-gcm` and `xchacha20-poly1305` are supported.
