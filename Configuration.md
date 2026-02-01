@@ -183,7 +183,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 ## HTTP
 
-[HTTP CONNECT](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.6) tunnel (HTTP/1.1) and HTTP CONNECT tunnel (HTTP/1.1) with TLS. [HTTP/2 CONNECT](https://datatracker.ietf.org/doc/html/rfc9113#section-8.5) tunnel is supported if TLS is enabled and ALPN negotiates `h2`.
+[HTTP/1.1 CONNECT](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.6) tunnel, and HTTP/1.1 CONNECT tunnel with TLS. [HTTP/2 CONNECT](https://datatracker.ietf.org/doc/html/rfc9113#section-8.5) tunnel will be used if TLS is enabled and ALPN negotiates `h2`.
 
 * ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
 * A typical HTTP/2 CONNECT tunnel server is [Caddy](https://github.com/caddyserver/caddy) with [forwardproxy plugin](https://github.com/caddyserver/forwardproxy).
