@@ -31,6 +31,7 @@ Some standard and non-standard but de facto popular [stream ciphers](https://sha
 * Being compatible with the official implementation, v2ray-plugin uses `cloudfront.com` as host if not specified ([indeed](https://github.com/shadowsocks/v2ray-plugin/blob/e9af1cdd2549d528deb20a4ab8d61c5fbe51f306/main.go#L48)), but other software may not have this behavior and you may need to explicitly set host to the server address to connect to some servers.
 * To mitigate the issue of Go programs [unable to query DNS](https://github.com/golang/go/issues/8877) on Android when compiled without CGO enabled, V2Ray [hard-coded](https://github.com/v2fly/v2ray-core/blob/e880c61f86dd9098299ccf5ab6709a1896488226/transport/internet/system_dns_android.go#L11) DNS to 8.8.8.8 on Android (even when compiled with CGO enabled; this behavior has been removed in this software). Using teddysun's [v2ray-plugin](https://github.com/teddysun/v2ray-plugin-android) may be affected by this hard-coded DNS. Shadowsocks' official [v2ray-plugin](https://github.com/shadowsocks/v2ray-plugin-android) is not currently affected because it has not been updated for a long time.
 * Shadowsocks Android introduced a [significant change](https://github.com/shadowsocks/shadowsocks-android/commit/1dc60cbecc2f2544b0fec163103517a66303972e) in January 2026. For the method of excluding the traffic sent by a plugin from VPN, Shadowsocks Android removed the support for [`protect`](https://developer.android.com/reference/android/net/VpnService#protect(int)) in favor of [excluding the Shadowsocks Android app itself from VPN](https://developer.android.com/reference/android/net/VpnService.Builder#addDisallowedApplication(java.lang.String)). However, system stack technically can not excluding the Shadowsocks Android app itself from VPN. Since then, newly-developed plugins without `protect` support and updated plugins that have removed `protect` support may stop working in this software.
+
 ### ReducedIvHeadEntropy
 
 Remap the first 6 bytes of the IV to printable characters. Around 2022 to 2023, [this mechanism was reported](https://gfw.report/publications/usenixsecurity23/en/) exempted by the firewall in certain regions but it also creates extremely obvious characteristics. Do NOT abuse exemption mechanism if NOT backed into a corner. This is not part of the Shadowsocks protocol.
@@ -44,14 +45,14 @@ Remap the first 6 bytes of the IV to printable characters. Around 2022 to 2023, 
 
 ## Trojan
 
-[Trojan Protocol](https://trojan-gfw.github.io/trojan/protocol). Used with TLS.
+[Trojan Protocol](https://trojan-gfw.github.io/trojan/protocol). Use with TLS.
 
 * The use of Trojan mixed with other various private protocols without changing the original protocol name invented by V2Ray and Xray is not part of Trojan.
 * Known issue: Due to V2Ray's infrastructure, if ALPN is unspecified or is an empty array, ALPN `h2` and `http/1.1` (rather than no ALPN) will be used. This may not be consistent with non-V2Ray/Xray implementations of Trojan. When uTLS is used, the ALPN of uTLS fingerprint will be used.
 
 ## VMess
 
-Use alone with encryption, or use with TLS and/or "underlying transport protocol".
+Use alone with encryption, or use with TLS and/or "transport".
 
 ### Alter ID
 
@@ -82,7 +83,7 @@ A UUID of version 4.
 
 * Traffic to UDP port 443 is blocked when flow is `xtls-rprx-vision`, and not blocked when flow is `xtls-rprx-vision-udp443`. `xtls-rprx-vision` in sing-box and mihomo is corresponded to `xtls-rprx-vision-udp443` in Xray.
 * Xray servers refuse to provide services for clients without XUDP enabled when flow is enabled, therefore XUDP is enforced enabled when flow is enabled.
-* If encryption is not enabled, although Xray's XTLS (Vision) can't be used together with "underlying transport protocol". However, sing-box accidentally and mihomo intentially support XTLS (Vision) with WS or HTTPUpgrade.
+* If encryption is not enabled, although Xray's XTLS (Vision) can't be used together with "transport". However, sing-box accidentally and mihomo intentially support XTLS (Vision) with WS or HTTPUpgrade.
 * This XTLS and the "[XTLS](https://github.com/XTLS/Go)" as in `xtls-rprx-origin/direct/splice` are two different protocols, but the protocol name was not changed, causing semantic confusion. The "XTLS" as in `xtls-rprx-origin/direct/splice` has long been removed by Xray and is not supported by this software.
 
 ### User ID
@@ -178,7 +179,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 [SOCKS4](https://www.openssh.org/txt/socks4.protocol) proxy (CONNECT), [SOCKS4A](https://www.openssh.org/txt/socks4a.protocol) proxy (CONNECT) and [SOCKS5](https://datatracker.ietf.org/doc/html/rfc1928) proxy (CONNECT and UDP ASSOCIATE).
 
-* SOCKS5 supports no authentication and [username/password authentication](https://datatracker.ietf.org/doc/html/rfc1929) only. SOCKS4 and SOCKS4A support no authentication and username authentication. BIND is not supported.
+* SOCKS5 supports no authentication and [username/password authentication](https://datatracker.ietf.org/doc/html/rfc1929) only. So-called GSSAPI authtication is not supported (although it is nominally a "[MUST](https://datatracker.ietf.org/doc/html/rfc1928#section-3)"). SOCKS4 and SOCKS4A support no authentication and username authentication. BIND is not supported.
 * The length of username and the length password for SOCKS5 username/password authentication needs to be [1 to 255](https://datatracker.ietf.org/doc/html/rfc1929#section-2), but many username/password authentication implementations allow empty username and/or empty password. If you need to connect to a SOCKS5 server that uses username/password authentication with empty username and empty password, please use a custom outbound configuration.
 
 ## HTTP
@@ -187,7 +188,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 * ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
 * A typical HTTP/2 CONNECT tunnel server is [Caddy](https://github.com/caddyserver/caddy) with [forwardproxy plugin](https://github.com/caddyserver/forwardproxy).
-* V2Ray (as a HTTPS CONNECT tunnel server) does not support HTTP/2, but includes ALPN `h2` in negotiation, causing clients fail to connect when ALPN `h2` is negotiated. Set the ALPN of client to `http/1.1` to avoid this.
+* V2Ray (as a HTTP CONNECT tunnel server) does not support HTTP/2, but includes ALPN `h2` in negotiation, causing clients fail to connect when ALPN `h2` is negotiated. Set the ALPN of client to `http/1.1` to avoid this.
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
 ## HTTP/3
@@ -200,7 +201,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 ### TrustTunnel
 
-[TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md). This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
+[TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md) protocol. This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
 
 * For TCP, it is a standard HTTP/2 CONNECT tunnel or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
 * Its private ICMP echo over TCP magic address protocol and private health-check over TCP magic address protocol are not implemented by this software.
@@ -209,7 +210,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 [SSH-2 dynamic port forwarding](https://datatracker.ietf.org/doc/html/rfc4254#section-7.2). password authentication and public key authentication are supported.
 
-* This protocol does not support proxying UDP traffic.
+* This protocol does not support proxying UDP traffic. Those SSH forks with private UDP protocol support and without changing the name are not part of SSH.
 * The private key for the authentication type "public key" is in PEM format or OpenSSH format.
 * The format of public key: one per line. Example:
   ```
