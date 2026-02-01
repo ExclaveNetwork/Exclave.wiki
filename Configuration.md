@@ -63,7 +63,7 @@ Use alone with encryption, or use with TLS and/or "transport".
 
 ### AuthenticatedLength/NoTerminatedSignal
 
-These "experimantal" options are intended to address some of the [shortcomings](https://github.com/v2fly/v2ray-core/pull/940) of the current VMess AEAD authentication, but has never really been advanced since their invention.
+These "experimental" options are intended to address some of the [shortcomings](https://github.com/v2fly/v2ray-core/pull/940) of the current VMess AEAD authentication, but has never really been advanced since their invention.
 
 * `AuthenticatedLength` is a breaking change incompatible with the current protocol.
 
