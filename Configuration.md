@@ -124,11 +124,11 @@ Change source port and destination port regularly. It does not cause any data lo
 [AnyTLS Protocol](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md) v2. A proxy protocol that "attempts to mitigating the nested TLS handshake fingerprint (TLS in TLS) issue". It has "flexible packet-splitting and filling strategy" and "connection reuse to reduce proxy latency".
 
 * AnyTLS is designed to be used with TLS. Although the method of using with REALITY promoted by some network celebrities is accidentally supported by sing-box, it is not part of AnyTLS.
-* Known issue: Due to V2Ray's infrastructure, if ALPN is unspecified or is an empty array, ALPN `h2` and `http/1.1` (rather than no ALPN) will be used. This may not be consistent with non-V2Ray/Xray implementations of AnyTLS. When uTLS is used, the ALPN of uTLS fingerprint will be used.
+* Known issue: Due to V2Ray's infrastructure, if ALPN is unspecified or is an empty array, ALPN `h2` and `http/1.1` (rather than no ALPN) will be used. This may not be consistent with other implementations of AnyTLS. When uTLS is used, the ALPN of uTLS fingerprint will be used.
 
 ## NaïveProxy
 
-[NaïveProxy](https://github.com/klzgrad/naiveproxy). An HTTP/2 (HTTP/3) CONNECT tunnel that reuses Chromium's network stack, multiplexes traffic by HTTP/2 (HTTP/3), and enables length padding through negotiation.
+[NaïveProxy](https://github.com/klzgrad/naiveproxy). An HTTP/2 CONNECT tunnel or HTTP/3 CONNECT tunnel that reuses Chromium's network stack, multiplexes traffic by HTTP/2 or HTTP/3, and enables length padding through negotiation.
 
 * Installing a standalone plugin is required. Please direct to [NaïveProxy project](https://github.com/klzgrad/naiveproxy/releases) and download the NaïveProxy Plugin for SagerNet derivatives distributed by NaïveProxy project.
 * The format of extra headers:
