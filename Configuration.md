@@ -24,7 +24,7 @@ Some standard and non-standard but de facto popular [stream ciphers](https://sha
 
 ### Plugin
 
-[SIP003 plugin](https://shadowsocks.org/doc/sip003.html).
+[SIP003 Plugin](https://shadowsocks.org/doc/sip003.html).
 
 * v2ray-plugin and obfs-local (a.k.a. simple-obfs) can be used without installing standalone plugins. You can install and use plugins designed for Shadowsocks Android. simple-obfs has been deprecated and superseded by v2ray-plugin. simple-obfs can be distinguished from normal HTTP/TLS services.
 * [Proxying UDP](https://github.com/shadowsocks/shadowsocks-org/issues/180) is not supported. Plugins are not applied to UDP.
