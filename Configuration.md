@@ -33,7 +33,7 @@ Some standard and non-standard but de facto popular [Shadowsocks stream ciphers]
 
 ### ReducedIvHeadEntropy
 
-Remap the first 6 bytes of the IV to printable characters. Around 2022 to 2023, [this mechanism was reported](https://gfw.report/publications/usenixsecurity23/en/) exempted by the firewall in certain regions but it also creates extremely obvious characteristics. Do NOT abuse exemption mechanism if NOT backed into a corner.
+Remap the first 6 bytes of the IV to printable characters. Around 2022 to 2023, [this mechanism was reported](https://gfw.report/publications/usenixsecurity23/en/) exempted by the firewall in certain regions but it also creates extremely obvious characteristics. Do NOT abuse exemption mechanism if NOT backed into a corner. This is not part of the Shadowsocks protocol.
 
 ### Shadowsocks 2022
 
