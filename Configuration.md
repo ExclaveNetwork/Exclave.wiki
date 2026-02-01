@@ -59,7 +59,7 @@ Use alone with encryption, or use with TLS and/or "transport".
 [VMess AEAD header authentication](https://github.com/v2fly/v2fly-github-io/issues/20) is used when alter ID is 0. Legacy [VMess MD5 header authentication](https://www.v2fly.org/developer/protocols/vmess.html) is used when alter ID is not 0. In legacy VMess MD5 header authentication, the author claimed that the purpose of alter ID is "to further prevent detection, a user can generate multiple IDs based on the main ID" (it was later pointed out counterproductive).
 
 * Not compatible with VMess MD5 header authentication with an alter ID of 0. Deprecated cipher `aes-128-cfb` is not supported.
-* AEAD header authentication is for addressing some identified [security issues](https://github.com/v2ray/v2ray-core/issues/2523) of the legacy MD5 header authentication. The name or the version code of VMess does not differentiate between them, which creates semantic confusion.
+* AEAD header authentication is for addressing some identified [security issues](https://github.com/v2ray/v2ray-core/issues/2523) of MD5 header authentication. The name or the version code of VMess does not differentiate between them, which creates semantic confusion.
 
 ### AuthenticatedLength/NoTerminatedSignal
 
