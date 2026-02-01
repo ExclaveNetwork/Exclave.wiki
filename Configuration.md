@@ -2,7 +2,7 @@
 
 ## Shadowsocks
 
-[Shadowsocks](https://shadowsocks.org/doc/what-is-shadowsocks.html) protocol.
+[Shadowsocks](https://shadowsocks.org/doc/what-is-shadowsocks.html) Protocol.
 
 ### AEAD ciphers
 
@@ -201,7 +201,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 ### TrustTunnel
 
-[TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md) protocol. This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
+[TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md) Protocol. This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
 
 * For TCP, it is a standard HTTP/2 CONNECT tunnel or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
 * Its private ICMP echo over TCP magic address protocol and private health-check over TCP magic address protocol are not implemented by this software.
