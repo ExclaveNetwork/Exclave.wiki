@@ -20,7 +20,7 @@ Some standard and non-standard but de facto popular [Shadowsocks stream ciphers]
 
 ["None" cipher](https://github.com/shadowsocks/shadowsocks-org/issues/161). It is usually called `none`, `plain` or `dummy`.
 
-* Password is not verified so it can be any string. Data is transmitted in clear text, thus it is for LAN use or testing purpose only, or it needs to be used together with SIP003 plugins with a secure channel or inside another secure channel.
+* There is no password, so the password can in fact be any string. Data is transmitted in clear text, thus it is for LAN use or testing purpose only, or it needs to be used together with SIP003 plugins with a secure channel or inside another secure channel.
 
 ### Plugin
 
@@ -172,25 +172,25 @@ Change source port and destination port regularly. It does not cause any data lo
 
 ## SOCKS
 
-SOCKS4 proxy (CONNECT), SOCKS4A proxy (CONNECT) and SOCKS5 proxy (CONNECT and UDP ASSOCIATE).
+[SOCKS4](https://www.openssh.org/txt/socks4.protocol) proxy (CONNECT), [SOCKS4A](https://www.openssh.org/txt/socks4a.protocol) proxy (CONNECT) and [SOCKS5](https://datatracker.ietf.org/doc/html/rfc1928) proxy (CONNECT and UDP ASSOCIATE).
 
-* SOCKS5 supports username/password authentication. SOCKS4 and SOCKS4A support username authentication. BIND is not supported.
-* RFC 1919 requires that both username and password for SOCKS5 username/password authentication be non-empty, but many username/password authentication implementations allow empty username and/or empty password. If you need to connect to a SOCKS5 server that uses username/password authentication with empty username and empty password, please use a custom outbound configuration.
+* SOCKS5 supports no authentication and [username/password authentication](https://datatracker.ietf.org/doc/html/rfc1929) only. SOCKS4 and SOCKS4A support no authentication and username authentication. BIND is not supported.
+* The length of username and the length password for SOCKS5 username/password authentication needs to be [1 to 255](https://datatracker.ietf.org/doc/html/rfc1929#section-2), but many username/password authentication implementations allow empty username and/or empty password. If you need to connect to a SOCKS5 server that uses username/password authentication with empty username and empty password, please use a custom outbound configuration.
 
 ## HTTP
 
-HTTP CONNECT tunnel (HTTP/1.1) and HTTPS CONNECT tunnel (HTTP/1.1). HTTP/2 CONNECT tunnel is supported if TLS is enabled and ALPN negotiates `h2`.
+[HTTP CONNECT](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.6) tunnel (HTTP/1.1) and HTTP CONNECT tunnel (HTTP/1.1) with TLS. [HTTP/2 CONNECT](https://datatracker.ietf.org/doc/html/rfc9113#section-8.5) tunnel is supported if TLS is enabled and ALPN negotiates `h2`.
 
-* Basic authentication is supported. Proxying UDP (as in RFC 9298 or draft-ietf-masque-connect-udp-listen) is not supported.
+* ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
 * A typical HTTP/2 CONNECT tunnel server is Caddy with forwardproxy plugin.
 * V2Ray (as a HTTPS CONNECT tunnel server) does not support HTTP/2, but includes ALPN `h2` in negotiation, causing clients fail to connect when ALPN `h2` is negotiated. Set the ALPN of client to `http/1.1` to avoid this.
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
 ## HTTP/3
 
-HTTP/3 CONNECT tunnel (compatible with Caddy with forwardproxy plugin).
+[HTTP/3 CONNECT](https://datatracker.ietf.org/doc/html/rfc9114#section-4.4) tunnel.
 
-* Basic authentication is supported. Proxying UDP (as in RFC 9298 or draft-ietf-masque-connect-udp-listen) is not supported.
+* ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
 * A typical HTTP/3 CONNECT tunnel server is Caddy with forwardproxy plugin.
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP/3 server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
@@ -198,12 +198,12 @@ HTTP/3 CONNECT tunnel (compatible with Caddy with forwardproxy plugin).
 
 [TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md). This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
 
-* For TCP, it is a standard HTTP/2 or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
+* For TCP, it is a standard HTTP/2 CONNECT tunnel or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
 * Its private ICMP echo over TCP magic address protocol and private health-check over TCP magic address protocol are not implemented by this software.
 
 ## SSH
 
-SSH-2 dynamic port forwarding. password authentication and public key authentication are supported.
+[SSH-2 dynamic port forwarding](https://datatracker.ietf.org/doc/html/rfc4254#section-7.2). password authentication and public key authentication are supported.
 
 * This protocol does not support proxying UDP traffic.
 * The private key for the authentication type "public key" is in PEM format or OpenSSH format.
@@ -379,7 +379,7 @@ Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport
   * **Pinned certificate public key SHA-256**: The more common "certificate public key SHA-256 fingerprint" format (Base64 encoding). The value of this field can be obtained by `openssl x509 -in <cert.pem> -pubkey -noout | openssl dgst -sha256 -binary | openssl enc -base64`.
   * **Pinned certificate chain SHA-256**: A private format (Base64 encoding) of certificate chain fingerprint invented by V2Ray. The value of this field can be obtained by `v2ray tls certChainHash --cert <cert.pem>`.
   * They needs to be used together with "skip certificate verification" if the certificate itself is untrusted or invalid. When using "pinned certificate/certificate public key/certificate chain SHA-256", even if a user does not disable certificate verification, some proxy software in fact disables certificate verification for them, causing some users mistakenly think they can use invalid certificates without disable certificate verification.
-  * "Pinned certificate SHA-256" and "pinned certificate public key SHA-256" means pinning leaf certificate. However, some popular proxy software changed its meaning and allows it to be used as pinning intermediate certificate or pinning root certificate. This software is not compatible with such behavior.
+  * "Pinned certificate SHA-256" and "pinned certificate public key SHA-256" usually means pinning the leaf certificate. However, some popular proxy software changed its meaning and allows it to be used as pinning intermediate certificate or pinning root certificate. This software is not compatible with such behavior.
   * Supporting these custom authentication logic with similar purpose is bad. It is only because they are not convertable, some servers are unwilling to configure them well, and one can only connect to the server insecurely without them.
 * **mTLS**: Mutual TLS. Fill in the certificate text in PEM format and the certificate private key text in PEM format. Some popular proxy software can configure the server into requiring the client to provide a certificate for mutual verification, but this in fact leads to incompatibility with the original protocol and breaks interoperability among various implementations.
 * **uTLS fingerprint**: Use [uTLS](https://github.com/refraction-networking/utls) library to imitate the TLS Client Hello of some popular browsers.
@@ -422,6 +422,7 @@ V2Ray (the modified version by this software) JSONv4 configuration. Half-baked V
 ### Custom config (outbound)
 
 V2Ray (the modified version by this software) JSONv4 `OutboundObject`.
+
 * Unsupported fields are ignored. Global settings in software are applied.
 
 ## Protocols that exist in this software but are not supported
