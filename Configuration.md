@@ -182,7 +182,7 @@ Change source port and destination port regularly. It does not cause any data lo
 [HTTP CONNECT](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.6) tunnel (HTTP/1.1) and HTTP CONNECT tunnel (HTTP/1.1) with TLS. [HTTP/2 CONNECT](https://datatracker.ietf.org/doc/html/rfc9113#section-8.5) tunnel is supported if TLS is enabled and ALPN negotiates `h2`.
 
 * ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
-* A typical HTTP/2 CONNECT tunnel server is Caddy with forwardproxy plugin.
+* A typical HTTP/2 CONNECT tunnel server is [Caddy](https://github.com/caddyserver/caddy) with [forwardproxy plugin](https://github.com/caddyserver/forwardproxy).
 * V2Ray (as a HTTPS CONNECT tunnel server) does not support HTTP/2, but includes ALPN `h2` in negotiation, causing clients fail to connect when ALPN `h2` is negotiated. Set the ALPN of client to `http/1.1` to avoid this.
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
@@ -191,7 +191,7 @@ Change source port and destination port regularly. It does not cause any data lo
 [HTTP/3 CONNECT](https://datatracker.ietf.org/doc/html/rfc9114#section-4.4) tunnel.
 
 * ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
-* A typical HTTP/3 CONNECT tunnel server is Caddy with forwardproxy plugin.
+* A typical HTTP/3 CONNECT tunnel server is [Caddy](https://github.com/caddyserver/caddy) with [forwardproxy plugin](https://github.com/caddyserver/forwardproxy).
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP/3 server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
 ### TrustTunnel
