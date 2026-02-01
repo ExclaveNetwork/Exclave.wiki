@@ -16,9 +16,9 @@ Some standard and non-standard but de facto popular [stream ciphers](https://sha
 
 * An [active detection vulnerability](https://web.archive.org/web/20160829052958/https://github.com/breakwa11/shadowsocks-rss/issues/38) was discovered in stream ciphers and developers attempted to mitigate this issue with OTA, but introduced a new [active detection vulnerability](https://web.archive.org/web/20191002190325/https://printempw.github.io/why-do-shadowsocks-deprecate-ota/). Eventually, due to the lack of integrity protection, stream ciphers were deprecated and superseded by AEAD ciphers. Stream ciphers were even later discovered that attackers can [decrypt communications without knowing the password](https://github.com/edwardzpeng/shadowsocks).
 
-### "None" cipher
+### Cipher "none"
 
-["None" cipher](https://github.com/shadowsocks/shadowsocks-org/issues/161). It is usually called `none`, `plain` or `dummy`.
+["No encryption" cipher](https://github.com/shadowsocks/shadowsocks-org/issues/161). It is usually called `none`, `plain` or `dummy`.
 
 * There is no password, so the password can in fact be any string. Data is transmitted in clear text, thus it is for LAN use or testing purpose only, or it needs to be used together with SIP003 plugins with a secure channel or inside another secure channel.
 
@@ -38,7 +38,7 @@ Remap the first 6 bytes of the IV to printable characters. Around 2022 to 2023, 
 
 ### Shadowsocks 2022
 
-`2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm` and `2022-blake3-chacha20-poly1305` ciphers.
+Cipher `2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm` and `2022-blake3-chacha20-poly1305`.
 
 * Despite nominally recognized as [SIP022](https://shadowsocks.org/doc/sip022.html) and [SIP023](https://shadowsocks.org/doc/sip023.html) by Shadowsocks later, [Shadowsocks 2022](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-1-shadowsocks-2022-edition.md) is a de facto independently-designed new protocol, rather than an improved or modified version of Shadowsocks.
 * If [Extensible Identity Headers](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-2-shadowsocks-2022-extensible-identity-headers.md) (EIH) is used, "password" is in the form of `iPSK0:iPSK1:... :iPSKn:uPSK`.
