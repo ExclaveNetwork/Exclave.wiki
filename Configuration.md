@@ -40,7 +40,7 @@ Remap the first 6 bytes of the IV to printable characters. Around 2022 to 2023, 
 
 Cipher `2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm` and `2022-blake3-chacha20-poly1305`.
 
-* Despite nominally recognized as [SIP022](https://shadowsocks.org/doc/sip022.html) and [SIP023](https://shadowsocks.org/doc/sip023.html) by Shadowsocks later, [Shadowsocks 2022](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-1-shadowsocks-2022-edition.md) is a de facto independently-designed new protocol, rather than an improved or modified version of Shadowsocks, nor is it even new ciphers for Shadowsocks.
+* Despite nominally recognized as [SIP022](https://shadowsocks.org/doc/sip022.html) and [SIP023](https://shadowsocks.org/doc/sip023.html) by Shadowsocks later, [Shadowsocks 2022](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-1-shadowsocks-2022-edition.md) is a de facto independently-designed new protocol, rather than an improved or modified version of Shadowsocks, nor is it even the new ciphers for Shadowsocks.
 * If [Extensible Identity Headers](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-2-shadowsocks-2022-extensible-identity-headers.md) (EIH) is used, "password" is in the form of `iPSK0:iPSK1:... :iPSKn:uPSK`.
 
 ## Trojan
