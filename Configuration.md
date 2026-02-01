@@ -4,34 +4,27 @@
 
 [Shadowsocks](https://shadowsocks.org/doc/what-is-shadowsocks.html) protocol.
 
-### Shadowsocks AEAD ciphers
+### AEAD ciphers
 
 [Shadowsocks AEAD ciphers](https://shadowsocks.org/doc/aead.html). `aes-128-gcm`, `aes-256-gcm`, `chacha20-poly1305`, and non-standard but de facto popular `aes-192-gcm` and `xchacha20-poly1305` are supported.
 
 * In V2Ray, `chacha20-poly1305` is an alias of `chacha20-ietf-poly1305`. In fact, they are [different ciphers](https://github.com/shadowsocks/shadowsocks-org/issues/58) due to historical reason, and `chacha20-poly1305` is not supported by V2Ray.
 
-### Shadowsocks 2022
-
-`2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm` and `2022-blake3-chacha20-poly1305` ciphers.
-
-* Despite nominally recognized as [SIP022](https://shadowsocks.org/doc/sip022.html) and [SIP023](https://shadowsocks.org/doc/sip023.html) by Shadowsocks later, [Shadowsocks 2022](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-1-shadowsocks-2022-edition.md) is a de facto independently-designed new protocol, rather than an improved or modified version of Shadowsocks.
-* If [Extensible Identity Headers](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-2-shadowsocks-2022-extensible-identity-headers.md) (EIH) is used, "password" is in the form of `iPSK0:iPSK1:... :iPSKn:uPSK`.
-
-### Shadowsocks stream ciphers
+### Stream ciphers
 
 Some standard and non-standard but de facto popular [Shadowsocks stream ciphers](https://shadowsocks.org/doc/stream.html) are supported. [One-time authentication](https://web.archive.org/web/20160121075803/http://shadowsocks.org/en/spec/one-time-auth.html) (OTA) is not supported.
 
 * An [active detection vulnerability](https://web.archive.org/web/20160829052958/https://github.com/breakwa11/shadowsocks-rss/issues/38) was discovered in Shadowsocks stream ciphers and developers attempted to mitigate this issue with OTA, but introduced a new [active detection vulnerability](https://web.archive.org/web/20191002190325/https://printempw.github.io/why-do-shadowsocks-deprecate-ota/). Eventually, due to the lack of integrity protection, Shadowsocks stream ciphers were deprecated and superseded by Shadowsocks AEAD ciphers. Shadowsocks stream ciphers were even later discovered that attackers can [decrypt communications without knowing the password](https://github.com/edwardzpeng/shadowsocks).
 
-### Shadowsocks none cipher
+### "None" cipher
 
-[Shadowsocks none cipher](https://github.com/shadowsocks/shadowsocks-org/issues/161). It is usually called `none`, `plain` or `dummy`.
+["None" cipher](https://github.com/shadowsocks/shadowsocks-org/issues/161). It is usually called `none`, `plain` or `dummy`.
 
 * Password is not verified so it can be any string. Data is transmitted in clear text, thus it is for LAN use or testing purpose only, or it needs to be used together with SIP003 plugins with a secure channel or inside another secure channel.
 
 ### Plugin
 
-[Shadowsocks SIP003 plugin](https://shadowsocks.org/doc/sip003.html).
+[SIP003 plugin](https://shadowsocks.org/doc/sip003.html).
 
 * v2ray-plugin and obfs-local (a.k.a. simple-obfs) can be used without installing standalone plugins. You can install and use plugins designed for Shadowsocks Android. simple-obfs has been deprecated and superseded by v2ray-plugin. simple-obfs can be distinguished from normal HTTP/TLS services.
 * Proxying UDP (informal [SIP003u/SIP011](https://github.com/shadowsocks/shadowsocks-org/issues/180)) is not supported. Plugins are not applied to UDP.
@@ -41,6 +34,13 @@ Some standard and non-standard but de facto popular [Shadowsocks stream ciphers]
 ### ReducedIvHeadEntropy
 
 Remap the first 6 bytes of the IV to printable characters. Around 2022 to 2023, [this mechanism was reported](https://gfw.report/publications/usenixsecurity23/en/) exempted by the firewall in certain regions but it also creates extremely obvious characteristics. Do NOT abuse exemption mechanism if NOT backed into a corner.
+
+### Shadowsocks 2022
+
+`2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm` and `2022-blake3-chacha20-poly1305` ciphers.
+
+* Despite nominally recognized as [SIP022](https://shadowsocks.org/doc/sip022.html) and [SIP023](https://shadowsocks.org/doc/sip023.html) by Shadowsocks later, [Shadowsocks 2022](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-1-shadowsocks-2022-edition.md) is a de facto independently-designed new protocol, rather than an improved or modified version of Shadowsocks.
+* If [Extensible Identity Headers](https://github.com/Shadowsocks-NET/shadowsocks-specs/blob/main/2022-2-shadowsocks-2022-extensible-identity-headers.md) (EIH) is used, "password" is in the form of `iPSK0:iPSK1:... :iPSKn:uPSK`.
 
 ## Trojan
 
