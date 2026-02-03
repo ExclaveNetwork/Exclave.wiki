@@ -231,7 +231,7 @@ User-space [WireGuard](https://www.wireguard.com/papers/wireguard.pdf) used as a
 
 ## ShadowTLS
 
-ShadowTLS [v2](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-en.md) and [v3](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-en.md). Yet another protocol that ["steals" the certificates of other websites](https://www.ihcblog.com/a-better-tls-obfs-proxy/). Some targeted websites will treat this behavior as harassment.
+ShadowTLS [v2](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-en.md) and [v3](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-en.md). Yet another protocol that bahaves as if it [performs a TLS handshake with a legit website](https://www.ihcblog.com/a-better-tls-obfs-proxy/). Some target websites will treat this behavior as harassment.
 
 * This protocol does not support proxying UDP traffic.
 * It is not a complete protocol that can be used independently. The usual usage to construct a proxy chain with protocols like Shadowsocks.
@@ -396,11 +396,11 @@ Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport
 
 ### REALITY
 
-Yet another [protocol](https://github.com/XTLS/REALITY) that "steals" the certificates of other websites. Some targeted websites will treat this behavior as harassment.
+Yet another TLS-like [protocol](https://github.com/XTLS/REALITY) that bahaves as if it performs a TLS handshake with a legit website. Some target websites will treat this behavior as harassment.
 
 * Similar ideas and actual code like this protocol had appeared (e.g. [Cloak](https://github.com/cbeuw/Cloak), circa 2019) before the appearance of this protocol (circa 2023).
 * Because Xray hardcodes its version code into the protocol field and its servers can be configured to refuse providing services to clients that do not meet their version code requirements, this software hardcodes an Xray version code in the protocol field and the hardcoded Xray version code may cause some Xray servers refuse to provide services for you.
-* This protocol relies on specific TLS key agreements. It [has made](https://github.com/XTLS/REALITY/commit/f07c896f719a28e829cb9071d927a73ff30341e9) and will have to continuously make breaking changes to adapt for new TLS key agreements. Enable "disable REALITY X25519MLKEM768" if the target website you "steal" supports X25519MLKEM768 and you are using a uTLS fingerprint that supports X25519MLKEM768 and the server does not support the breaking change of REALITY X25519MLKEM768.
+* This protocol relies on specific TLS key agreements. It [has made](https://github.com/XTLS/REALITY/commit/f07c896f719a28e829cb9071d927a73ff30341e9) and will have to continuously make breaking changes to adapt for new TLS key agreements. Enable "disable REALITY X25519MLKEM768" if the target website supports X25519MLKEM768 and you are using a uTLS fingerprint that supports X25519MLKEM768 and the server does not support the breaking change of REALITY X25519MLKEM768.
 * Short ID: Usually used by servers to provide differentiated treatment or even refuse to provide services for various clients.
 * uTLS fingerprint: Use uTLS library to imitate the TLS Client Hello of some popular browsers. Xray enforces uTLS for this protocol.
 * Xray explicitly disallows using REALITY with WS or HTTPUpgrade, but sing-box does not have this restriction. No matter how, such usage is not recommended.
@@ -460,7 +460,7 @@ sing-mux operates on UDP in the form of "UDP over TCP", and it conflicts with si
 
 A QUIC-like [protocol](https://github.com/spongebob888/shadowquic/blob/main/PROTOCOL.pdf). The variant of "stealing" the TLS certificates of other websites on QUIC.
 
-[JLS](https://github.com/JimmyHuang454/JLS) is used to "steal" the QUIC certificates of other websites.
+[JLS](https://github.com/JimmyHuang454/JLS) is used to bahave as if it performs a QUIC handshake with a legit website. Some target websites will treat this behavior as harassment.
 
 Installing a standalone plugin is required.
 
