@@ -350,7 +350,7 @@ Derived from [Tor pluggable transport "meek"](https://gitlab.torproject.org/tpo/
 
 ### XHTTP
 
-Previously known as "[SplitHTTP](https://github.com/XTLS/Xray-core/discussions/4113)". It is designed to encapsulate uplink traffic into HTTP/1.1 POST requests (`packet-up`) to abuse almost any CDN, or into HTTP/2 streams or HTTP/3 streams (`stream-up` and `stream-one`) to abuse Cloudflare CDN.
+Previously known as "[SplitHTTP](https://github.com/XTLS/Xray-core/discussions/4113)". It is designed to encapsulate uplink traffic into HTTP POST requests and encapsulate downlink traffic into stream-style HTTP GET requests. It uses packet-style uplink (`packet-up`) to abuse almost any CDN, and stream-style uplink (`stream-up` and `stream-one`) to abuse Cloudflare CDN.
 
 * `stream-up` and `stream-one` will add gRPC header to mislead Cloudflare into thinking it is gRPC in order to facilitate abusing Cloudflare CDN. `stream-one` is an incompatible fork of "HTTP transport".
 * Because Xray often makes breaking changes to this protocol, if this software is not updated (or you are using an older version of this software), you may not be able to connect to a newer version of Xray server.
