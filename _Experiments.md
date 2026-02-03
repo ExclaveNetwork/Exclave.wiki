@@ -41,5 +41,6 @@ key3=value3,value4
 * `discardIPv6BasedOnNetwork`: Determine whether to discard IPv6 packets or not at the network layer based on the present of non-local link IPv6 addresses (fe80::/10) on the outgoing network interface. The discarding behavior happens before TCP handshake. This is a temporarily option.
 * `useInternalObfsLocal`: Always use internal simple-obfs implementation even if the standalone plugin has been installed.
 * `useInternalV2RayPlugin`: Always use internal v2ray-plugin implementation even if the standalone plugin has been installed.
+* `disableShadowsocksPluginConfigActivity`: When editing Shadowsocks plugin options, do not launch `ConfigActivity` of the plugin and use a text input box.
 
 <!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->
