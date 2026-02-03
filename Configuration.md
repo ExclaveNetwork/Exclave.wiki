@@ -295,7 +295,7 @@ Also known as "mKCP". It is actually a [private protocol](https://www.v2fly.org/
 
 * If seed is specified, traffic will be obfuscated using XOR, which has been proven to be [accurately identifiable](https://github.com/v2ray/v2ray-core/issues/2530). If seed is specified, traffic will be obfuscated using the AES-128-GCM algorithm. Seed cannot be used to ensure the security of communication content.
 * "Obfuscation header type" is basically some poor quality obfuscations that are not censorship-resistant.
-* Xray made breaking changes, split XOR obfuscation and AES-128-GCM obfuscation out of KCP, leading to the emergence of a KCP transport that neither uses XOR obfuscation nor uses AES-128-GCM obfuscation, which is incompatible with the original KCP transport. This software does not support such a KCP transport.
+* Xray made breaking changes, split XOR obfuscation and AES-128-GCM obfuscation out of KCP, leading to the emergence of a KCP transport that neither uses XOR obfuscation nor uses AES-128-GCM obfuscation and a KCP transport that uses AES-128-GCM obfuscation with empty password. They are incompatible with the original KCP transport and they are not supported by this software.
 
 
 ### WS
