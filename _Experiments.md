@@ -8,6 +8,8 @@ Set the listening address for pprof HTTP service. If `127.0.0.1:6060` is set, th
 
 One per line. Error detection is not perform on these values and incorrect values may cause the software to crash.
 
+[`.properties`](https://en.wikipedia.org/wiki/.properties) format is used.
+
 ```
 key1=value1
 key2=value2
