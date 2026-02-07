@@ -167,7 +167,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 * If not specified, the client and server of the original official implementation of TUIC and its derivatives do not use ALPN, but the client and server of mihomo use ALPN `h3`. You need to explicitly set ALPN to `h3` to connect to a mihomo server.
 * It is "[highly recommended](https://github.com/tuic-protocol/tuic/blob/0acf4844c46e63b83eab3e58069fe8c060509974/tuic-client/README.md?plain=1#L75)" to disable "zero-RTT handshake" as it is vulnerable to replay attacks. This does impact much on the performance.
-* Due to the flawed authentication procedure, this protocol has several [active detection issues](https://github.com/tuic-protocol/tuic/issues/67#issuecomment-1196862427), which can be accurately distinguished from normal QUIC on server side.
+* Due to the flawed authentication mechanism, this protocol has several [active detection issues](https://github.com/tuic-protocol/tuic/issues/67#issuecomment-1196862427), which can be accurately distinguished from normal QUIC on server side.
 
 ## Juicity
 
@@ -463,6 +463,12 @@ A QUIC-like [protocol](https://github.com/spongebob888/shadowquic/blob/main/PROT
 [JLS](https://github.com/JimmyHuang454/JLS) is used to bahave as if it performs a QUIC handshake with a legit website. Some target websites will treat this behavior as harassment.
 
 Installing a standalone plugin is required.
+
+#### SunnyQUIC
+
+It is the "twin protocol" of ShadowQUIC. It provides an authentication mechanism at the QUIC layer instead of using JLS to authenticate.
+
+This protocol has [active detection issues](https://github.com/tuic-protocol/tuic/issues/67#issuecomment-1196862427) consistent with TUIC, which can be accurately distinguished from normal QUIC on server side.
 
 </details>
 
