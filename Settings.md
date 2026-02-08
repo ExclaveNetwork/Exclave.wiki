@@ -173,6 +173,7 @@ This option is enabled by default and disabling it is strongly discouraged. It i
 The following limitations exist (including but not limited to):
 
 - If the "password" is used for encryption, its strength is not checked;
+- For certain protocols, this does not mean replay attack can't be proceeded;
 - Custom configurations are not checked;
 - If a Shadowsocks configuration uses a plugin other than obfs-local (simple-obfs) or v2ray-plugin, it cannot be checked;
 - This does not mean that the fact that you are using a proxy can't be detected;
