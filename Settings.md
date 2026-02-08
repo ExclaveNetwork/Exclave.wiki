@@ -164,6 +164,25 @@ Apply TLS record fragmentation or TCP Segmentation or both to TLS Client Hello. 
 
 - Do NOT abuse exemption mechanism if NOT backed into a corner.
 
+### Security tips
+
+Display warnings for profiles with equivalent security to cleartext. The transmitted content of the profiles with warning displayed can be decrypt by a man-in-the-middle attacker.
+
+This option is enabled by default and disabling it is strongly discouraged. It is highly recommended not to use configurations with the warning displayed.
+
+The following limitations exist (including but not limited to):
+
+- If the "password" is used for encryption, its strength is not checked;
+- Custom configurations are not checked;
+- If a Shadowsocks configuration uses a plugin other than obfs-local (simple-obfs) or v2ray-plugin, it cannot be checked;
+- This does not mean that the fact that you are using a proxy can't be detected;
+- This does not mean that if the password or private key, etc. is leaked, the transmitted content still can't be decrypted;
+- This does not mean that if your local environment is insecure, the transmitted content still can't be decrypted;
+- This does not mean that if this software has unknown vulnerabilities, the transmitted content still can't be decrypted;
+- This does not mean that as technology advances, the transmitted content still can't be decrypted by the future technologies;
+- Configurations with server addresses of `localhost`, `::1`, or `127.0.0.0/8` will not trigger the warning, but a false positive will occur if the server address is a domain name resolved to `::1` or `127.0.0.0/8`.
+- Security tips are provided in the hope that it will be useful, but **WITHOUT ANY WARRANTY**.
+
 ### Remote DNS/Direct DNS
 
 Format: one per line. No parallel queries.
