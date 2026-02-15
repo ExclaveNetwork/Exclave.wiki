@@ -451,7 +451,7 @@ UDP over stream: This is the [variant](https://sing-box.sagernet.org/zh/configur
 
 This is a magic address [private protocol](https://sing-box.sagernet.org/configuration/shared/multiplex/) for multiplexing from sing-box. It is NOT part of the original protocol (i.e. Shadowsocks, Shadowsocks 2022, Trojan, VMess and VLESS).
 
-sing-mux operates on UDP in the form of "UDP over TCP", and it conflicts with sing-uot.
+sing-mux operates on UDP in the form of "UDP over TCP", so it conflicts with sing-uot. If you must enable both of them, TCP will use sing-mux and UDP will use sing-uot.
 
 * h2mux: The mutiplexing mechanism from [Go HTTP/2 library](https://golang.org/x/net/http2) is used.
 * smux: [Smux](https://github.com/xtaci/smux) is used.
