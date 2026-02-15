@@ -395,7 +395,7 @@ Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport
 * **uTLS fingerprint**: Use [uTLS](https://github.com/refraction-networking/utls) library to imitate the TLS Client Hello of some popular browsers.
   * This helps circumvent censorship of TLS Client Hello fingerprinting, but also exposes some additional patterns because of parroting (as [*The Parrot is Dead*](https://people.cs.umass.edu/~amir/papers/parrot.pdf)). Do not use if the fingerprint of Go is not blocked, and do not rely on it as a long-term solution if you have to use it.
   * Unavailable for QUIC-based protocols.
-* **ECH Config**: Fill it with ECH Config to enable Encrypted Client Hello.
+* **ECH Config**: Fill it with ECH Config in Base64 format to enable Encrypted Client Hello. If ECH is enabled but ECH Config is not filled, direct DNS will be used to query HTTPS record to obtain ECH Config. If obtaining ECH Config fails, connection will be terminated.
 
 ### REALITY
 
