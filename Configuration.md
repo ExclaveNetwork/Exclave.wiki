@@ -310,6 +310,7 @@ Also known as "WebSocket". It is actually a private protocol based on WebSocket.
 * If "early data header name" is not empty, early data is appended to header (invented by Xray, which uses an early data header name of `Sec-WebSocket-Protocol`; V2Ray supports customize early data header name).
 * Xray uses max early data as part of path (`?ed=[number]`) rather than use a new field. This is not supported by this software and you need to remove the `?ed=[number]` part of the path and correctly fill in "max early data" and "early data header name".
 * If Host is not specified but SNI is specified, Xray uses SNI rather than server address as Host. You need to resolve this compatibility issue yourself.
+* Xray ignores the ALPN set by the user and always uses `http/1.1` as the ALPN. You need to resolve this compatibility issue yourself. This protocol does not support so-called "WebSocket over HTTP/2" or "WebSocket over HTTP/3".
 * Browser forwarding: Use Android System WebView to forward WebSocket to achieve the goal of "using browser fingerprint".
   * If you use a custom config, you need to connect with a browser yourself and exclude the browser from per-app VPN.
   * Please download `v2ray-extra.zip` from [v2ray-core](https://github.com/v2fly/v2ray-core/releases) and put `index.html` and `index.js` into `Android/data/[package name]/files`, or import them as route assets.
@@ -346,6 +347,7 @@ Derived from [Tor pluggable transport "WebTunnel"](https://gitlab.torproject.org
 * Xray uses `?ed=[number]` as part of path (rather than use a new field) to indicate that "0-RTT" should be used. You need to remove the `?ed=[number]` part of the path.
 * V2Ray additionally supports setting "early data" to achieve the goal of "RTT reduction". Early data is used as a header.
 * If Host is not specified but SNI is specified, Xray uses SNI rather than server address as Host. You need to resolve this compatibility issue yourself.
+* Xray ignores the ALPN set by the user and always uses `http/1.1` as the ALPN. You need to resolve this compatibility issue yourself.
 
 ### Meek
 
