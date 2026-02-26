@@ -171,6 +171,7 @@ Change source port and destination port regularly. It does not cause any data lo
 * If not specified, the client and server of the original official implementation of TUIC and its derivatives do not use ALPN, but the client and server of mihomo use ALPN `h3`. You need to explicitly set ALPN to `h3` to connect to a mihomo server.
 * It is "[highly recommended](https://github.com/tuic-protocol/tuic/blob/0acf4844c46e63b83eab3e58069fe8c060509974/tuic-client/README.md?plain=1#L75)" to disable "zero-RTT handshake" as it is vulnerable to replay attacks. This does impact much on the performance.
 * Due to the flawed authentication mechanism, this protocol has several [active detection issues](https://github.com/tuic-protocol/tuic/issues/67#issuecomment-1196862427), which can be accurately distinguished from normal QUIC on server side.
+* Disable SNI: The "SNI" in this software in fact means "ServerName". If "disable SNI" is enabled, SNI will not be sent but "ServerName" will still be used for certificate verification. The behavior of "disable SNI" in different TUIC implementations may vary.
 
 ## Juicity
 
@@ -206,8 +207,9 @@ Change source port and destination port regularly. It does not cause any data lo
 
 [TrustTunnel](https://github.com/TrustTunnel/TrustTunnel/blob/65f55524c800051df8bd66b1874982234451a031/PROTOCOL.md) Protocol. This is in fact a proxy protocol, rather than a so-called "VPN protocol" as its developer claims.
 
-* For TCP, it is a standard HTTP/2 CONNECT tunnel or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
+* For TCP, it is basically a standard HTTP/2 CONNECT tunnel or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
 * Its private ICMP echo over TCP magic address protocol and private health-check over TCP magic address protocol are not implemented by this software.
+* ServerNameToVerify: The "SNI" in this software in fact means "ServerName". If "ServerNameToVerify" is not empty, "ServerName" will be used as the SNI if applicable, and "ServerNameToVerify" will be used for certificate verification. This option is to match the `custom_sni` in TrustTunnel. If `custom_sni` is not empty, `custom_sni` is corresponded to "ServerName" and `hostname` is corresponded to "ServerNameToVerify"; otherwise `hostname` is corresponded to "ServerName".
 
 ## SSH
 
@@ -278,6 +280,7 @@ TCP "multiplexing". It is actually a private protocol named [Mux.Cool](https://w
 * These "transports" only support proxying TCP and are not applied to UDP.
 * Not all permutations of protocols and "transports" are valid.
 * Do NOT use CDN-abusing protocols if NOT backed into a corner.
+* What's worse, in addition to "transport", Xray invented "finalmask", which can be infinitely nested and applied to TCP and UDP, to further contaminate the name and specification of the protocols. This software does not support "finalmask".
 
 ### TCP (No transport)
 
@@ -321,6 +324,7 @@ Also known as "H2". This confusing name actually means HTTP/2.
 
 * The format of host: one per line. [`www.example.com`](https://github.com/v2fly/v2ray-core/blob/143b1c86ff3388289a116c57ec60ad220771c4d6/transport/internet/http/config.go#L13) will be used if not specified.
 * This is called "H2 transport" in Clash/mihomo. In sing-box, this is "HTTP transport" with TLS.
+* An "HTTP transport" that used HTTP/3 has ever existed in Xray but was later removed. This software does not support it.
 
 ### QUIC
 
@@ -379,7 +383,7 @@ Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport
 ### TLS
 
 * **SNI**: Server Name Indication. If empty, server address will be used.
-  * This field in fact means [ServerName](https://pkg.go.dev/crypto/tls#Config) (used for both verification and name indication) in Go standard TLS library (or the uTLS library), not SNI.
+  * This field in fact means the "[ServerName](https://pkg.go.dev/crypto/tls#Config)" in Go standard TLS library (or the uTLS library), not SNI. If "ServerName" is a domain name, it will be used for certificate verification and used as the SNI. If "ServerName" is an IP address, it will be used for certificate verification and SNI will not be sent.
 * **ALPN**: Application Layer Protocol Negotiation. Format: one per line.
   * V2Ray's default ALPN behavior (if ALPN is not specified or is an empty array) is chaotic, you may need to set the appropriate ALPN.
 * **Skip certificate verification**: Known as "allow insecure" in V2Ray. Enabling this option without deploying other security measures leads to the success of man-in-the-middle attacks. **Do NOT enable unless you know what you are doing.**
@@ -424,7 +428,7 @@ Strategy: Random, leastPing, and leastLoad. Incompatible with proxy chain.
 
 ## Custom config
 
-Configs exported by this software can be a reference. You may need to read the source code for this. Document contributions welcome.
+Configs exported by this software can be a reference. You may need to read the source code for this. Document contributions welcome. Custom config has no compatibility guarantee.
 
 ### Custom config (full)
 

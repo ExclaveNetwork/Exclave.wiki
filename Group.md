@@ -36,7 +36,7 @@ Due to the URI schemes of a mess and the JSON-like and YAML-like formats full of
 
 #### Share link (URI and URI-like strings)
 
-Share link with public specification, or a collection of share links joint by newline (`\n` or `\r\n` or `\r`), or the Base64 (standard or URL-safe, with or without padding) encoded form of the collection.
+Share link with public specification, or a collection of share links joint by newline (`\n` or `\r\n` or `\r`), or the Base64 (standard, URL-safe or MIME, with or without padding) encoded form of the collection.
 
 While it is possible to parse some undocumented shared link fields of unknown origin, there is no guarantee.
 
@@ -54,6 +54,7 @@ Some URI scheme maintainers intend to promote their own software and restrict us
 |AnyTLS|[URI 格式](https://github.com/anytls/anytls-go/blob/main/docs/uri_scheme.md)|✓|✓|
 |Juicity|[Link Format](https://github.com/juicity/juicity?tab=readme-ov-file#link-format)|✓|✓|
 |mieru|[Simple Sharing Link](https://github.com/enfein/mieru/blob/main/docs/client-install.md#simple-sharing-link)|✓|✓|
+|TrustTunnel|[TrustTunnel Deep Link Specification](https://github.com/TrustTunnel/TrustTunnel/blob/8856e7ba83ae0c9faace78aaf9a95b1b291cd3ed/DEEP_LINK.md)|✓|✓|
 
 The backup link starts with `exclave://` is from SagerNet's private "SN link" starting with `sn://`. It is in fact the binary dump of internal database and it does not guarantee forward or backward compatibility. It should only be used for local backup and restore of software settings, and should NOT be used for share. It continues to exist only because alternative is not currently implemented, and it will be removed once a suitable backup and restore solution is implemented in the future.
 
