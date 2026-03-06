@@ -284,6 +284,8 @@ Interrupt existing connections when network changes (such as switching between W
 
 Although DNS over TCP and DNS over TLS can utilize connection reuse, it is not implemented in this software. Some UDP/QUIC-based protocols are included because they may be carried over a UDP over TCP protocol.
 
+It is not recommended to disable this option. This option may be enforced and removed in the future.
+
 ### Use alternative method to query installed packages
 
 Instead of using `getInstalledPackages` or `getInstalledApplications` to query installed packages, add
