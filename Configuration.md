@@ -145,7 +145,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 ## mieru
 
-[mieru](https://github.com/enfein/mieru) version 3. A proxy protocol with the characteristic of random traffic, and with multiplexing, random padding and replay protection. "mieru" is the name of its client. Its server is called "mita".
+[mieru](https://github.com/enfein/mieru) version 3. A proxy protocol with random (or custom) traffic pattern, and with multiplexing, random padding and replay protection. "mieru" is the name of its client. Its server is called "mita".
 
 * "Server port" will be ignored if "server port range" is not empty. A port within the port range is selected randomly.
 * The format of port range:
