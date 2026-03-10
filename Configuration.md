@@ -143,15 +143,6 @@ Change source port and destination port regularly. It does not cause any data lo
   The app will replace LF (`\n`) by CRLF (`\r\n`) automatically.
 * Proxying UDP is not supported.
 
-#### Why not use [cronet-go](https://github.com/SagerNet/cronet-go) to eliminate the need for plugin?
-
-<details>
-
-- F-Droid requires that non-asset binaries be compiled from source, and the toolchains (except for some specific ones) for compilation must also be compiled from source. Therefore, statically linking the cronet-go binaries is not feasible, and compiling from source is also practically impossible (it requires using the Chromium Clang toolchain, which is distributed in binary form).
-- Unusual characteristics caused by older versions of Chromium should be avoided. Chromium releases a new major version every month, then NaïveProxy follows Chromium, and cronet-go then follows NaïveProxy. cronet-go's update progress is almost certainly always behind the upstream. Even if cronet-go kept up with the upstream progress, this software would still need frequent new releases to update the built-in cronet-go.
-
-</details>
-
 ## mieru
 
 [mieru](https://github.com/enfein/mieru) version 3. A proxy protocol with the characteristic of random traffic, and with multiplexing, random padding and replay protection. "mieru" is the name of its client. Its server is called "mita".
