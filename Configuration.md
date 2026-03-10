@@ -154,6 +154,7 @@ Change source port and destination port regularly. It does not cause any data lo
   1237-1337
   ```
 * Protocol "TCP" uses TCP to transmit both TCP and UDP. Protocol "UDP" uses a custom reliable UDP protocol to transmit both TCP and UDP.
+* Traffic pattern: Unfortunately this field is a Base64-encoded protobuf message. Please refer to [mieru's documentation](https://github.com/enfein/mieru/blob/v3.28.0/docs/traffic-pattern.md#viewing-and-exporting) for instructions on how to generate it.
 
 ## TUIC
 
