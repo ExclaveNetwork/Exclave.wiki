@@ -412,7 +412,6 @@ Order: front proxy (entry node) is at the top and landing proxy (exit node) is a
 
 * Shadowsocks with SIP003 plugin can be the front proxy only.
 * A proxy with WebSocket browser forwarding or XHTTP browser forwarding enabled can be the front proxy only.
-* WireGuard can be the landing proxy only (not sure this is the expected behavior or a bug).
 
 ## Load balancing
 
