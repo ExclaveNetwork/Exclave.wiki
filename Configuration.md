@@ -263,7 +263,7 @@ TCP "multiplexing". It is actually a private protocol named [Mux.Cool](https://w
   * ["Global ID" and "UoT Migration"](https://github.com/XTLS/Xray-core/commit/be23d5d3b741268ef86f27dfcb06389e97447e87) is not supported.
   * Xray enforces XUDP in many ways, so some software uses XUDP for VLESS-related protocols, even if not explicitly set.
 * **Packet (PacketAddr)**: [Seen in V2Ray](https://github.com/v2fly/v2ray-core/pull/1507).
-  * Due to design flaw in this sub-protocol, its destination address only supports IPv4 and IPv6. It is not possible to use domain name as the destination address without extending the current sub-protocol. This software does not apply this sub-protocol when the destination address of UDP is a domain name.
+  * The destination address only supports IPv4 and IPv6. It is impossible to use domain name as the destination address without extending the current sub-protocol. This software does not apply this sub-protocol when the destination address of UDP is a domain name.
 
 ## Transport
 
