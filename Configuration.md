@@ -104,10 +104,11 @@ A UUID of version 4.
 
 [Hysteria 2 Protocol](https://v2.hysteria.network/docs/developers/Protocol/). It is more like a QUIC-based network acceleration tool rather than a proxy protocol. It uses HTTP/3 for authentication, and it uses QUIC stream to relay TCP and QUIC Datagram to relay UDP.
 
-* It attempts to use Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control if upload speed or download speed is set. Do not set upload speed and download speed to use BBR congestion control rather than the bandwidth-robbing Brutal "congestion control".
-* It should be noted that BBR congestion control (specifically v1) completely ignores packet loss mechanisms after a specific bandwidth is detected, which can lead to serious fairness issues in some cases. This has been effectively resolved in BBR v3, but Hysteria 2 only implements BBR v1 currently.
+* For upload and download, if upload speed or download speed is set, it uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control (unless the server disallows). Do not set upload speed and download speed to use New Reno congestion control (quic-go bundled) or BBR v1 congestion control (Hysteria 2 modified version) rather than the bandwidth-robbing Brutal "congestion control".
+* BBR v1 congestion control completely ignores packet loss mechanisms after a specific bandwidth is detected, and leads to serious fairness issues as well (no matter it is configured as "conservative", "standard" or "aggressive", these vocabularies are invented by Hysteria 2 rather than BBR). This has been effectively resolved in BBR v2 and BBR v3, but the BBR used in Hysteria 2 is BBR v1.
 * If you use "userpass" authentication in the official Hysteria2 server, the "password" format is `username:password`. Username containing a colon does not work. Because of historical reason, old versions of official Hysteria2 server does not support username with Unicode uppercase letters, and new versions of official Hysteria2 server [convert username to Unicode lowercase](https://github.com/apernet/hysteria/commit/e1df8aa4e2aa0100cd46790afbbb0788e0d741f5), and non-official Hysteria implementation may not have this behavior.
 * If `ignore_client_bandwidth` is enabled and upload speed and download speed are configured, sing-box server only allows clients using Brutal "congestion control" and rejects clients using BBR congestion control. You need to configure upload speed and download speed yourself.
+* For upload and download, if upload speed or download speed is set, setting congestion control to `reno` or `bbr` does not mean New Reno or BBR will be used. Brutal will always be used if the server allows; New Reno or BBR will only be used if the server disallows Brutal.
 
 ### Salamander Obfuscation
 
@@ -367,10 +368,10 @@ May be a typo of [Mekya](https://github.com/v2fly/v2ray-core/pull/3120) or the o
 
 ### Hysteria2
 
-Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport".
+Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport". In Xray, it is referred to as "Hysteria".
 
-* It uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control if upload speed or download speed is set. Do NOT set upload speed and download speed to use BBR congestion control rather than the bandwidth-robbing Brutal "congestion control".
-* It should be noted that BBR congestion control (specifically v1) completely ignores packet loss mechanisms after a specific bandwidth is detected, which can lead to serious fairness issues in some cases. This has been effectively resolved in BBR v3, but Hysteria 2 only implements BBR v1 currently.
+* For upload and download, if upload speed or download speed is set, it uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control (unless the server disallows). Do not set upload speed and download speed to use Reno congestion control (quic-go bundled) or BBR v1 congestion control (Hysteria 2 modified version) rather than the bandwidth-robbing Brutal "congestion control".
+* BBR v1 congestion control completely ignores packet loss mechanisms after a specific bandwidth is detected, and leads to serious fairness issues as well. This has been effectively resolved in BBR v2 and BBR v3, but the BBR version used in Hysteria 2 is BBR v1.
 
 ### TLS
 
