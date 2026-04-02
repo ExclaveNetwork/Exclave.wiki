@@ -8,6 +8,10 @@ Another method to construct a simple proxy chain.
 
 "Front proxy" is the entry node and "landing proxy" is the exit node.
 
+Balancer or custom full config can't be the front proxy or the landing proxy.
+
+Front proxy and landing proxy will not be applied to custom full config, balancer or proxy chain.
+
 ## Subscription
 
 Some service providers (so-called "airport") and software providing services (so-called "airport panel") provide differentiated treatment or even refuse to provide service judging by the user agent. You may have to configure a suitable user agent yourself.
