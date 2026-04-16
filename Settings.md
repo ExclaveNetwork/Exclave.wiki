@@ -238,11 +238,15 @@ Some are added by this software and does not exist in the original V2Ray.
   - It is also for the distorting demand that control the "IP address preference" of DNS resolving.
  - You should understand computer networking enough and know the countless side effects and limitations for fake DNS. These issues include but are not limited to: break applications relying on the correct DNS responses to work; break UDP NAT mapping behavior; break proxy-in-proxy.
 
-### Enable SOCKS inbound
+### Enable SOCKS5 inbound
 
 Enable a SOCKS inbound listening on TCP and UDP `127.0.0.1` (`::` if "allow connections from LAN" is enabled).
 
 Some applications can explicitly configured to use a SOCKS proxy.
+
+SOCKS5 UDP lacks authentication mechanism. If UDP support is enabled, username/password authentication can always be bypassed.
+
+This SOCKS5 inbound is compatible with SOCKS4 and SOCKS4A if username/password authentication is not enabled.
 
 ### Enable HTTP inbound
 
@@ -252,7 +256,7 @@ Some applications can explicitly configured to use an HTTP proxy.
 
 #### Append HTTP proxy to VPN
 
-Only available on Android 10+. Some applications respect HTTP proxy appended to VPN and their traffic will not go through the TUN interface.
+Only available on Android 10+. Only available when 'Basic' authentication is not enabled. Some applications respect HTTP proxy appended to VPN and their traffic will not go through the TUN interface.
 
 - [Some applications](https://github.com/MetaCubeX/ClashMetaForAndroid/blob/bc8c24af3b3c9375df41ac9172494ea19dd17747/service/src/main/java/com/github/kr328/clash/service/TunService.kt#L227-L247) refuse to work normally if they detect the appended HTTP proxy. You can add their domain names in the exception list (one per line). A better method is to bypass them in "per-app VPN".
 

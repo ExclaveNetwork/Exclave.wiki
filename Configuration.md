@@ -425,7 +425,60 @@ Configs exported by this software can be a reference. You may need to read the s
 ### Custom config (full)
 
 V2Ray (the modified version by this software) JSONv4 configuration. Half-baked V2Ray JSONv5 configuration is not supported.
-* Some parameters in a full configuration are enforced to be modified to make them work on Android. See [SagerNet document * Custom config (V2Ray)](https://web.archive.org/web/20230309145401/https://sagernet.org/configuration/).
+
+* Some parameters in a full configuration are enforced to be modified to make them work on Android.
+
+0.17.30 and before: Refer to [SagerNet document * Custom config (V2Ray)](https://web.archive.org/web/20230309145401/https://sagernet.org/configuration/).
+
+Since 0.17.31:
+
+- Inbound is not required. Traffic from TUN does not go through the inbounds.
+
+- Inbound tag "socks", "tun" and "dns-in" are reserved. Do not use them in inbounds.
+
+- The configuration requires the presence of a DNS outbound, and DNS traffic from TUN (with tag "dns-in") must be routed to this DNS outbound.
+
+Example configuration:
+
+<details>
+
+```json
+{
+  "dns": {
+    "servers": [
+      {
+        "address": "localhost"
+      }
+    ]
+  },
+  "log": {
+    "loglevel": "debug"
+  },
+  "outbounds": [
+    {
+      "protocol": "freedom"
+    },
+    {
+      "protocol": "dns",
+      "tag": "dns-out"
+    }
+  ],
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "inboundTag": [
+          "dns-in"
+        ],
+        "outboundTag": "dns-out",
+        "type": "field"
+      }
+    ]
+  }
+}
+```
+
+</details>
 
 ### Custom config (outbound)
 
