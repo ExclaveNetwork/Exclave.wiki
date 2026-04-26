@@ -72,7 +72,7 @@ These "experimental" options are intended to address some of the [shortcomings](
 
 ### User ID
 
-A UUID of version 4.
+A UUID.
 
 * If a string of "[UUID v5 mapping](https://github.com/XTLS/Xray-core/issues/158)" invented by Xray is filled, this software will convert it to a UUID of version 5. This is only treated as being compatible with non-standard behavior. sing-box and mihomo are also compatible with this non-standard behavior and allow input of strings of arbitrary length.
 
@@ -91,7 +91,7 @@ A UUID of version 4.
 
 ### User ID
 
-A UUID of version 4.
+A UUID.
 
 * If a string of "[UUID v5 mapping](https://github.com/XTLS/Xray-core/issues/158)" invented by Xray is filled, this software will convert it to a UUID of version 5. This is only treated as being compatible with non-standard behavior. sing-box and mihomo are also compatible with this non-standard behavior and allow input of strings of arbitrary length.
 * New versions of Xray server do not require the seventh and eighth bytes of UUID to match, and use them for "[routing purpose](https://github.com/XTLS/Xray-core/commit/7f300dbf0c1d520cb6e03c6e88b9b727f6777fd4)". Modifying the seventh and eighth bytes of UUID may result in different treatment.
