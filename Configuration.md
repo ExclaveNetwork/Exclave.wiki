@@ -418,6 +418,8 @@ Order: front proxy (entry node) is at the top and landing proxy (exit node) is a
 
 Strategy: Random, leastPing, and leastLoad. Incompatible with proxy chain.
 
+Load balancing is not a main feature of this software; it is merely functional and may not have a good user experience. It is only from SagerNet and retained, but no effort will be devoted to support or improve it.
+
 ## Custom config
 
 Configs exported by this software can be a reference. You may need to read the source code for this. Document contributions welcome. Custom config has no compatibility guarantee.
