@@ -4,19 +4,21 @@
 
 - VPN: Use the proxy as a "pseudo-VPN" and take over the traffic globally through the [VPN service](https://developer.android.com/reference/android/net/VpnService) (TUN virtual interface) provided by the system.
 
-  - As a proxy rather than a VPN, it obviously only supports transport layer protocols TCP and UDP, and does not support other transport layer protocols or protocols on lower layers (e.g. ICMP in the network layer), unless you want to twistedly fork the existing proxy protocols to support carrying network layer traffic.
+  - As a proxy rather than a VPN, it obviously only supports relaying TCP data and UDP data, and does not support relaying TCP handshake, other transport layer protocols, network layer protocols (e.g. ICMP) and data link layer protocols.
 
-  - ICMP echo replies and ICMPv6 echo replies are forged. Enable "discard ICMP" to discard ICMP and ICMPv6if you don't like this behavior.
+  - ICMP echo replies and ICMPv6 echo replies are forged. This behavior is from the gVisor stack and was extended to the "system" stack. Enable "discard ICMP" to discard ICMP and ICMPv6 if you don't like this behavior.
 
 - Proxy only: Only launch the proxy instance and do not take over the traffic.
 
 ### TCP/IP stack
 
-Proxies like SOCKS or HTTP CONNECT operate at the transport layer, while most VPNs operate at the network layer. In order to use the proxy as a "pseudo-VPN", TCP/IP stack is required to proceed the  conversion between the network layer (IP packet) and the transport layer (TCP or UDP).
+Proxies like SOCKS or HTTP CONNECT operate at the transport layer, while most VPNs operate at the network layer. In order to use the proxy as a "pseudo-VPN", a TCP/IP stack is required to proceed the conversion between the network layer (IP packet) and the transport layer (TCP data or UDP data).
 
 - gVisor: Use the userspace TCP/IP stack implemented by [gVisor](https://github.com/google/gvisor) to proceed the conversion between the network layer and the transport layer.
 
 - System: Use the operating system's TCP/IP stack (through a trick called "[double NAT](https://github.com/MatsuriDayo/NekoBoxForAndroid/issues/122#issuecomment-1532803505)" by some) to proceed the conversion between the network layer and the transport layer. This approach does not have a precise name and the word "system" may be invented by Clash.
+
+For TCP, the app that sends network request thinks it performs TCP handshake with and sends the data to the target IP, but in fact it performs TCP handshake with and sends the data to gVisor/system stack. And then, the proxy software can send the data to the proxy server; the proxy server performs TCP handshake with to the target IP and sends the data.
 
 ### MTU
 
@@ -219,7 +221,7 @@ Some are added by this software and does not exist in the original V2Ray.
 
   - "UseIPv4" always returns empty response (NOERROR) for AAAA queries, "UseIPv6" always returns empty response (NOERROR) for A queries.
 
-  - `PreferIPv4` or `PreferIPv6` does not exist. Do not report "Prefer IPv4/6 not working" like [SagerNet/sing-box#932](https://github.com/SagerNet/sing-box/issues/932) and those linked duplicate issues.
+  - `PreferIPv4` or `PreferIPv6` does not exist. Do not report "Prefer IPv4/6 not working" like [SagerNet/sing-box#932](https://github.com/SagerNet/sing-box/issues/932).
 
   - If remote DNS address is a domain, the domain is resolved by direct DNS; If direct DNS is a domain without `+local` and "Resolve destination" enabled, the domain is resolved by **Bootstrap DNS**. Bootstrap DNS can only be filled with DNS whose address an IP, or DNS with `+local`.
 
