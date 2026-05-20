@@ -2,7 +2,7 @@
 
 ## Shadowsocks
 
-[Shadowsocks](https://shadowsocks.org/doc/what-is-shadowsocks.html) Protocol.
+[Shadowsocks Protocol](https://shadowsocks.org/doc/what-is-shadowsocks.html).
 
 ### AEAD ciphers
 
@@ -109,6 +109,7 @@ A UUID.
 * If you use "userpass" authentication in the official Hysteria2 server, the "password" format is `username:password`. Username containing a colon does not work. Because of historical reason, old versions of official Hysteria2 server does not support username with Unicode uppercase letters, and new versions of official Hysteria2 server [convert username to Unicode lowercase](https://github.com/apernet/hysteria/commit/e1df8aa4e2aa0100cd46790afbbb0788e0d741f5), and non-official Hysteria implementation may not have this behavior.
 * If `ignore_client_bandwidth` is enabled and upload speed and download speed are configured, sing-box server only allows clients using Brutal "congestion control" and rejects clients using other congestion controls. You need to configure upload speed and download speed yourself.
 * For upload and download, if upload speed or download speed is set, setting congestion control to `reno` or `bbr` does not mean New Reno or BBR will be used. Brutal will always be used if the server allows; New Reno or BBR will only be used if the server disallows Brutal.
+* OmitMaxDatagramFrameSize: Do not add `max_datagram_frame_size` parameter to QUIC Client Hello. Hysteria 2 mimics itself as HTTP/3, but it relays UDP with QUIC Datagram, which will add a cleartext `max_datagram_frame_size` parameter to QUIC Client Hello and make it different from a normal QUIC Client Hello of HTTP/3. The new versions of the official Hysteria 2 implementation modified QUIC, does not send `max_datagram_frame_size` but is still able to use QUIC datagram. This is a breaking change and does not comply with QUIC Datagram specification. If the Hysteria 2 server does not support this change, UDP will be unusable.
 
 ### Salamander Obfuscation
 
@@ -216,6 +217,7 @@ Change source port and destination port regularly. It does not cause any data lo
   ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
   ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=
   ```
+* Keepalive interval: Keepalive a private extension invented by OpenSSH (keepalive@openssh.com), but it has been widely adapted. SSH servers without the support of this extension may report errors.
 * Known issues: There is no distinction between "no authentication" and "password authentication with empty password", and there is no distinction between "no private key passphrase" and "empty private key passphrase". If you need to connect to such SSH servers, please use a custom outbound configuration.
 
 ## WireGuard
