@@ -86,7 +86,7 @@ Allow applications to use system-provided methods such as `bindProcessToNetwork`
 
 Exclude private addresses from VPN. Some LAN communication applications need this enabled to work. TUN route addresses are set to `0.0.0.0/0` and `::/0` if disabled.
 
-If "allow clients to use VPNs" LineageOS (and other systems) does not work with this enabled: [Click to view](https://github.com/dyhkwong/Exclave/wiki/_Experiments)
+If "allow clients to use VPNs" LineageOS (and other systems) does not work with this enabled: [Click to view](https://github.com/ExclaveNetwork/Exclave/wiki/_Experiments)
 
 ### Domain strategy
 
@@ -309,6 +309,6 @@ The output result of this method may not be exactly the same as `getInstalledPac
 
 ### Experimental flags
 
-[Click to view](https://github.com/dyhkwong/Exclave/wiki/_Experiments)
+[Click to view](https://github.com/ExclaveNetwork/Exclave/wiki/_Experiments)
 
 <!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->
