@@ -8,7 +8,7 @@
 
 [AEAD ciphers](https://shadowsocks.org/doc/aead.html). `aes-128-gcm`, `aes-256-gcm`, `chacha20-poly1305`, and non-standard but de facto popular `aes-192-gcm` and `xchacha20-poly1305` are supported.
 
-* In V2Ray, `chacha20-poly1305` is an alias of `chacha20-ietf-poly1305`. In fact, they are [different ciphers](https://github.com/shadowsocks/shadowsocks-org/issues/58) due to historical reason, and `chacha20-poly1305` is not supported by V2Ray.
+* In V2Ray and Xray, `chacha20-poly1305` is an alias of `chacha20-ietf-poly1305`. In fact, they are [different ciphers](https://github.com/shadowsocks/shadowsocks-org/issues/58) due to historical reason, and `chacha20-poly1305` is not supported by V2Ray.
 
 ### Stream ciphers
 
@@ -51,7 +51,7 @@ Cipher `2022-blake3-aes-128-gcm`, `2022-blake3-aes-256-gcm` and `2022-blake3-cha
 [Trojan Protocol](https://trojan-gfw.github.io/trojan/protocol). Use with TLS.
 
 * The use of Trojan mixed with other various private protocols without changing the original protocol name invented by V2Ray and Xray is not part of Trojan.
-* Known issue: Due to V2Ray's infrastructure, if ALPN is unspecified or is an empty array, ALPN `h2` and `http/1.1` (rather than no ALPN) will be used. This may not be consistent with non-V2Ray/Xray implementations of Trojan. When uTLS is used, the ALPN of uTLS fingerprint will be used.
+* Known issue: If ALPN is unspecified or is an empty array, ALPN `h2` and `http/1.1` (rather than no ALPN) will be used. This may not be consistent with non-V2Ray/Xray implementations of Trojan. When uTLS is used, the ALPN of uTLS fingerprint will be used.
 
 ## VMess
 
@@ -130,7 +130,7 @@ Change source port and destination port regularly. It does not cause any data lo
 [AnyTLS Protocol](https://github.com/anytls/anytls-go/blob/main/docs/protocol.md) v2. A proxy protocol that "attempts to mitigating the nested TLS handshake fingerprint (TLS in TLS) issue". It has "flexible packet-splitting and filling strategy" and "connection reuse to reduce proxy latency".
 
 * AnyTLS is designed to be used with TLS. Although the method of using with REALITY promoted by some network celebrities is accidentally supported by sing-box, it is not part of AnyTLS.
-* Known issue: Due to V2Ray's infrastructure, if ALPN is unspecified or is an empty array, ALPN `h2` and `http/1.1` (rather than no ALPN) will be used. This may not be consistent with other implementations of AnyTLS. When uTLS is used, the ALPN of uTLS fingerprint will be used.
+* Known issue: If ALPN is unspecified or is an empty array, ALPN `h2` and `http/1.1` (rather than no ALPN) will be used. This may not be consistent with other implementations of AnyTLS. When uTLS is used, the ALPN of uTLS fingerprint will be used.
 
 ## NaïveProxy
 
@@ -186,7 +186,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 * ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
 * A typical HTTP/2 CONNECT tunnel server is [Caddy](https://github.com/caddyserver/caddy) with [forwardproxy plugin](https://github.com/caddyserver/forwardproxy).
-* V2Ray (as a HTTP CONNECT tunnel server) does not support HTTP/2, but includes ALPN `h2` in negotiation, causing clients fail to connect when ALPN `h2` is negotiated. Set the ALPN of client to `http/1.1` to avoid this.
+* V2Ray and Xray (as a HTTP CONNECT tunnel server) don't support HTTP/2, but includes ALPN `h2` in negotiation, causing clients fail to connect when ALPN `h2` is negotiated. Set the ALPN of client to `http/1.1` to avoid this.
 * Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
 ## HTTP/3
@@ -426,9 +426,7 @@ Load balancing is not a main feature of this software; it is merely functional a
 
 Configs exported by this software can be a reference. You may need to read the source code for this. Document contributions welcome. Custom config has no compatibility guarantee.
 
-### Custom config (full)
-
-V2Ray (the modified version by this software) JSONv4 configuration. Half-baked V2Ray JSONv5 configuration is not supported.
+A complete Exclave-core configuration.
 
 * Some parameters in a full configuration are enforced to be modified to make them work on Android.
 
@@ -484,9 +482,9 @@ Example configuration:
 
 </details>
 
-### Custom config (outbound)
+### Custom outbound
 
-V2Ray (the modified version by this software) JSONv4 `OutboundObject`.
+A single `OutboundObject` of Exclave-core.
 
 * Unsupported fields are ignored. Global settings in software are applied.
 
