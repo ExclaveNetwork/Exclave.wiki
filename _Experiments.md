@@ -18,6 +18,8 @@ key3=value3,value4
 
 #### Keys in string format or integer format (`key=value`)
 
+Since 0.16.16/0.17.0:
+
 * `tunIPv4Address`: TUN IPv4 adrress, `172.19.0.1/30` by default
 * `tunIPv4DNSAddress`: TUN IPv4 DNS adrress (an empty value means "not set"), `172.19.0.2` by default
 * `tunIPv6Address`: TUN IPv6 address, `fdfe:dcba:9876::1/126` by default
@@ -26,10 +28,15 @@ key3=value3,value4
 * `fakeDNSIPv4PoolSize`: fake DNS IPv4 address pool size, `65535` by default
 * `fakeDNSIPv6Pool`: fake DNS IPv6 address pool, `fc00::/18` by default
 * `fakeDNSIPv6PoolSize`: fake DNS IPv4 address pool size, `65535` by default
+
+Since 0.17.42-beta.3:
+
 * `overrideUTLSFingerprintForTLS`: If the value is not empty, the uTLS fingerprint of all TLS profiles will be overridden; [available values](https://github.com/ExclaveNetwork/Exclave/blob/614e115ba3b308508219d6c8076442ddfa2f8aca/app/src/main/res/values/arrays.xml#L506-L551)
 * `overrideUTLSFingerprintForREALITY`: If the value is not empty, the uTLS fingerprint of all REALITY profiles will be overridden; [available values](https://github.com/ExclaveNetwork/Exclave/blob/614e115ba3b308508219d6c8076442ddfa2f8aca/app/src/main/res/values/arrays.xml#L555-L601)
 
 #### Keys in string array format or integer array format (`key=value`, `key=value1,value2`)
+
+Since 0.16.16/0.17.0:
 
 * `tunIPv4RouteAddress`: TUN IPv4 route address, `0.0.0.0/0` (see [this](https://github.com/ExclaveNetwork/Exclave/blob/a29b8fde762f0bfb3eb432e4c01326da2e23d351/app/src/main/res/values/arrays.xml#L8-L123) for the default address when "bypass private address" is enabled, it is the complement of private IPv4 addresses) by default. Route `0.0.0.0/8` to make LineageOS (and other systems) "allow clients to use VPNs" work.
 * `tunIPv6RouteAddress`: TUN IPv6 route address, `::/0`(`2000::/3` when "bypass private address" is enabled) by default
@@ -38,10 +45,15 @@ key3=value3,value4
 
 #### Keys in boolean format (`key=true`, `key=false`)
 
+Since 0.16.16/0.17.0:
+
 * `shadowquic`: Show ShadowQUIC settings (compile the plugin yourself). **This may get changed or removed at any time.**
 * `singuot`: Show sing-uot settings. **This may get changed or removed at any time.**
 * `singmux`: Show sing-mux settings. **This may get changed or removed at any time.**
 * `lookupAsExchange`: Handle A/AAAA queries in the same approach as non-A/AAAA queries. This will disable internal DNS cache mechanism as well. This is a temporarily option.
+
+Since 0.17.11-beta.1:
+
 * `discardIPv6BasedOnNetwork`: Determine whether to discard IPv6 packets or not at the network layer based on the present of non-local link IPv6 addresses (fe80::/10) on the outgoing network interface. The discarding behavior happens before TCP handshake. This is a temporarily option.
 * `useInternalObfsLocal`: Always use internal simple-obfs implementation even if the standalone plugin has been installed.
 * `useInternalV2RayPlugin`: Always use internal v2ray-plugin implementation even if the standalone plugin has been installed.
