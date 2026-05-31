@@ -26,6 +26,8 @@ key3=value3,value4
 * `fakeDNSIPv4PoolSize`: fake DNS IPv4 address pool size, `65535` by default
 * `fakeDNSIPv6Pool`: fake DNS IPv6 address pool, `fc00::/18` by default
 * `fakeDNSIPv6PoolSize`: fake DNS IPv4 address pool size, `65535` by default
+* `overrideUTLSFingerprintForTLS`: If the value is not empty, the uTLS fingerprint of all TLS profiles will be overridden; [available values](https://github.com/ExclaveNetwork/Exclave/blob/614e115ba3b308508219d6c8076442ddfa2f8aca/app/src/main/res/values/arrays.xml#L506-L551)
+* `overrideUTLSFingerprintForREALITY`: If the value is not empty, the uTLS fingerprint of all REALITY profiles will be overridden; [available values](https://github.com/ExclaveNetwork/Exclave/blob/614e115ba3b308508219d6c8076442ddfa2f8aca/app/src/main/res/values/arrays.xml#L555-L601)
 
 #### Keys in string array format or integer array format (`key=value`, `key=value1,value2`)
 
