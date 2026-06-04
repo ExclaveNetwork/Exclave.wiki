@@ -60,8 +60,6 @@ Some URI scheme maintainers intend to promote their own software and restrict us
 |mieru|[Simple Sharing Link](https://github.com/enfein/mieru/blob/main/docs/client-install.md#simple-sharing-link)|✓|✓|
 |TrustTunnel|[TrustTunnel Deep Link Specification](https://github.com/TrustTunnel/TrustTunnel/blob/8856e7ba83ae0c9faace78aaf9a95b1b291cd3ed/DEEP_LINK.md)|✓|✓|
 
-The backup link starts with `exclave://` is from SagerNet's private "SN link" starting with `sn://`. It is in fact the binary dump of internal database and it does not guarantee forward or backward compatibility. It should only be used for local backup and restore of software settings, and should NOT be used for share. It continues to exist only because alternative is not currently implemented, and it will be removed once a suitable backup and restore solution is implemented in the future.
-
 #### mihomo/Clash configuration
 
 YAML-like format. Parse `proxies` only.
@@ -89,6 +87,12 @@ Shadowsocks configuration (JSON format).
 ### SIP008
 
 [SIP008 Online Configuration Delivery](https://shadowsocks.org/doc/sip008.html), for Shadowsocks only. A superset of Shadowsocks configuration.
+
+### age
+
+The [result](https://github.com/MetaCubeX/mihomo/commit/358fa5eb2493901ef4078de948f2a6f4fd1bf055) of encrypting mihomo configuration or share link collection or the Base64-encoded share link collection with [age](https://github.com/FiloSottile/age) and encoding in ASCII armor format.
+
+把 mihomo 配置或分享链接集合或分享链接集合的 Base64 编码后形式使用 [age](https://github.com/FiloSottile/age) 加密并 ASCII armor 编码后的产物。
 
 ## Used traffic, remaining traffic and expiration time
 

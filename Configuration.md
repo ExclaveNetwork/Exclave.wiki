@@ -111,7 +111,12 @@ A UUID.
 * For upload and download, if upload speed or download speed is set, setting congestion control to `reno` or `bbr` does not mean New Reno or BBR will be used. Brutal will always be used if the server allows; New Reno or BBR will only be used if the server disallows Brutal.
 * OmitMaxDatagramFrameSize: Do not add `max_datagram_frame_size` parameter to QUIC Client Hello. Hysteria 2 mimics itself as HTTP/3, but it relays UDP with QUIC Datagram, which will add a cleartext `max_datagram_frame_size` parameter to QUIC Client Hello and make it different from a normal QUIC Client Hello of HTTP/3. The new versions of the official Hysteria 2 implementation modified QUIC, does not send `max_datagram_frame_size` but is still able to use QUIC datagram. This is a breaking change and does not comply with QUIC Datagram specification. If the Hysteria 2 server does not support this change, UDP will be unusable.
 
-### Salamander Obfuscation
+### Obfuscation
+
+Obfuscation is for changing the traffic pattern only and is not for the security purposes. It is incompatible with the original Hysteria 2 protocol if obfuscation is enabled.
+
+* "Salamander": scramble every packet into random bytes.
+* "Gecko": fragment and pad QUIC handshake on top of Salamander.
 
 If "Obfuscation password" is provided, [Salamander Obfuscation](https://v2.hysteria.network/docs/advanced/Full-Client-Config/#obfuscation) is enabled and traffic is obfuscated as "UDP packets with no pattern". Not compatible with the original Hysteria 2 protocol.
 
