@@ -92,8 +92,6 @@ Shadowsocks configuration (JSON format).
 
 The [result](https://github.com/MetaCubeX/mihomo/commit/358fa5eb2493901ef4078de948f2a6f4fd1bf055) of encrypting mihomo configuration or share link collection or the Base64-encoded share link collection with [age](https://github.com/FiloSottile/age) and encoding in ASCII armor format.
 
-把 mihomo 配置或分享链接集合或分享链接集合的 Base64 编码后形式使用 [age](https://github.com/FiloSottile/age) 加密并 ASCII armor 编码后的产物。
-
 ## Used traffic, remaining traffic and expiration time
 
 For SIP008 subscriptions, used traffic and remaining traffic are read from JSON item `bytes_used` and `bytes_remaining` in the subscription content.
