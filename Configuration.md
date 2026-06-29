@@ -316,6 +316,7 @@ Also known as "WebSocket". It is actually a private protocol based on WebSocket.
 * Browser forwarding: Use Android System WebView to forward WebSocket to achieve the goal of "using browser fingerprint".
   * If you use a custom config, you need to connect with a browser yourself and exclude the browser from per-app VPN.
   * Please download `v2ray-extra.zip` from [v2ray-core](https://github.com/v2fly/v2ray-core/releases) and put `index.html` and `index.js` into `Android/data/[package name]/files`, or import them as route assets.
+  * It is only considered as a proof of concept by this software. It does not function correctly on system stack, and the user experience may be very poor.
 
 ### HTTP
 
@@ -367,6 +368,7 @@ Previously known as "[SplitHTTP](https://github.com/XTLS/Xray-core/discussions/4
 * Browser forwarding (browser dialer): Use Android System WebView to forward HTTP to achieve the goal of "using browser fingerprint".
   * If you use a custom config, you need to connect to a browser yourself and exclude the browser from per-app VPN.
   * Most of the TLS parameters are ignored (see [Xray documentation](https://xtls.github.io/config/features/browser_dialer.html) for details).
+  * It is only considered as a proof of concept by this software. It does not function correctly on system stack, and the user experience may be very poor.
 
 ### Mekya
 
