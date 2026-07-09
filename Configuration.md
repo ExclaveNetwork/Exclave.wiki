@@ -32,7 +32,7 @@ Some standard and non-standard but de facto popular [stream ciphers](https://sha
 * Being consistent with the official implementation, obfs-local uses `cloudfront.net` as `obfs-host` if not specified ([indeed](https://github.com/shadowsocks/simple-obfs/blob/486bebd9208539058e57e23a12f23103016e09b4/src/local.c#L1259)), but other software may not have this behavior or may have a different default value, and you may need to explicitly set host to the server address to connect to some servers.
 * Although [`obfs-uri`](https://github.com/shadowsocks/simple-obfs/commit/b2a54b54372541c491cf18ae87761f20d80150a8) and [`http-method`](https://github.com/shadowsocks/simple-obfs/commit/f42ab1ebb0569211bc91b1ba9a520647f3c6e75b) parameters exist in the source code of obfs-local, it has never been released. Almost no software supports these parameters, and this software is no exception.
 * To mitigate the issue of Go programs [unable to query DNS](https://github.com/golang/go/issues/8877) on Android when compiled without CGO enabled, V2Ray [hard-coded](https://github.com/v2fly/v2ray-core/blob/e880c61f86dd9098299ccf5ab6709a1896488226/transport/internet/system_dns_android.go#L11) DNS to 8.8.8.8 on Android (even when compiled with CGO enabled; this behavior has been removed in this software). If you need to use the standalone v2ray-plugin rather than the built-in v2ray-plugin, use the [version](https://github.com/ExclaveNetwork/v2ray-plugin-android/releases) with this issue solved instead of Shadowsocks' official version.
-* Shadowsocks Android introduced a [significant change](https://github.com/shadowsocks/shadowsocks-android/commit/1dc60cbecc2f2544b0fec163103517a66303972e) in January 2026. For the method of excluding the traffic sent by a plugin from VPN, Shadowsocks Android removed the support for [`protect`](https://developer.android.com/reference/android/net/VpnService#protect(int)) in favor of [excluding the Shadowsocks Android app itself from VPN](https://developer.android.com/reference/android/net/VpnService.Builder#addDisallowedApplication(java.lang.String)). However, system stack technically can not excluding the Shadowsocks Android app itself from VPN. Since then, newly-developed plugins without `protect` support and updated plugins that have removed `protect` support may stop working under the system stack of this software.
+* Shadowsocks Android introduced a [significant change](https://github.com/shadowsocks/shadowsocks-android/commit/1dc60cbecc2f2544b0fec163103517a66303972e) in January 2026. For the method of excluding the traffic sent by a plugin from VPN, Shadowsocks Android removed the support of [`protect`](https://developer.android.com/reference/android/net/VpnService#protect(int)) in favor of [excluding the Shadowsocks Android app itself from VPN](https://developer.android.com/reference/android/net/VpnService.Builder#addDisallowedApplication(java.lang.String)). However, system stack technically can not excluding the Shadowsocks Android app itself from VPN. Since then, newly-developed plugins without `protect` support and updated plugins that have removed `protect` support may stop working under the system stack of this software.
 
 ### ReducedIvHeadEntropy
 
@@ -97,7 +97,7 @@ A UUID.
 
 ### Encryption
 
-[VLESS Encryption](https://github.com/XTLS/Xray-core/pull/5067). If the value is `none`, no encryption is used. If the value starts with `x25519mlkem768plus`, post-quantum X25519MLKEM768 is used for key agreement and traffic is encrypted with AEAD ciphers. This field also contains information such as appearance, RTT, paddings, X25519 public key, and MLKEM768 public keys.
+[VLESS Encryption](https://github.com/XTLS/Xray-core/pull/5067). If the value is `none`, no encryption is used. If the value starts with `x25519mlkem768plus`, X25519MLKEM768 will be used as the key exchange mechanism and the traffic will be encrypted with AEAD ciphers. This field also contains information such as appearance, RTT, paddings, X25519 public key, and MLKEM768 public keys.
 
 ## Hysteria 2
 
@@ -235,12 +235,14 @@ User-space [WireGuard](https://www.wireguard.com/papers/wireguard.pdf) used as a
 
 ## ShadowTLS
 
-ShadowTLS [v2](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-en.md) and [v3](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-en.md). Yet another protocol that bahaves as if it [performs a TLS handshake with a legit website](https://www.ihcblog.com/a-better-tls-obfs-proxy/). Some target websites will treat this behavior as harassment.
+This software has removed the support of this protocol.
 
-* This protocol does not support proxying UDP traffic.
-* It is not a complete protocol that can be used independently. The usual usage to construct a proxy chain with protocols like Shadowsocks.
-* This protocol can be [distinguished from normal TLS](https://github.com/ban6cat6/aparecium) on server side.
-* ShadowTLS v2 does not support X25519MLKEM768 TLS key agreement.
+~~ShadowTLS [v2](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-en.md) and [v3](https://github.com/ihciah/shadow-tls/blob/master/docs/protocol-v3-en.md). Yet another protocol that bahaves as if it [performs a TLS handshake with a legit website](https://www.ihcblog.com/a-better-tls-obfs-proxy/). Some target websites will treat this behavior as harassment.~~
+
+* ~~This protocol does not support proxying UDP traffic.~~
+* ~~It is not a complete protocol that can be used independently. The usual usage to construct a proxy chain with protocols like Shadowsocks.~~
+* ~~This protocol can be [distinguished from normal TLS](https://github.com/ban6cat6/aparecium) on server side.~~
+* ~~ShadowTLS v2 does not support X25519MLKEM768 TLS key share.~~
 
 ## ShadowsocksR
 
@@ -410,7 +412,7 @@ Yet another TLS-like [protocol](https://github.com/XTLS/REALITY) that bahaves as
 
 * Similar ideas and actual code like this protocol had appeared (e.g. [Cloak](https://github.com/cbeuw/Cloak), circa 2019) before the appearance of this protocol (circa 2023).
 * Because Xray hardcodes its version code into the protocol field and its servers can be configured to refuse providing services to clients that do not meet their version code requirements, this software hardcodes an Xray version code in the protocol field and the hardcoded Xray version code may cause some Xray servers refuse to provide services for you.
-* This protocol relies on specific TLS key agreements. It [has made](https://github.com/XTLS/REALITY/commit/f07c896f719a28e829cb9071d927a73ff30341e9) and will have to continuously make breaking changes to adapt for new TLS key agreements. Enable "disable REALITY X25519MLKEM768" if the target website supports X25519MLKEM768 and you are using a uTLS fingerprint that supports X25519MLKEM768 and the server does not support the breaking change of REALITY X25519MLKEM768.
+* This protocol relies on specific TLS key shares. It [has made](https://github.com/XTLS/REALITY/commit/f07c896f719a28e829cb9071d927a73ff30341e9) and will have to continuously make breaking changes to adapt for new TLS key shares. Enable "disable REALITY X25519MLKEM768" if the target website supports X25519MLKEM768 and you are using a uTLS fingerprint that supports X25519MLKEM768 and the server does not support the breaking change of REALITY X25519MLKEM768.
 * Short ID: Usually used by servers to provide differentiated treatment or even refuse to provide services for various clients.
 * uTLS fingerprint: Use uTLS library to imitate the TLS Client Hello of some popular browsers. Xray enforces uTLS for this protocol.
 * Xray explicitly disallows using REALITY with WS or HTTPUpgrade, but sing-box does not have this restriction. No matter how, such usage is not recommended.
