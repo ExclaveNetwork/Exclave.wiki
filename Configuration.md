@@ -101,14 +101,14 @@ A UUID.
 
 ## Hysteria 2
 
-[Hysteria 2 Protocol](https://v2.hysteria.network/docs/developers/Protocol/). It is more like a QUIC-based network acceleration tool rather than a proxy protocol. It uses HTTP/3 for authentication, and it uses QUIC stream to relay TCP and QUIC Datagram to relay UDP.
+[Hysteria 2 Protocol](https://v2.hysteria.network/docs/developers/Protocol/). It is more like a QUIC-based network acceleration tool rather than a proxy protocol. It uses HTTP/3 for authentication, and it uses QUIC stream to proxy TCP and QUIC Datagram to proxy UDP.
 
 * For upload and download, if upload speed or download speed is set, it uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control (unless the server disallows). Do not set upload speed and download speed to use New Reno congestion control (quic-go bundled) or BBR v1 congestion control (Hysteria 2 modified version) rather than the bandwidth-robbing Brutal "congestion control".
 * BBR v1 congestion control completely ignores packet loss mechanisms after a specific bandwidth is detected, and leads to serious fairness issues as well (no matter it is configured as "conservative", "standard" or "aggressive", these vocabularies are invented by Hysteria 2 rather than BBR). This has been effectively resolved in BBR v2 and BBR v3, but the BBR used in Hysteria 2 is BBR v1.
 * If you use "userpass" authentication in the official Hysteria2 server, the "password" format is `username:password`. Username containing a colon does not work. Because of historical reason, old versions of official Hysteria2 server does not support username with Unicode uppercase letters, and new versions of official Hysteria2 server [convert username to Unicode lowercase](https://github.com/apernet/hysteria/commit/e1df8aa4e2aa0100cd46790afbbb0788e0d741f5), and non-official Hysteria implementation may not have this behavior.
 * If `ignore_client_bandwidth` is enabled and upload speed and download speed are configured, sing-box server only allows clients using Brutal "congestion control" and rejects clients using other congestion controls. You need to configure upload speed and download speed yourself.
 * For upload and download, if upload speed or download speed is set, setting congestion control to `reno` or `bbr` does not mean New Reno or BBR will be used. Brutal will always be used if the server allows; New Reno or BBR will only be used if the server disallows Brutal.
-* OmitMaxDatagramFrameSize: Do not add `max_datagram_frame_size` parameter to QUIC Client Hello. Hysteria 2 mimics itself as HTTP/3, but it relays UDP with QUIC Datagram, which will add a cleartext `max_datagram_frame_size` parameter to QUIC Client Hello and make it different from a normal QUIC Client Hello of HTTP/3. The new versions of the official Hysteria 2 implementation modified QUIC, does not send `max_datagram_frame_size` but is still able to use QUIC datagram. This is a breaking change and does not comply with QUIC Datagram specification. If the Hysteria 2 server does not support this change, UDP will be unusable.
+* OmitMaxDatagramFrameSize: Do not add `max_datagram_frame_size` parameter to QUIC Client Hello. Hysteria 2 mimics itself as HTTP/3, but it proxies UDP with QUIC Datagram, which will add a cleartext `max_datagram_frame_size` parameter to QUIC Client Hello and make it different from a normal QUIC Client Hello of HTTP/3. The new versions of the official Hysteria 2 implementation modified QUIC, does not send `max_datagram_frame_size` but is still able to use QUIC datagram. This is a breaking change and does not comply with QUIC Datagram specification. If the Hysteria 2 server does not support this change, UDP will be unusable.
 
 ### Obfuscation
 
@@ -164,7 +164,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 ## TUIC
 
-[TUIC Protocol](https://github.com/tuic-protocol/tuic/blob/master/SPEC.md), version 5. It uses QUIC Stream to relay TCP, and QUIC Stream (UDP relay mode `quic`, but a separate stream for each UDP packet) or QUIC Datagram (UDP relay mode `native`) to relay UDP.
+[TUIC Protocol](https://github.com/tuic-protocol/tuic/blob/master/SPEC.md), version 5. It uses QUIC Stream to proxy TCP, and QUIC Stream (UDP relay mode `quic`, but a separate stream for each UDP packet) or QUIC Datagram (UDP relay mode `native`) to proxy UDP.
 
 * If not specified, the client and server of the original official implementation of TUIC and its derivatives do not use ALPN, but the client and server of mihomo use ALPN `h3`. You need to explicitly set ALPN to `h3` to connect to a mihomo server.
 * It is "[highly recommended](https://github.com/tuic-protocol/tuic/blob/0acf4844c46e63b83eab3e58069fe8c060509974/tuic-client/README.md?plain=1#L75)" to disable "zero-RTT handshake" as it is vulnerable to replay attacks. This does impact much on the performance.
@@ -173,7 +173,7 @@ Change source port and destination port regularly. It does not cause any data lo
 
 ## Juicity
 
-[Juicity Protocol](https://github.com/juicity/juicity/blob/main/docs/spec_en.md). It uses QUIC Stream to relay both TCP and UDP.
+[Juicity Protocol](https://github.com/juicity/juicity/blob/main/docs/spec_en.md). It uses QUIC Stream to proxy both TCP and UDP.
 
 * This protocol has [active detection issues](https://github.com/tuic-protocol/tuic/issues/67#issuecomment-1196862427) consistent with TUIC, which can be accurately distinguished from normal QUIC on server side.
 
@@ -254,9 +254,9 @@ A fork of Shadowsocks with various obfuscation header added in early years.
 
 ## Mux
 
-TCP "multiplexing". It is actually a private protocol named [Mux.Cool](https://www.v2fly.org/developer/protocols/muxcool.html) invented by V2Ray that carries other proxy protocols, and is not part of Shadowsocks, Trojan, etc.
+TCP multiplexing. It is actually a private protocol named [Mux.Cool](https://www.v2fly.org/developer/protocols/muxcool.html) invented by V2Ray that carries other proxy protocols, and is not part of Shadowsocks, Trojan, etc.
 
-* It is incompatible with and not related to other popular "multiplex" protocols (e.g. sing-mux, Smux).
+* It is incompatible with and not related to other popular multiplexing protocols (e.g. sing-mux, Smux).
 * Mux.Cool operates on UDP in the form of "UDP over TCP".
 * This protocol uses the domain name [`v1.mux.cool`](https://github.com/v2fly/v2ray-core/blob/1cf24f44b4f984a98616bf037a4555fc595cbb80/common/mux/client.go#L189) as the magic address. `mux.cool` is an existing real domain name rather than a reserved one. While it appears to be controlled by V2Fly members and not used, this will not always be true and could cause issues if it is actually used in the future.
 * What's worse, this protocol was forked by Xray and became part of XUDP and became mandatory in XTLS, while the magic address remains unchanged.
@@ -278,8 +278,8 @@ TCP "multiplexing". It is actually a private protocol named [Mux.Cool](https://w
 
 "Transport" (a.k.a. "network", "transport protocol", "transport layer", "transport layer protocol", "underlying transport", "underlying transport protocol" and "V2Ray transport", etc.) is in fact a bunch of additional private protocols invented by V2Ray and Xray to carry other proxy protocols. They are not part of the original protocols (e.g. Trojan and Shadowsocks) and has contaminated the name and specification of other protocols.
 
-* These "transports" only support proxying TCP and are not applied to UDP.
-* Not all permutations of protocols and "transports" are valid.
+* These "transports" only have TCP forwarding semantics and do not have proxy semantics, and therefore need to be used with other proxy protocols. These "transports" are not applied to proxy protocols' UDP (e.g. SOCKS5 UDP and Shadowsocks UDP).
+* Not all permutations of proxy protocols and "transports" are valid.
 * Do NOT use CDN-abusing protocols if NOT backed into a corner.
 * What's worse, in addition to "transport", Xray invented "finalmask", which can be infinitely nested and applied to TCP and UDP, to further contaminate the name and specification of the protocols. This software does not support "finalmask".
 
@@ -506,7 +506,7 @@ These protocols do exist in this software but are not shown to the users by defa
 
 This is a magic address [private protocol](https://sing-box.sagernet.org/configuration/shared/udp-over-tcp/) for UDP over TCP (also known as "UoT") invented by sing-box. It is NOT part of the original protocol (i.e. Shadowsocks, Shadowsocks 2022, TUIC, SOCKS5, SOCKS4A and NaïveProxy).
 
-UDP over stream: This is the [variant](https://sing-box.sagernet.org/zh/configuration/outbound/tuic/#udp_over_stream) on QUIC of the private UDP over TCP protocol v2 from sing-box. It uses QUIC Stream to relay UDP.
+UDP over stream: This is the [variant](https://sing-box.sagernet.org/zh/configuration/outbound/tuic/#udp_over_stream) on QUIC of the private UDP over TCP protocol v2 from sing-box. It uses QUIC Stream to proxy UDP.
 
 ### sing-mux
 

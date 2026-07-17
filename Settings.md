@@ -2,9 +2,9 @@
 
 ### Service mode
 
-- VPN: Use the proxy as a "pseudo-VPN" and take over the traffic globally through the [VPN service](https://developer.android.com/reference/android/net/VpnService) (TUN virtual interface) provided by the system.
+- VPN: Use the proxy as a "pseudo-VPN" and take over the traffic globally through the [VPN service](https://developer.android.com/reference/android/net/VpnService) (TUN virtual interface) provided by the system. It is not a real VPN.
 
-  - As a proxy rather than a VPN, it obviously only supports relaying TCP data and UDP data, and does not support relaying TCP handshake, other transport layer protocols, network layer protocols (e.g. ICMP) and data link layer protocols.
+  - As a proxy rather than a VPN, it obviously only supports proxying TCP streams and UDP datagrams, and does not support proxying TCP handshakes, other transport layer protocols (e.g. SCTP) or network layer protocols (e.g. ICMP).
 
   - ICMP echo replies and ICMPv6 echo replies are forged. This behavior is from the gVisor stack and was extended to the "system" stack. Enable "discard ICMP" to discard ICMP and ICMPv6 if you don't like this behavior.
 
@@ -12,13 +12,15 @@
 
 ### TCP/IP stack
 
-Proxies like SOCKS or HTTP CONNECT operate at the transport layer, while most VPNs operate at the network layer. In order to use the proxy as a "pseudo-VPN", a TCP/IP stack is required to proceed the conversion between the network layer (IP packet) and the transport layer (TCP data or UDP data).
+Proxies like SOCKS or HTTP CONNECT operate at the transport layer, while most VPNs operate at the network layer. In order to use the proxy as a "pseudo-VPN", it is required to reassemble IP datagrams (at the network layer) into TCP streams or UDP datagrams (at the transport layer).
 
-- gVisor: Use the userspace TCP/IP stack implemented by [gVisor](https://github.com/google/gvisor) to proceed the conversion between the network layer and the transport layer.
+- gVisor: Use [gVisor netstack](https://gvisor.dev/docs/architecture_guide/networking/) as the userspace network stack to reassemble IP datagrams into TCP streams or UDP datagrams.
 
-- System: Use the operating system's TCP/IP stack (through a trick called "[double NAT](https://github.com/MatsuriDayo/NekoBoxForAndroid/issues/122#issuecomment-1532803505)" by some) to proceed the conversion between the network layer and the transport layer. This approach does not have a precise name and the word "system" may be invented by Clash.
+- System: For TCP, make use of the operating system's network stack to proceed NAT twice through a trick of header rewrite <sup>[[1]](https://fqrouter.tumblr.com/post/51474945203/socks%E4%BB%A3%E7%90%86%E8%BD%ACvpn) [[2]](https://github.com/MatsuriDayo/NekoBoxForAndroid/issues/122#issuecomment-1532803505) [[3]](https://code.google.com/archive/p/socks-tun/)</sup> to reassemble IP datagrams into TCP streams. For UDP, decapsulate IP datagrams into UDP datagrams directly. This TCP stream reassembly method does not have a precise name and the term "system" might be invented by Clash.
 
-For TCP, the app that sends network request thinks it performs TCP handshake with and sends the data to the target IP, but in fact it performs TCP handshake with and sends the data to gVisor/system stack. And then, the proxy software can send the data to the proxy server; the proxy server performs TCP handshake with to the target IP and sends the data.
+For TCP, an app that sends the network request thinks it performs TCP handshake with and sends the data to the destination address, but in fact it performs TCP handshake with and sends the data to the gVisor/system stack of the proxy software. And then, the proxy software can forward the data to the proxy server; the proxy server performs TCP handshake with and forwards the data to the destination address.
+
+"System stack" requires a TCP listener to accept connections sent to private addresses. If any firewall mechanism exists, the proxy software needs to be allowed to accept incoming connections. By the same token, for proxy software with target SDK 37 on Android 17, [the "nearby devices" permission](https://developer.android.com/privacy-and-security/local-network-permission) needs to be granted to use "system stack" normally.
 
 ### MTU
 
