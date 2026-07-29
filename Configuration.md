@@ -207,7 +207,6 @@ Change source port and destination port regularly. It does not cause any data lo
 
 * For TCP, it is basically a standard HTTP/2 CONNECT tunnel or HTTP/3 CONNECT tunnel. For UDP, it uses a private UDP over TCP magic address protocol.
 * Its private ICMP echo over TCP magic address protocol and private health-check over TCP magic address protocol are not implemented by this software.
-* ServerNameToVerify: The "SNI" in this software in fact means "ServerName". If "ServerNameToVerify" is not empty, "ServerName" will be used as the SNI if applicable, and "ServerNameToVerify" will be used for certificate verification. This option is to match the `custom_sni` in TrustTunnel. If `custom_sni` is not empty, `custom_sni` is corresponded to "ServerName" and `hostname` is corresponded to "ServerNameToVerify"; otherwise `hostname` is corresponded to "ServerName".
 
 ## SSH
 
@@ -243,6 +242,20 @@ This software has removed the support of this protocol.
 * ~~It is not a complete protocol that can be used independently. The usual usage to construct a proxy chain with protocols like Shadowsocks.~~
 * ~~This protocol can be [distinguished from normal TLS](https://github.com/ban6cat6/aparecium) on server side.~~
 * ~~ShadowTLS v2 does not support X25519MLKEM768 TLS key share.~~
+
+## ShadowQUIC
+
+A QUIC-like [protocol](https://github.com/spongebob888/shadowquic/blob/main/PROTOCOL.pdf) that bahaves as if it performs a QUIC handshake with a legit website. The variant of the commonly-known "stealing the certificate" in QUIC.
+
+* [JLS](https://github.com/JimmyHuang454/JLS) is used to bahave as if it performs a QUIC handshake with a legit website. Some target websites will treat this behavior as DDoS.
+* There is no plan to implement SunnyQUIC, the "twin procotol" of ShadowQUIC. It is yet another protocol with the same [active detection issues](https://github.com/tuic-protocol/tuic/issues/67#issuecomment-1196862427) as TUIC.
+
+## Snell
+
+[Snell Protocol](https://kb.nssurge.com/surge-knowledge-base/release-notes/snell) v4 and v6.
+
+* The protocol is closed-source without specification published to the public and it is re-implemented through reverse engineering by third-party. Therefore, if there are bugs in the software's support for this protocol, do not expect a timely fix.
+* Snell v4 client can connect to a Snell v5 server, but it does not implement the Snell v5 QUIC Proxy Mode.
 
 ## ShadowsocksR
 
@@ -398,21 +411,22 @@ Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport
   * **Pinned certificate public key SHA-256**: The more common "certificate public key SHA-256 fingerprint" format (Base64 encoding), similar to SPKI pinning. The value of this field can be obtained by `openssl x509 -in <cert.pem> -pubkey -noout | openssl dgst -sha256 -binary | openssl enc -base64`.
   * **Pinned certificate chain SHA-256**: A private format (Base64 encoding) of certificate chain fingerprint invented by V2Ray. The value of this field can be obtained by `v2ray tls certChainHash --cert <cert.pem>`.
   * If the certificate itself is untrusted or invalid, they needs to be used together with "skip certificate verification". When using "pinned certificate/certificate public key/certificate chain SHA-256", even if a user does not enable "skip certificate verification", some proxy software will still in fact disables (the regular) certificate verification for them <sup>[[1]](https://github.com/MetaCubeX/mihomo/blob/e26714a181ac0e2fa803453c0a8e9a9ce94e31cb/component/ca/config.go#L116) [[2]](https://github.com/SagerNet/sing-box/blob/fea6299fa79f19ccdf2b761069c1ae6032c32b12/common/tls/std_client.go#L141) [[3]](https://github.com/XTLS/Xray-core/blob/6e3322d219140a025285ded1114fe17a5edb74d8/transport/internet/tls/config.go#L401)</sup>, causing some users mistakenly think they can use invalid certificates without disabling the regular certificate verification. In this software, using "pinned certificate/certificate public key/certificate chain SHA-256" with "skip certificate verification" only implies skipping the regular certificate verification and comparing the hash values directly, and does not imply the absence of certificate verification measures.
-  * "Pinned certificate SHA-256" and "pinned certificate public key SHA-256" usually means pinning the leaf certificate. However, some popular proxy software changed its meaning and allows it to be used as pinning intermediate certificate or pinning root certificate. This software is not compatible with such behavior.
+  * "Pinned certificate SHA-256" and "pinned certificate public key SHA-256" usually means pinning the leaf certificate. However, some popular proxy software changed its meaning and allows it to be used as pinning intermediate certificate or pinning root certificate. ~~This software is not compatible with such behavior.~~ This software has been compatible with such behavior since 0.17.47-beta.1, but doing so is for interoperability only and please do not rely on it.
   * These options are only for the compatibility with other proxy software. Supporting these custom authentication logic with similar purpose is bad. It is only because they are not convertable, some servers are unwilling to configure them well, and one can only connect to the server insecurely without them.
 * **mTLS**: Mutual TLS. Fill in the certificate text in PEM format and the certificate private key text in PEM format. Some popular proxy software can configure the server into requiring the client to provide a certificate for mutual verification, but this in fact leads to incompatibility with the original protocol and breaks interoperability among various implementations. Supporting mTLS is only for the compatibility with other proxy software.
 * **uTLS fingerprint**: Use [uTLS](https://github.com/refraction-networking/utls) library to imitate the TLS Client Hello of some popular browsers.
-  * This helps circumvent censorship of TLS Client Hello fingerprinting, but also exposes some additional patterns because of parroting (as [*The Parrot is Dead*](https://people.cs.umass.edu/~amir/papers/parrot.pdf)). Do not use if the fingerprint of Go is not blocked, and do not rely on it as a long-term solution if you have to use it.
+  * This helps circumvent censorship of TLS Client Hello fingerprinting, but also exposes some additional patterns because of parroting (as [*The Parrot is Dead*](https://people.cs.umass.edu/~amir/papers/parrot.pdf)). Do not use if the fingerprint of Go is not blocked, and do not rely on it as a long-term solution if you have to use it. As of 2026, uTLS has frequently been found failing to mimic as the browsers. In 2026, due to the lack of maintenance, almost all uTLS fingerprints are outdated browser versions.
   * Unavailable for QUIC-based protocols.
 * **ECH Config**: Fill it with ECH Config in Base64 format to enable Encrypted Client Hello. If ECH is enabled but ECH Config is not filled, direct DNS will be used to query HTTPS record to obtain ECH Config. If obtaining ECH Config fails, connection will be terminated.
+* ServerNameToVerify: If "ServerNameToVerify" is filled, "ServerName" will be used as the SNI if applicable, and "ServerNameToVerify" will be used for certificate verification. Due to the mismatch of ServerName, the regular certificate verification will always fail, so the regular certificate verification is always skipped and a custom verification will be used instead. This option is only for matching similar options like [`name-cert-verify`](https://github.com/MetaCubeX/mihomo/commit/5677fd38088efc9cc3abe7ed54fefeeb1bea0ac4) or [`verifyPeerCertByName`](https://github.com/XTLS/Xray-core/commit/2c92339f95fe9aa493b6ae51d3b07017a44c4014) in other software.
 
 ### REALITY
 
-Yet another TLS-like [protocol](https://github.com/XTLS/REALITY) that bahaves as if it performs a TLS handshake with a legit website. Some target websites will treat this behavior as harassment.
+Yet another TLS-like [protocol](https://github.com/XTLS/REALITY) that bahaves as if it performs a TLS handshake with a legit website (commonly known as "stealing the certificate"). Some target websites will treat this behavior as DDoS.
 
 * Similar ideas and actual code like this protocol had appeared (e.g. [Cloak](https://github.com/cbeuw/Cloak), circa 2019) before the appearance of this protocol (circa 2023).
 * Because Xray hardcodes its version code into the protocol field and its servers can be configured to refuse providing services to clients that do not meet their version code requirements, this software hardcodes an Xray version code in the protocol field and the hardcoded Xray version code may cause some Xray servers refuse to provide services for you.
-* Xray REALITY server has refused the hardcoded Xray version code sent by this software by default. They claims the purpose is to block clients with characteristics flaws, but it is absurd to determine the presence of such flaws by the version code. Furthermore, so-called "characteristics flaws" does not exist in the REALITY client implementation of this software unless the user explicitly enables the "disable REALITY X25519MLKEM768" option. As a client-side user, you should demand that Xray, the root cause of this problem, resolve the problem, rather than demanding this software compromise itself to accommodate the issue. As a server-side user, you should boycott Xray and switch to a different server implementation.
+* New versions of Xray REALITY server has refused the hardcoded Xray version code sent by this software by default, causing this software unable to connect. They claims the purpose is to block clients with characteristics flaw, but it is absurd to determine the presence of such a flaw by the version code. Furthermore, **the so-called "characteristics flaw" does not exist in the REALITY client implementation of this software** unless the user explicitly enables the "disable REALITY X25519MLKEM768" option. Modifying the hardcoded version code does not help for all history versions of this software being ​blackly blocked, and can't prevent this software from being ​blackly blocked again in the future. Therefore, as a client-side user, you should demand that Xray, the root cause of this problem, resolve the problem, rather than demanding this software compromise itself to accommodate the issue; as a server-side user, you should boycott Xray and switch to a different server implementation. The characteristics flaw Xray claimed is in fact third-party software being forced to workaround the incompatibility issues caused by the X25519MLKEM768 breaking change created by Xray due to REALITY design limitation. However, Xray turned around and blamed third-party software.
 * This protocol relies on specific TLS key shares. It [has made](https://github.com/XTLS/REALITY/commit/f07c896f719a28e829cb9071d927a73ff30341e9) and will have to continuously make breaking changes to adapt for new TLS key shares. Enable "disable REALITY X25519MLKEM768" if the target website supports X25519MLKEM768 and you are using a uTLS fingerprint that supports X25519MLKEM768 and the server does not support the breaking change of REALITY X25519MLKEM768.
 * Short ID: Usually used by servers to provide differentiated treatment or even refuse to provide services for various clients.
 * uTLS fingerprint: Use uTLS library to imitate the TLS Client Hello of some popular browsers. Xray enforces uTLS for this protocol.
@@ -520,20 +534,6 @@ sing-mux operates on UDP in the form of "UDP over TCP", so it conflicts with sin
 * yamux: [Yamux](https://github.com/hashicorp/yamux) is used.
 * Padding: Pad TLS handshake to mitigate so-called "TLS in TLS" issue. You should only enable "padding" for protocols based on TLS (or REALITY). This "padding" is largely inspired by the padding mechanism from NaïveProxy.
 * Brutal: The [port](https://github.com/apernet/tcp-brutal) of Hysteria's bandwidth-robbing Brutal "congestion control" on TCP. This functionality is intentionally not supported by this software.
-
-### ShadowQUIC
-
-A QUIC-like [protocol](https://github.com/spongebob888/shadowquic/blob/main/PROTOCOL.pdf). The variant of "stealing" the TLS certificates of other websites on QUIC.
-
-[JLS](https://github.com/JimmyHuang454/JLS) is used to bahave as if it performs a QUIC handshake with a legit website. Some target websites will treat this behavior as harassment.
-
-Installing a standalone plugin is required.
-
-#### SunnyQUIC
-
-It is the "twin protocol" of ShadowQUIC. It provides an authentication mechanism at the QUIC layer instead of using JLS to authenticate.
-
-This protocol has [active detection issues](https://github.com/tuic-protocol/tuic/issues/67#issuecomment-1196862427) consistent with TUIC, which can be accurately distinguished from normal QUIC on server side.
 
 </details>
 

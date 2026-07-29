@@ -45,9 +45,11 @@ Since 0.16.16/0.17.0:
 
 #### Keys in boolean format (`key=true`, `key=false`)
 
+~~0.16.16-0.17.47-beta.1:~~
+* ~~`shadowquic`: Show ShadowQUIC settings (plugin required).~~ Since 0.17.47-beta.2, non-plugin ShadowQUIC support has been formally added and this option has been removed.
+
 Since 0.16.16/0.17.0:
 
-* `shadowquic`: Show ShadowQUIC settings (compile the plugin yourself). **This may get changed or removed at any time.**
 * `singuot`: Show sing-uot settings. **This may get changed or removed at any time.**
 * `singmux`: Show sing-mux settings. **This may get changed or removed at any time.**
 * `lookupAsExchange`: Handle A/AAAA queries in the same approach as non-A/AAAA queries. This will disable internal DNS cache mechanism as well. This is a temporarily option.
