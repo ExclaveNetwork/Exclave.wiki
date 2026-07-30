@@ -252,9 +252,9 @@ A QUIC-like [protocol](https://github.com/spongebob888/shadowquic/blob/main/PROT
 
 ## Snell
 
-[Snell Protocol](https://kb.nssurge.com/surge-knowledge-base/release-notes/snell) v4 and v6.
+Snell Protocol <sup>[[1]](https://nssurge.com/blog/snell-v6/) [[2]](https://kb.nssurge.com/surge-knowledge-base/release-notes/snell)</sup> v4 and v6.
 
-* The protocol is closed-source without specification published to the public and it is re-implemented through reverse engineering by third-party. Therefore, if there are bugs in the software's support for this protocol, do not expect a timely fix.
+* This protocol is closed-source and does not publish the specification to the public. It is re-implemented through reverse engineering by third parties. Therefore, if there are bugs in the software's support for this protocol, do not expect a timely fix.
 * Snell v4 client can connect to a Snell v5 server, but it does not implement the Snell v5 QUIC Proxy Mode.
 
 ## ShadowsocksR
