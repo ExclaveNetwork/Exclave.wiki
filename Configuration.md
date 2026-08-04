@@ -311,7 +311,7 @@ The confusing name "TCP" actually means no additional "transport" is attached. A
 
 ### KCP
 
-Also known as "mKCP". It is actually a [private protocol](https://www.v2fly.org/developer/protocols/mkcp.html) hackily modified from [KCP](https://github.com/skywind3000/kcp) and incompatible with KCP. Rob bandwidth by sending packets violently.
+Also known as "mKCP". It is actually a [private protocol](https://www.v2fly.org/developer/protocols/mkcp.html) hackily modified from [KCP](https://github.com/skywind3000/kcp) and incompatible with KCP. Rob bandwidth by [sending packets violently](https://github.com/v2fly/v2ray-core/pull/168).
 
 * If seed is specified, traffic will be obfuscated using XOR, which has been proven to be [accurately identifiable](https://github.com/v2ray/v2ray-core/issues/2530). If seed is specified, traffic will be obfuscated using the AES-128-GCM algorithm. Seed cannot be used to ensure the security of communication content.
 * "Obfuscation header type" is basically some poor quality obfuscations that are not censorship-resistant.
