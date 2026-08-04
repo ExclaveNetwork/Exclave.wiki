@@ -109,6 +109,7 @@ A UUID.
 * If `ignore_client_bandwidth` is enabled and upload speed and download speed are configured, sing-box server only allows clients using Brutal "congestion control" and rejects clients using other congestion controls. You need to configure upload speed and download speed yourself.
 * For upload and download, if upload speed or download speed is set, setting congestion control to `reno` or `bbr` does not mean New Reno or BBR will be used. Brutal will always be used if the server allows; New Reno or BBR will only be used if the server disallows Brutal.
 * OmitMaxDatagramFrameSize: Do not add `max_datagram_frame_size` parameter to QUIC Client Hello. Hysteria 2 mimics itself as HTTP/3, but it proxies UDP with QUIC s, which will add a cleartext `max_datagram_frame_size` parameter to QUIC Client Hello. The existance of this parameter or its special value may make it different from a normal quic-go QUIC Client Hello. The new versions of the official Hysteria 2 implementation modified QUIC, does not send `max_datagram_frame_size` but is still able to use QUIC datagram. This is a breaking change and does not comply with QUIC datagram specification. If the Hysteria 2 server does not support this change, UDP will be unusable.
+* Chrome parrot: Imitate the QUIC Client Hello of Chrome. Chrome always advertises `max_datagram_frame_size`, so OmitMaxDatagramFrameSize is always disabled to match Chrome's behavior. This helps circumvent censorship of QUIC Client Hello fingerprinting, but also exposes some additional patterns because of parroting (as [*The Parrot is Dead*](https://people.cs.umass.edu/~amir/papers/parrot.pdf)). Do not use if the fingerprint of quic-go is not blocked, and do not rely on it as a long-term solution if you have to use it.
 
 ### Obfuscation
 
@@ -395,6 +396,7 @@ Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport
 
 * For upload and download, if upload speed or download speed is set, it uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control (unless the server disallows). Do not set upload speed and download speed to use Reno congestion control (quic-go bundled) or BBR v1 congestion control (Hysteria 2 modified version) rather than the bandwidth-robbing Brutal "congestion control".
 * BBR v1 congestion control completely ignores packet loss mechanisms after a specific bandwidth is detected, and leads to serious fairness issues as well. This has been effectively resolved in BBR v2 and BBR v3, but the BBR version used in Hysteria 2 is BBR v1.
+* Chrome parrot: Initate the QUIC Client Hello of Chrome. This helps circumvent censorship of QUIC Client Hello fingerprinting, but also exposes some additional patterns because of parroting (as [*The Parrot is Dead*](https://people.cs.umass.edu/~amir/papers/parrot.pdf)). Do not use if the fingerprint of quic-go is not blocked, and do not rely on it as a long-term solution if you have to use it.
 
 ### TLS
 

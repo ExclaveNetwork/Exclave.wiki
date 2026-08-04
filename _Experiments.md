@@ -61,8 +61,12 @@ Since 0.17.11-beta.1:
 * `useInternalV2RayPlugin`: Always use internal v2ray-plugin implementation even if the standalone plugin has been installed.
 * `disableShadowsocksPluginConfigActivity`: When editing Shadowsocks plugin options, do not launch `ConfigActivity` of the plugin and use a text input box.
 
-自从 0.17.43：
+Since 0.17.43:
 
 * `enableProfileBackup`: Show the entry of profile backup and restore. This is a internal private format using database dumping; it offers no compatibility guarantee and should not be used for profile sharing.
+
+Since 0.17.47:
+
+* `setNavigationBarColor`: Set the theme color as the navigation bar color. On Android 7.1 or lower, the theme color is always used as the navigation bar color so this option is not applicable; on Android 15 to Android 17, this option has no effect for gesture navigation; on Android versions in the future, this option may have no effect completely.
 
 <!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->
