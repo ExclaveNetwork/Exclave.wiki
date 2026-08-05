@@ -290,7 +290,7 @@ TCP multiplexing. It is actually a private protocol named [Mux.Cool](https://www
 
 ## Transport
 
-"Transport" (a.k.a. "network", "transport protocol", "transport layer", "transport layer protocol", "underlying transport", "underlying transport protocol" and "V2Ray transport", etc.) is in fact a bunch of additional private protocols invented by V2Ray and Xray to carry other proxy protocols. They are not part of the original protocols (e.g. Trojan and Shadowsocks) and has contaminated the name and specification of other protocols.
+"Transport" (a.k.a. "network", "transport protocol", "transport layer", "transport layer protocol", "underlying transport", "underlying transport protocol" and "V2Ray transport", etc.) is in fact a bunch of additional private protocols invented by V2Ray and Xray to carry other proxy protocols. They are not part of the original protocols (e.g. Trojan and Shadowsocks) and they have contaminated the name and specification of other protocols.
 
 * These "transports" only have TCP forwarding semantics and do not have proxy semantics, and therefore need to be used with other proxy protocols. These "transports" are not applied to proxy protocols' UDP (e.g. SOCKS5 UDP and Shadowsocks UDP).
 * Not all permutations of proxy protocols and "transports" are valid.
