@@ -85,7 +85,7 @@ A UUID.
 
 * Traffic to UDP port 443 is blocked when flow is `xtls-rprx-vision`, and not blocked when flow is `xtls-rprx-vision-udp443`. `xtls-rprx-vision` in sing-box and mihomo is corresponded to `xtls-rprx-vision-udp443` in Xray.
 * Xray servers refuse to provide services for clients without XUDP enabled when flow is enabled, therefore XUDP is enforced enabled when flow is enabled.
-* If encryption is not enabled, although Xray's XTLS (Vision) can't be used together with "transport". However, sing-box accidentally and mihomo intentially support XTLS (Vision) with WS or HTTPUpgrade.
+* If encryption is not enabled, although Xray's XTLS (Vision) can't be used together with "transport". However, sing-box accidentally and mihomo intentially support XTLS (Vision) with WS or HTTPUpgrade. This software previously supported such a combination, but the support has been removed.
 * This XTLS and the "[XTLS](https://github.com/XTLS/Go)" as in `xtls-rprx-origin/direct/splice` are two different protocols, but the protocol name was not changed, causing semantic confusion. The "XTLS" as in `xtls-rprx-origin/direct/splice` has long been removed by Xray and is not supported by this software.
 
 ### User ID
@@ -432,7 +432,7 @@ Yet another TLS-like [protocol](https://github.com/XTLS/REALITY) that bahaves as
 * This protocol relies on specific TLS key shares. It [has made](https://github.com/XTLS/REALITY/commit/f07c896f719a28e829cb9071d927a73ff30341e9) and will have to continuously make breaking changes to adapt for new TLS key shares. Enable "disable REALITY X25519MLKEM768" if the target website supports X25519MLKEM768 and you are using a uTLS fingerprint that supports X25519MLKEM768 and the server does not support the breaking change of REALITY X25519MLKEM768.
 * Short ID: Usually used by servers to provide differentiated treatment or even refuse to provide services for various clients.
 * uTLS fingerprint: Use uTLS library to imitate the TLS Client Hello of some popular browsers. Xray enforces uTLS for this protocol.
-* Xray explicitly disallows using REALITY with WS or HTTPUpgrade, but sing-box does not have this restriction. No matter how, such usage is not recommended.
+* Xray explicitly disallows using REALITY with WS or HTTPUpgrade, but sing-box does not have this restriction. This software previously supported such a combination, but the support has been removed.
 
 ## Proxy chain
 
