@@ -65,7 +65,7 @@ Since 0.17.43:
 
 * `enableProfileBackup`: Show the entry of profile backup and restore. This is a internal private format using database dumping; it offers no compatibility guarantee and should not be used for profile sharing.
 
-Since 0.17.47:
+Since 0.17.47-beta.4:
 
 * `setNavigationBarColor`: Set the theme color as the navigation bar color. On Android 7.1 or lower, the theme color is always used as the navigation bar color so this option is not applicable; on Android 15 to Android 17, this option has no effect for gesture navigation; on Android versions in the future, this option may have no effect completely.
 
