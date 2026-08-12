@@ -93,7 +93,7 @@ A UUID.
 A UUID.
 
 * If a string of "[UUID v5 mapping](https://github.com/XTLS/Xray-core/issues/158)" invented by Xray is filled, this software will convert it to a UUID of version 5. This is only treated as being compatible with non-standard behavior. sing-box and mihomo are also compatible with this non-standard behavior and allow input of strings of arbitrary length.
-* New versions of Xray server do not require the seventh and eighth bytes of UUID to match, and use them for "[routing purpose](https://github.com/XTLS/Xray-core/commit/7f300dbf0c1d520cb6e03c6e88b9b727f6777fd4)". Modifying the seventh and eighth bytes of UUID may result in different treatment.
+* New versions of Xray server do not require the seventh and eighth bytes of UUID to match, and use them for "[routing purpose](https://github.com/XTLS/Xray-core/commit/7f300dbf0c1d520cb6e03c6e88b9b727f6777fd4)". Third-party server implementations likely do not exhibit this behavior.
 
 ### Encryption
 
@@ -101,15 +101,32 @@ A UUID.
 
 ## Hysteria 2
 
-[Hysteria 2 Protocol](https://v2.hysteria.network/docs/developers/Protocol/). It is more like a QUIC-based network acceleration tool rather than a proxy protocol. It uses HTTP/3 for authentication, and it uses QUIC stream to proxy TCP and QUIC datagram to proxy UDP.
+[Hysteria 2 Protocol](https://v2.hysteria.network/docs/developers/Protocol/). It uses HTTP/3 for authentication, and it uses QUIC stream to proxy TCP and QUIC datagram to proxy UDP.
 
-* For upload and download, if upload speed or download speed is set, it uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control (unless the server disallows). Do not set upload speed and download speed to use New Reno congestion control (quic-go bundled) or BBR v1 congestion control (Hysteria 2 modified version) rather than the bandwidth-robbing Brutal "congestion control".
+* For upload and download, if upload bandwidth or download bandwidth is set, it uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control (unless the server disallows). Do not set upload bandwidth and download bandwidth to use New Reno congestion control (quic-go bundled) or BBR v1 congestion control (Hysteria 2 modified version) rather than the bandwidth-robbing Brutal "congestion control".
 * BBR v1 congestion control completely ignores packet loss mechanisms after a specific bandwidth is detected, and leads to serious fairness issues as well (no matter it is configured as "conservative", "standard" or "aggressive", these vocabularies are invented by Hysteria 2 rather than BBR). This has been effectively resolved in BBR v2 and BBR v3, but the BBR used in Hysteria 2 is BBR v1.
-* If you use "userpass" authentication in the official Hysteria2 server, the "password" format is `username:password`. Username containing a colon does not work. Because of historical reason, old versions of official Hysteria2 server does not support username with Unicode uppercase letters, and new versions of official Hysteria2 server [convert username to Unicode lowercase](https://github.com/apernet/hysteria/commit/e1df8aa4e2aa0100cd46790afbbb0788e0d741f5), and non-official Hysteria implementation may not have this behavior.
-* If `ignore_client_bandwidth` is enabled and upload speed and download speed are configured, sing-box server only allows clients using Brutal "congestion control" and rejects clients using other congestion controls. You need to configure upload speed and download speed yourself.
-* For upload and download, if upload speed or download speed is set, setting congestion control to `reno` or `bbr` does not mean New Reno or BBR will be used. Brutal will always be used if the server allows; New Reno or BBR will only be used if the server disallows Brutal.
-* OmitMaxDatagramFrameSize: Do not add `max_datagram_frame_size` parameter to QUIC Client Hello. Hysteria 2 mimics itself as HTTP/3, but it proxies UDP with QUIC s, which will add a cleartext `max_datagram_frame_size` parameter to QUIC Client Hello. The existance of this parameter or its special value may make it different from a normal quic-go QUIC Client Hello. The new versions of the official Hysteria 2 implementation modified QUIC, does not send `max_datagram_frame_size` but is still able to use QUIC datagram. This is a breaking change and does not comply with QUIC datagram specification. If the Hysteria 2 server does not support this change, UDP will be unusable.
+* If you use "userpass" authentication in the official Hysteria2 server, the "password" format is `username:password`. Username containing a colon does not work. Because of historical reason, old versions of official Hysteria2 server does not support username with Unicode uppercase letters, and new versions of official Hysteria2 server [convert username to Unicode lowercase](https://github.com/apernet/hysteria/commit/e1df8aa4e2aa0100cd46790afbbb0788e0d741f5). Third-party server implementations likely do not exhibit this behavior.
+* If `ignore_client_bandwidth` is enabled and upload bandwidth and download bandwidth are configured, sing-box server only allows clients using Brutal "congestion control" and rejects clients using other congestion controls. You need to configure upload bandwidth and download bandwidth yourself.
+* OmitMaxDatagramFrameSize: Do not add `max_datagram_frame_size` parameter to QUIC Client Hello. Hysteria 2 mimics itself as HTTP/3, but it proxies UDP with QUIC datagram, which will add a cleartext `max_datagram_frame_size` parameter to QUIC Client Hello. The existance of this parameter or its special value may make it different from a normal quic-go QUIC Client Hello. The new versions of the official Hysteria 2 implementation modified QUIC, does not send `max_datagram_frame_size` but is still able to use QUIC datagram. This is a breaking change and does not comply with QUIC datagram specification. If the Hysteria 2 server does not support this change, UDP will be unusable.
 * Chrome parrot: Imitate the QUIC Client Hello of Chrome. Chrome always advertises `max_datagram_frame_size`, so OmitMaxDatagramFrameSize is always disabled to match Chrome's behavior. This helps circumvent censorship of QUIC Client Hello fingerprinting, but also exposes some additional patterns because of parroting (as [*The Parrot is Dead*](https://people.cs.umass.edu/~amir/papers/parrot.pdf)). Do not use if the fingerprint of quic-go is not blocked, and do not rely on it as a long-term solution if you have to use it.
+
+The negotiation process of congestion control and bandwidth:
+```
+For client upload (i.e. server download):
+- The server enables ignoreClientBandwidth: Client-configured BBR or Reno is used.
+- The server does not enable ignoreClientBandwidth:
+  - The client does not set upload bandwidth: Client-configured BBR or Reno is used.
+  - The client sets upload bandwidth and the server does not set download bandwidth: Brutal is used, and the client's upload bandwidth is used.
+  - The client sets upload bandwidth and the server sets download bandwidth: Brutal is used, and the lower value between the client's upload bandwidth and the server's download bandwidth is used.
+
+For server upload (i.e. client download):
+- The server enables ignoreClientBandwidth: Server-configured BBR or Reno is used.
+- The server does not enable ignoreClientBandwidth:
+  - The client does not set download bandwidth: Server-configured BBR or Reno is used.
+  - The client sets download bandwidth and the server does not set upload bandwidth: Brutal is used, and the client's download bandwidth is used.
+  - The client sets download bandwidth and the server sets upload bandwidth: Brutal is used, and the lower value between the client's download bandwidth and the server's upload bandwidth is used.
+```
+This is the negotiation process for the official and most third-party implementations of Hysteria 2 and Brutal; however, this does not mean some other Hysteria 2 and/or Brutal implementations adhere to this process.
 
 ### Obfuscation
 
@@ -290,7 +307,7 @@ TCP multiplexing. It is actually a private protocol named [Mux.Cool](https://www
 
 ## Transport
 
-"Transport" (a.k.a. "network", "transport protocol", "transport layer", "transport layer protocol", "underlying transport", "underlying transport protocol" and "V2Ray transport", etc.) is in fact a bunch of additional private protocols invented by V2Ray and Xray to carry other proxy protocols. They are not part of the original protocols (e.g. Trojan and Shadowsocks) and they have contaminated the name and specification of other protocols.
+"Transport" (a.k.a. "network", "transport protocol", "transport layer", "transport layer protocol", "underlying transport", "underlying transport protocol" and "V2Ray transport", etc.) is in fact a bunch of additional private protocols riddled with undocumented behaviors invented by V2Ray and Xray to carry other proxy protocols. They are not part of the original protocols (e.g. Trojan and Shadowsocks) and they have contaminated the name and specification of other protocols.
 
 * These "transports" only have TCP forwarding semantics and do not have proxy semantics, and therefore need to be used with other proxy protocols. These "transports" are not applied to proxy protocols' UDP (e.g. SOCKS5 UDP and Shadowsocks UDP).
 * Not all permutations of proxy protocols and "transports" are valid.
@@ -305,8 +322,7 @@ The confusing name "TCP" actually means no additional "transport" is attached. A
 
 "TCP transport" has an additional "header obfuscation" setting, which allows you to append some HTTP headers and camouflage it as HTTP, but it is not compatible with the original "TCP transport".
 
-* The format of Host and path: one per line.
-* If `Host` is not specified, `www.baidu.com` and `www.bing.com` are used ([indeed](https://github.com/v2fly/v2ray-core/blob/143b1c86ff3388289a116c57ec60ad220771c4d6/infra/conf/v4/transport_authenticators.go#L82)), but non-V2Ray/Xray may not have this behavior and you may need to explicitly set `Host` to the server address in order to connect to some servers.
+* The format of host and path: one per line. In V2ray, if host is not specified, `www.baidu.com` and `www.bing.com` will be used ([indeed](https://github.com/v2fly/v2ray-core/blob/143b1c86ff3388289a116c57ec60ad220771c4d6/infra/conf/v4/transport_authenticators.go#L82)). If multiple hosts are specified, a random one will be used. Non-V2Ray/Xray may not have this behavior or may have different default values.
 * This is called "HTTP transport" in Clash/mihomo. In sing-box, this is "HTTP transport" without TLS.
 * HTTP obfuscation can be [easily distinguished](https://github.com/v2ray/v2ray-core/issues/2537) from normal HTTP(S) services.
 
@@ -327,7 +343,7 @@ Also known as "WebSocket". It is actually a private protocol based on WebSocket.
 * If "early data header name" is empty, early data is appended to path (invented by V2Ray, not supported by Xray).
 * If "early data header name" is not empty, early data is appended to header (invented by Xray, which uses an early data header name of `Sec-WebSocket-Protocol`; V2Ray supports customize early data header name).
 * Xray uses max early data as part of path (`?ed=[number]`) rather than use a new field. This is not supported by this software and you need to remove the `?ed=[number]` part of the path and correctly fill in "max early data" and "early data header name".
-* If Host is not specified but SNI is specified, Xray uses SNI rather than server address as Host. You need to resolve this compatibility issue yourself.
+* If host is not specified but SNI is specified, Xray uses SNI rather than server address as the host. You need to resolve this compatibility issue yourself.
 * Xray ignores the ALPN set by the user and always uses `http/1.1` as the ALPN. You need to resolve this compatibility issue yourself. This protocol does not support so-called "WebSocket over HTTP/2" or "WebSocket over HTTP/3".
 * Browser forwarding: Use Android System WebView to forward WebSocket to achieve the goal of "using browser fingerprint".
   * If you use a custom config, you need to connect with a browser yourself and exclude the browser from per-app VPN.
@@ -338,7 +354,8 @@ Also known as "WebSocket". It is actually a private protocol based on WebSocket.
 
 Also known as "H2". This confusing name actually means HTTP/2.
 
-* The format of host: one per line. [`www.example.com`](https://github.com/v2fly/v2ray-core/blob/143b1c86ff3388289a116c57ec60ad220771c4d6/transport/internet/http/config.go#L13) will be used if not specified.
+* The format of host: one per line. In V2Ray, if a client does not specify the host, [`www.example.com`](https://github.com/v2fly/v2ray-core/blob/143b1c86ff3388289a116c57ec60ad220771c4d6/transport/internet/http/config.go#L13) will be used; if a client specifies multiple hosts, a random one will be used; any client hosts will be accepted if a server does not specify the host, otherwise the client host must be one of the server hosts.
+* In V2Ray, the validation of path is in fact not an exact match. A client can in fact append an arbitrary suffix to the path and the server will still accept it.
 * This is called "H2 transport" in Clash/mihomo. In sing-box, this is "HTTP transport" with TLS.
 * An "HTTP transport" that used HTTP/3 has ever existed in Xray but was later removed. This software does not support it.
 
@@ -377,6 +394,7 @@ Derived from [Tor pluggable transport "meek"](https://gitlab.torproject.org/tpo/
 
 Previously known as "[SplitHTTP](https://github.com/XTLS/Xray-core/discussions/4113)". It is designed to encapsulate uplink traffic into HTTP POST requests and encapsulate downlink traffic into stream-style HTTP GET requests. It uses packet-style uplink (`packet-up`) to abuse almost any CDN, and stream-style uplink (`stream-up` and `stream-one`) to abuse Cloudflare CDN.
 
+* The choice of HTTP/1.1, HTTP/2, or HTTP/3 is determined by a combination of factors, such as ALPN (user-specified rather than negotiated), whether TLS is enabled, and whether REALITY is enabled.
 * `stream-up` and `stream-one` will add gRPC header to mislead Cloudflare into thinking it is gRPC in order to facilitate abusing Cloudflare CDN. `stream-one` is an incompatible fork of "HTTP transport".
 * Because Xray often makes breaking changes to this protocol, if this software is not updated (or you are using an older version of this software), you may not be able to connect to a newer version of Xray server.
 * A client with Mux enabled is not accepted by an Xray XHTTP server. So do not enable Mux on client side when using this protocol.
@@ -394,7 +412,7 @@ May be a typo of [Mekya](https://github.com/v2fly/v2ray-core/pull/3120) or the o
 
 Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport". In Xray, it is referred to as "Hysteria".
 
-* For upload and download, if upload speed or download speed is set, it uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control (unless the server disallows). Do not set upload speed and download speed to use Reno congestion control (quic-go bundled) or BBR v1 congestion control (Hysteria 2 modified version) rather than the bandwidth-robbing Brutal "congestion control".
+* For upload and download, if upload bandwidth or download bandwidth is set, it uses Brutal "congestion control" to rob bandwidth in a way that does not comply with QUIC congestion control (unless the server disallows). Do not set upload bandwidth and download bandwidth to use Reno congestion control (quic-go bundled) or BBR v1 congestion control (Hysteria 2 modified version) rather than the bandwidth-robbing Brutal "congestion control".
 * BBR v1 congestion control completely ignores packet loss mechanisms after a specific bandwidth is detected, and leads to serious fairness issues as well. This has been effectively resolved in BBR v2 and BBR v3, but the BBR version used in Hysteria 2 is BBR v1.
 * Chrome parrot: Initate the QUIC Client Hello of Chrome. This helps circumvent censorship of QUIC Client Hello fingerprinting, but also exposes some additional patterns because of parroting (as [*The Parrot is Dead*](https://people.cs.umass.edu/~amir/papers/parrot.pdf)). Do not use if the fingerprint of quic-go is not blocked, and do not rely on it as a long-term solution if you have to use it.
 
