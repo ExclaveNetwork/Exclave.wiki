@@ -6,7 +6,7 @@
 
   - As a proxy rather than a VPN, it obviously only supports proxying TCP streams and UDP datagrams, and does not support proxying TCP handshakes, other transport layer protocols (e.g. SCTP) or network layer protocols (e.g. ICMP).
 
-  - ICMP echo replies and ICMPv6 echo replies are forged. This behavior is from the gVisor stack and was extended to the "system" stack. Enable "discard ICMP" to discard ICMP and ICMPv6 if you don't like this behavior.
+  - ICMP echo replies and ICMPv6 echo replies are forged. Enable "discard ICMP" to discard ICMP and ICMPv6 if you don't like this behavior.
 
 - Proxy only: Only launch the proxy instance and do not take over the traffic.
 
@@ -48,15 +48,15 @@ App traffic statistics only applies to TUN under VPN mode. Many "Android" device
 
 ### Root CA provider
 
-- System: Use system Root CA store. Read CA files in `/system/etc/security/cacerts` only. This is consistent with the behavior on Android of most TLS libraries. However, this is in fact a [bug](https://github.com/golang/go/issues/71258) of Go, not the expected behavior.
+- System: Use system Root CA store. The actual behavior is to parse and trust all the system certificate files in `/system/etc/security/cacerts` only. This is in fact a [bug](https://github.com/golang/go/issues/71258) of Go, not the expected behavior.
 
 - Mozilla: Use the Root CA store provided by Mozilla<sup>[[1]](https://www.ccadb.org/resources) [[2]](https://ccadb.my.salesforce-sites.com/mozilla/IncludedRootsPEMTxt?TrustBitsInclude=Websites)</sup>. It is useful for some devices which lack system updates and are unable to update Root CA store.
 
-- System and user: Until Go fixes the [bug](https://github.com/golang/go/issues/71258), correct its behavior of reading certificate store. If Go eventually fixes this, this option will get removed.
+- System and user: Use Java API (`java.security.KeyStore.getInstance("AndroidCAStore")`, since 0.17.52) or manual file parsing (prior to 0.17.52) to obtain the system Root CA store. The approximate behavior is as follows:
 
-  - Prefer system certificates in `/apex/com.android.conscrypt/cacerts` (path since Android 14), and fallback to `/system/etc/security/cacerts`
-  - Trust user-installed certificates in `/data/misc/user/[user id]/cacerts-added`
-  - Do not trust user-disabled system certificates in `/data/misc/user/[user id]/cacerts-removed`
+  - Trust system certificates in `/apex/com.android.conscrypt/cacerts` (Android 14 or later) or `/system/etc/security/cacerts` (Android 13 or earlier);
+  - Trust user-installed certificates in `/data/misc/user/[user id]/cacerts-added`;
+  - Do not trust user-disabled system certificates in `/data/misc/user/[user id]/cacerts-removed`.
 
 - Custom: Place a custom `root_store.certs` file (in PEM format) in `Android/data/[package name]/files` or import it as a route asset to use a custom root store.
 
