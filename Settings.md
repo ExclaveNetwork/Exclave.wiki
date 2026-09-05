@@ -309,8 +309,4 @@ and use `getPackagesHoldingPermissions` to query packages with the "have full ne
 
 The output result of this method may not be exactly the same as `getInstalledPackages` or `getInstalledApplications`. Do not enable if you are not experiencing the issue of being unable query installed apps.
 
-### Experimental flags
-
-[Click to view](https://github.com/ExclaveNetwork/Exclave/wiki/_Experiments)
-
 <!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->
