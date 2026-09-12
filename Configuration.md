@@ -265,7 +265,7 @@ This software has removed the support of this protocol.
 
 A QUIC-like [protocol](https://github.com/spongebob888/shadowquic/blob/main/PROTOCOL.pdf) that bahaves as if it performs a QUIC handshake with a legit website. The variant of the commonly-known "stealing the certificate" in QUIC.
 
-* [JLS](https://github.com/JimmyHuang454/JLS) is used to bahave as if it performs a QUIC handshake with a legit website. Some target websites will treat this behavior as DDoS.
+* [JLS](https://github.com/JimmyHuang454/JLS) is used to bahave as if it performs a QUIC handshake with a legit website.
 * There is no plan to implement SunnyQUIC, the "twin procotol" of ShadowQUIC. It is yet another protocol with the same [active detection issues](https://github.com/tuic-protocol/tuic/issues/67#issuecomment-1196862427) as TUIC.
 
 ## Snell
@@ -442,7 +442,7 @@ Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport
 
 ### REALITY
 
-Yet another TLS-like [protocol](https://github.com/XTLS/REALITY) that bahaves as if it performs a TLS handshake with a legit website (commonly known as "stealing the certificate"). Some target websites will treat this behavior as DDoS.
+Yet another TLS-like [protocol](https://github.com/XTLS/REALITY) that bahaves as if it performs a TLS handshake with a legit website (commonly known as "stealing the certificate"). Some target websites will treat this behavior as DoS.
 
 * Similar ideas and actual code like this protocol had appeared (e.g. [Cloak](https://github.com/cbeuw/Cloak), circa 2019) before the appearance of this protocol (circa 2023).
 * Because Xray hardcodes its version code into the protocol field and its servers can be configured to refuse providing services to clients that do not meet their version code requirements, this software hardcodes an Xray version code in the protocol field and the hardcoded Xray version code may cause some Xray servers refuse to provide services for you.

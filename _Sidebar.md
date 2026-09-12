@@ -4,7 +4,7 @@
 * [Group](https://github.com/ExclaveNetwork/Exclave/wiki/Group)
 * [Route](https://github.com/ExclaveNetwork/Exclave/wiki/Route)
 * [Settings](https://github.com/ExclaveNetwork/Exclave/wiki/Settings)
-* [Experiments](https://github.com/ExclaveNetwork/Exclave/wiki/Settings/Experiments)
+* [Experiments](https://github.com/ExclaveNetwork/Exclave/wiki/Experiments)
 
 [主页](https://github.com/ExclaveNetwork/Exclave/wiki)
 ---
