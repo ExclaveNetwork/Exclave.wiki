@@ -12,7 +12,7 @@
 
 ### Stream ciphers
 
-Some standard and non-standard but de facto popular [stream ciphers](https://shadowsocks.org/doc/stream.html) are supported. [One-time authentication](https://web.archive.org/web/20160121075803/http://shadowsocks.org/en/spec/one-time-auth.html) (OTA) is not supported.
+Some [stream ciphers](https://shadowsocks.org/doc/stream.html) are supported. [One-time authentication](https://web.archive.org/web/20160121075803/http://shadowsocks.org/en/spec/one-time-auth.html) (OTA) is not supported.
 
 * An [active detection vulnerability](https://web.archive.org/web/20160829052958/https://github.com/breakwa11/shadowsocks-rss/issues/38) was discovered in stream ciphers and developers attempted to mitigate this issue with OTA, but introduced a new [active detection vulnerability](https://web.archive.org/web/20191002190325/https://printempw.github.io/why-do-shadowsocks-deprecate-ota/). Eventually, due to the lack of integrity protection, stream ciphers were deprecated and superseded by AEAD ciphers. Stream ciphers were even later discovered that attackers can [decrypt communications without knowing the password](https://github.com/edwardzpeng/shadowsocks).
 
