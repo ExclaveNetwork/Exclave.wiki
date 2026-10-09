@@ -58,7 +58,8 @@ Some URI scheme maintainers intend to promote their own software and restrict us
 |AnyTLS|[URI 格式](https://github.com/anytls/anytls-go/blob/main/docs/uri_scheme.md)|✓|✓|
 |Juicity|[Link Format](https://github.com/juicity/juicity?tab=readme-ov-file#link-format)|✓|✓|
 |mieru|[Simple Sharing Link](https://github.com/enfein/mieru/blob/main/docs/client-install.md#simple-sharing-link)|✓|✓|
-|TrustTunnel|[TrustTunnel Deep Link Specification](https://github.com/TrustTunnel/TrustTunnel/blob/8856e7ba83ae0c9faace78aaf9a95b1b291cd3ed/DEEP_LINK.md)|✓|✓|
+|TrustTunnel|[TrustTunnel Deep Link Specification](https://github.com/TrustTunnel/TrustTunnel/blob/3470404b7fca8187772b57c6641a0c571e0c165f/DEEP_LINK.md)|✓|✓|
+|ShadowQUIC|[Shadowquic 的节点分享格式](https://github.com/RealBikiniBottom/QuicProxy/discussions/2)|✓|✓|
 
 #### mihomo/Clash configuration
 

@@ -199,25 +199,20 @@ Change source port and destination port regularly. It does not cause any data lo
 
 [SOCKS4](https://www.openssh.org/txt/socks4.protocol) proxy (CONNECT), [SOCKS4A](https://www.openssh.org/txt/socks4a.protocol) proxy (CONNECT) and [SOCKS5](https://datatracker.ietf.org/doc/html/rfc1928) proxy (CONNECT and UDP ASSOCIATE).
 
-* SOCKS5 supports no authentication and [username/password authentication](https://datatracker.ietf.org/doc/html/rfc1929) only. So-called GSSAPI authtication is not supported (although it is nominally a "[MUST](https://datatracker.ietf.org/doc/html/rfc1928#section-3)"). SOCKS4 and SOCKS4A support no authentication and username authentication. BIND is not supported.
-* The length of username and the length password for SOCKS5 username/password authentication needs to be [1 to 255](https://datatracker.ietf.org/doc/html/rfc1929#section-2), but many username/password authentication implementations allow empty username and/or empty password. If you need to connect to a SOCKS5 server that uses username/password authentication with empty username and empty password, please use a custom outbound configuration.
+* SOCKS5 supports no authentication and [username/password authentication](https://datatracker.ietf.org/doc/html/rfc1929). SOCKS4 and SOCKS4A support no authentication and username authentication. BIND is not supported.
 
 ## HTTP
 
 [HTTP/1.1 CONNECT](https://datatracker.ietf.org/doc/html/rfc7231#section-4.3.6) tunnel, and HTTP/1.1 CONNECT tunnel with TLS. [HTTP/2 CONNECT](https://datatracker.ietf.org/doc/html/rfc9113#section-8.5) tunnel will be used if TLS is enabled and ALPN negotiates `h2`.
 
-* ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
-* A typical HTTP/2 CONNECT tunnel server is [Caddy](https://github.com/caddyserver/caddy) with [forwardproxy plugin](https://github.com/caddyserver/forwardproxy).
+* ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. Since Version 0.17.58, proxying UDP through [CONNECT-UDP](https://datatracker.ietf.org/doc/html/rfc9298) is supported (the Capsule Protocol is used).
 * V2Ray and Xray (as a HTTP CONNECT tunnel server) don't support HTTP/2, but includes ALPN `h2` in negotiation, causing clients fail to connect when ALPN `h2` is negotiated. Set the ALPN of client to `http/1.1` to avoid this.
-* Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
 
 ## HTTP/3
 
 [HTTP/3 CONNECT](https://datatracker.ietf.org/doc/html/rfc9114#section-4.4) tunnel.
 
-* ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. [Proxying UDP](https://datatracker.ietf.org/doc/html/rfc9298) is not supported.
-* A typical HTTP/3 CONNECT tunnel server is [Caddy](https://github.com/caddyserver/caddy) with [forwardproxy plugin](https://github.com/caddyserver/forwardproxy).
-* Known issue: There is no distinction between "basic authentication not enabled" and "basic authentication enabled with empty username and empty password". If you need to connect to an HTTP/3 server that uses basic authentication with empty username and empty password being, please use a custom outbound configuration.
+* ['Basic' authentication](https://datatracker.ietf.org/doc/html/rfc7617) is supported. Since Version 0.17.58, proxying UDP through [CONNECT-UDP](https://datatracker.ietf.org/doc/html/rfc9298) is supported (HTTP Datagrams will be used if the server supports HTTP Datagrams, otherwise the Capsule Protocol will be used).
 
 ### TrustTunnel
 
@@ -231,15 +226,14 @@ Change source port and destination port regularly. It does not cause any data lo
 [SSH-2 dynamic port forwarding](https://datatracker.ietf.org/doc/html/rfc4254#section-7.2). password authentication and public key authentication are supported.
 
 * This protocol does not support proxying UDP traffic. Those SSH forks with private UDP protocol support and without changing the name are not part of SSH.
-* The private key for the authentication type "public key" is in PEM format or OpenSSH format.
-* The format of public key: one per line. Example:
+* The private key of public key authentication is in PEM format or OpenSSH format.
+* The format of host key: one per line. Example:
   ```
   ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
   ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk=
   ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=
   ```
 * Keepalive interval: Keepalive a private extension invented by OpenSSH (keepalive@openssh.com), but it has been widely adapted. SSH servers without the support of this extension may report errors.
-* Known issues: There is no distinction between "no authentication" and "password authentication with empty password", and there is no distinction between "no private key passphrase" and "empty private key passphrase". If you need to connect to such SSH servers, please use a custom outbound configuration.
 
 ## WireGuard
 
@@ -423,7 +417,7 @@ Also known as "hy2". Use part of Hysteria 2 and its QUIC library as a "transport
 * **ALPN**: Application Layer Protocol Negotiation. Format: one per line.
   * V2Ray's default ALPN behavior (if ALPN is not specified or is an empty array) is chaotic, you may need to set the appropriate ALPN.
 * **Skip certificate verification**: Known as "allow insecure" in V2Ray. Enabling this option without deploying other security measures leads to the success of man-in-the-middle attacks. **Do NOT enable unless you know what you are doing.**
-* **Certificate**: Fill in the fullchain certificate text in PEM format. Do not use system root certificate list and only trust the specified certificate.
+* **Certificate**: Fill in the CA certificate text in PEM format. Do not use system root certificate list and only trust the specified certificate.
 * **Pinned certificate/certificate public key/certificate chain SHA256**:
   * If used without "skip certificate verification", the certificate hash value will be verified in addition to the regular certificate verification.
   * If used with "skip certificate verification", the regular certificate verification will be skipped, and the certificate hash values will be verified.
@@ -446,10 +440,11 @@ Yet another TLS-like [protocol](https://github.com/XTLS/REALITY) that bahaves as
 
 * Similar ideas and actual code like this protocol had appeared (e.g. [Cloak](https://github.com/cbeuw/Cloak), circa 2019) before the appearance of this protocol (circa 2023).
 * Because Xray hardcodes its version code into the protocol field and its servers can be configured to refuse providing services to clients that do not meet their version code requirements, this software hardcodes an Xray version code in the protocol field and the hardcoded Xray version code may cause some Xray servers refuse to provide services for you.
-* New versions of Xray REALITY server has refused the hardcoded Xray version code sent by this software by default, causing this software unable to connect. They claims the purpose is to block clients with characteristics flaw, but it is absurd to determine the presence of such a flaw by the version code. Furthermore, **the so-called "characteristics flaw" does not exist in the REALITY client implementation of this software** unless the user explicitly enables the "disable REALITY X25519MLKEM768" option. Modifying the hardcoded version code does not help for all history versions of this software being ​blackly blocked, and can't prevent this software from being ​blackly blocked again in the future. Therefore, as a client-side user, you should demand that Xray, the root cause of this problem, resolve the problem, rather than demanding this software compromise itself to accommodate the issue; as a server-side user, you should boycott Xray and switch to a different server implementation. The characteristics flaw Xray claimed is in fact third-party software being forced to workaround the incompatibility issues caused by the X25519MLKEM768 breaking change created by Xray due to REALITY design limitation. However, Xray turned around and blamed third-party software.
+* Some versions of Xray REALITY server refuse the hardcoded Xray version code sent by this software by default, causing this software unable to connect. They claims the purpose is to block clients with characteristics flaw, but it is absurd to determine the presence of such a flaw by the version code. Furthermore, **the so-called "characteristics flaw" does not exist in the REALITY client implementation of this software** unless the user explicitly enables the "disable REALITY X25519MLKEM768" option. Modifying the hardcoded version code does not help for all history versions of this software being ​blackly blocked, and can't prevent this software from being ​blackly blocked again in the future. Therefore, as a client-side user, you should demand that Xray, the root cause of this problem, resolve the problem, rather than demanding this software compromise itself to accommodate the issue; as a server-side user, you should boycott Xray and switch to a different server implementation. The "characteristics flaw" Xray claimed is in fact third-party software being forced to workaround the incompatibility issues caused by the X25519MLKEM768 breaking change created by Xray due to REALITY design limitation. However, Xray turned around and blamed third-party software.
+* Some versions of Xray REALITY server refuse key share without X25519MLKEM768 and key share with X25519 before X25519MLKEM768, causing many uTLS fingerprints in software unable to connect. Therefore, as a client-side user, you should demand that Xray, the root cause of this problem, resolve the problem, rather than demanding this software compromise itself to accommodate the issue; as a server-side user, you should boycott Xray and switch to a different server implementation.
 * This protocol relies on specific TLS key shares. It [has made](https://github.com/XTLS/REALITY/commit/f07c896f719a28e829cb9071d927a73ff30341e9) and will have to continuously make breaking changes to adapt for new TLS key shares. Enable "disable REALITY X25519MLKEM768" if the target website supports X25519MLKEM768 and you are using a uTLS fingerprint that supports X25519MLKEM768 and the server does not support the breaking change of REALITY X25519MLKEM768.
 * Short ID: Usually used by servers to provide differentiated treatment or even refuse to provide services for various clients.
-* uTLS fingerprint: Use uTLS library to imitate the TLS Client Hello of some popular browsers. Xray enforces uTLS for this protocol.
+* uTLS fingerprint: Use uTLS library to imitate the TLS Client Hello of some popular browsers. Since Version 0.17.58, this software does not use REALITY implemented based on uTLS by default and uses REALITY implementation forked from Go standard library TLS by default.
 * Xray explicitly disallows using REALITY with WS or HTTPUpgrade, but sing-box does not have this restriction. This software previously supported such a combination, but the support has been removed.
 
 ## Proxy chain
