@@ -357,7 +357,7 @@ Also known as "H2". This confusing name actually means HTTP/2.
 
 It is actually a private protocol based on QUIC.
 
-* If ALPN is not specified, `h2`, `http/1.1` are used as the ALPN ([indeed](https://github.com/v2fly/v2ray-core/blob/143b1c86ff3388289a116c57ec60ad220771c4d6/transport/internet/tls/config.go#L261)). You need to explicitly set ALPN `h3` to connect to a sing-box server. Changing this behavior will cause failed ALPN negotiation with origin V2Ray.
+* ~~If ALPN is not specified, `h2`, `http/1.1` are used as the ALPN ([indeed](https://github.com/v2fly/v2ray-core/blob/143b1c86ff3388289a116c57ec60ad220771c4d6/transport/internet/tls/config.go#L261)). You need to explicitly set ALPN `h3` to connect to a sing-box server. Changing this behavior will cause failed ALPN negotiation with origin V2Ray.~~ Since 5.54.1, V2Ray has changed the default ALPN to `h3`; Since 0.17.58, this software has also changed the default ALPN to `h3`.
 * If TLS is not enabled, a self-signed certificate will be issued and TLS will be enabled with `quic.internal.v2fly.org` as the SNI, rather than exit with errors. Other implementations likely do not have such a weird behavior.
 * "QUIC encryption" is basically pointless duplicate encryption.
 * "Obfuscation header type" is basically some poor quality obfuscations that are not censorship-resistant.
