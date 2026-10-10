@@ -278,9 +278,9 @@ A fork of Shadowsocks with various obfuscation header added in early years.
 * This protocol is obsolete and not censorship-resistant at all. 
 * `tls1.2_ticket_auth` is an alias of `tls1.2_ticket_fastauth` in Clash.
 
-## Mux
+## Mux.Cool
 
-TCP multiplexing. It is actually a private protocol named [Mux.Cool](https://www.v2fly.org/developer/protocols/muxcool.html) invented by V2Ray that carries other proxy protocols, and is not part of Shadowsocks, Trojan, etc.
+TCP multiplexing. It is called "Mux" in V2Ray. It is actually a private protocol named [Mux.Cool](https://www.v2fly.org/developer/protocols/muxcool.html) invented by V2Ray that carries other proxy protocols, and is not part of Shadowsocks, Trojan, etc.
 
 * It is incompatible with and not related to other popular multiplexing protocols (e.g. sing-mux, Smux).
 * Mux.Cool operates on UDP in the form of "UDP over TCP".
