@@ -249,6 +249,7 @@ User-space [WireGuard](https://www.wireguard.com/papers/wireguard.pdf) used as a
 
 [CONNECT-IP](https://www.rfc-editor.org/info/rfc9484/) Protocol used as a proxy (TCP and UDP) rather than a VPN. It uses  HTTP Datagrams to carry IP packets. This protocol is part of the [MASQUE](https://datatracker.ietf.org/wg/masque/documents/) protocol family, and in many contexts, it is referred to directly as MASQUE.
 
+* If the option "HTTP/3" is enabled, HTTP/3 will be used. Otherwise, HTTP/2 or HTTP/1.1 will be used depending on the negotiated ALPN.
 * For HTTP/1.1 and HTTP/2, the Capsule Protocol is used; for HTTP/3，QUIC datagram will be used if available, otherwise the Capsule Protocol will be used.
 * This protocol is a VPN protocol rather than a proxy protocol. Since it requires userspace conversion from the network layer to the transport layer and then to the network layer, it is only barely working in this software, please do not complain about its poor performance.
 * This protocol did not define a standard authentication mechanism. Common authentication mechanism in use includes Basic Authentication (HTTP Authorization header) and mTLS.

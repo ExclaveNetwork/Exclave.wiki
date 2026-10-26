@@ -48,7 +48,7 @@ One per line. Because of design flaw, line break (`\n`) in SSID needs to be esca
 
 ### Routing rule based on application
 
-Let the specified routing rule only applied to specified apps. Routing rules based on application only take effect under VPN mode.
+Let the specified routing rule only applied to specified apps. On Android 10 or later, routing rules based on application only take effect under VPN mode.
 
 **Apps without the "have full network access" permission (`android.permission.internet`) are not shown.** e.g. Gemini (`com.google.android.apps.bard`) does not declare Internet permission and it connects to the Internet through the app named "Google" (`com.google.android.googlequicksearchbox`). You should search for "Google" rather than "Gemini".
 

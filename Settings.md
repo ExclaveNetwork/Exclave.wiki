@@ -48,17 +48,21 @@ App traffic statistics only applies to TUN under VPN mode. Many "Android" device
 
 ### Root CA provider
 
-- System: Use system Root CA store. The actual behavior is to parse and trust all the system certificate files in `/system/etc/security/cacerts` only. This is in fact a [bug](https://github.com/golang/go/issues/71258) of Go, not the expected behavior.
+- Go (referred to as "system" in older versions): Follow Go's behavior. The actual behavior is to parse and trust all the system certificate files in `/system/etc/security/cacerts` only. This is in fact a [bug](https://github.com/golang/go/issues/71258) of Go, not the expected behavior.
 
-- Mozilla: Use the Root CA store provided by Mozilla<sup>[[1]](https://www.ccadb.org/resources) [[2]](https://ccadb.my.salesforce-sites.com/mozilla/IncludedRootsPEMTxt?TrustBitsInclude=Websites)</sup>. It is useful for some devices which lack system updates and are unable to update Root CA store.
+- Mozilla: Use the CA certificate store provided by Mozilla. It is useful for some devices which lack system updates and are unable to update Root CA store. The bundled certificate store file can't be updated.
 
-- System and user: Use Java API (`java.security.KeyStore.getInstance("AndroidCAStore")`, since 0.17.52) or manual file parsing (prior to 0.17.52) to obtain the system Root CA store. The approximate behavior is as follows:
+  - The bundled certificate store file was downloaded from [the cURL website](https://curl.se/docs/caextract.html). In older versions, the bundled certificate store file was download from [CCADB](https://www.ccadb.org/resources).
+
+- Android (referred to as "system and user" in older versions): Use Android Java API (since 0.17.52) or manual file parsing (prior to 0.17.52) to obtain the system CA certificate store. The approximate behavior is as follows:
 
   - Trust system certificates in `/apex/com.android.conscrypt/cacerts` (Android 14 or later) or `/system/etc/security/cacerts` (Android 13 or earlier);
   - Trust user-installed certificates in `/data/misc/user/[user id]/cacerts-added`;
   - Do not trust user-disabled system certificates in `/data/misc/user/[user id]/cacerts-removed`.
 
-- Custom: Place a custom `root_store.certs` file (in PEM format) in `Android/data/[package name]/files` or import it as a route asset to use a custom root store.
+- Custom: Place a custom `root_store.certs` file (in PEM format) in `Android/data/[package name]/files` or import it as a route asset to use a custom CA certificate store.
+
+No matter which provider is chosen, no certificate revocation check will be performed. Go does not perform any kind of certificate revocation check by design except when using platform verifier (Go does not use platform verifier on Android). However, since 1.26.10/1.27.3, Go has been [hardcoded](https://github.com/golang/go/issues/82345) to block 8 eMudhra intermediate certificates with [private key leaked](https://emudhra.we-have-a-problem.com/).
 
 ### IPv6 route
 
@@ -285,7 +289,7 @@ This does not mean that traffic from other devices will **unconsciously** go thr
 Interrupting reused-connections when network changes
 
 Interrupt existing connections when network changes (such as switching between Wi-Fi access points or switching between cellular data and Wi-Fi) to mitigate issues caused by connection-reuse or multiplexing that improperly utilizes obsolete connections. This option only applies to the following connection-reuse or multiplexing protocols (excluding protocols implemented via plugins):
-- HTTP/2, HTTP/3, SSH, WireGuard, AnyTLS, Hysteria 2, TUIC, Juicity, mieru
+- HTTP/2, HTTP/3, SSH, WireGuard, AnyTLS, Hysteria 2, TUIC, Juicity, mieru, TrustTunnel, Snell (when connection reuse enabled), MASQUE
 - Protocols with the following "transport": HTTP (also known as H2), gRPC, QUIC, Hysteria 2, XHTTP (only when using HTTP/2 or HTTP/3)
 - Protocols with Mux.Cool or sing-mux enabled
 - UDP DNS, DNS over HTTPS, DNS over HTTP/3, DNS over QUIC
