@@ -2,7 +2,42 @@ In the "About" screen, long-press "Version" and a message "developer mode enable
 
 ### pprof server listening address
 
-Set the listening address for pprof HTTP service. If `127.0.0.1:6060` is set, the pprof service will start at `http://127.0.0.1:6060/debug/pprof` for troubleshooting purposes. kill and restart the app to take effect.
+Set the listening address for pprof HTTP service. If `127.0.0.1:6060` is set, the pprof service will start at `http://127.0.0.1:6060/debug/pprof` for troubleshooting purposes. Kill and restart the app to take effect.
+
+### GODEBUG
+
+Set [GODEBUG](https://go.dev/doc/godebug) environment variable for `libgojni.so`. It is set after Go runtime initialization, therefore not all GODEBUG can take effect.
+
+Format: `key1=value1,key2=value2`
+
+Example: `x509negativeserial=1,urlstrictcolons=0,multipathtcp=0,tlsmlkem=1,tlssecpmlkem=1`
+
+Kill and restart the app to take effect.
+
+Added in Version 0.17.67.
+
+### Environment variables
+
+Set environment variables for `libgojni.so`. They are set after Go runtime initialization, therefore an environment variable will not take effect if it is read during Go runtime initialization.
+
+Format:
+
+```
+key1=value1
+key2=value2
+```
+
+Example:
+
+```
+QUIC_GO_DISABLE_CLIENTHELLO_SCRAMBLING=false
+QUIC_GO_DISABLE_GSO=true
+QUIC_GO_DISABLE_ECN=true
+```
+
+Kill and restart the app to take effect.
+
+Added in Version 0.17.67.
 
 ### Experimental flags
 
@@ -15,6 +50,8 @@ key1=value1
 key2=value2
 key3=value3,value4
 ```
+
+Kill and restart the app to take effect.
 
 #### Keys in string format or integer format (`key=value`)
 

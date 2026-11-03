@@ -64,6 +64,8 @@ App traffic statistics only applies to TUN under VPN mode. Many "Android" device
 
 No matter which provider is chosen, no certificate revocation check will be performed. Go does not perform any kind of certificate revocation check by design except when using platform verifier (Go does not use platform verifier on Android). However, since 1.26.10/1.27.3, Go has been [hardcoded](https://github.com/golang/go/issues/82345) to block 8 eMudhra intermediate certificates with [private key leaked](https://emudhra.we-have-a-problem.com/).
 
+Kill and restart the app to take effect.
+
 ### IPv6 route
 
 Only set IPv4 address for VPN if disabled. Set both IPv4 address and IPv6 address for VPN if enabled.
