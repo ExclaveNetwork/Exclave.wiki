@@ -168,9 +168,9 @@ Apply TLS record fragmentation or TCP Segmentation or both to TLS Client Hello. 
 
 - Around 2023 to 2025, it was reported<sup>[[1]](https://gfw.report/publications/sp25/zh/) [[2]](https://upb-syssec.github.io/blog/2023/record-fragmentation/)</sup> exempted from SNI censorship in certain regions, but it also creates extremely obvious characteristics. Use it only if you know what you are doing.
 
-- Due to too large post-quantom key size that leads to too large TLS Client Hello, Go standard TLS library, and uTLS library, has had to apply TCP Segmentation to TLS Client Hello, but  the complete SNI is still present in the first segment.
+- Due to too large post-quantom key size that leads to too large TLS Client Hello, Go TLS and uTLS have had to apply TCP Segmentation to TLS Client Hello, but  the complete SNI is still present in the first segment.
 
-- Not TLS Client Hello fragmentation, but related to it: for the TLS variant that QUIC uses, it was [reported](https://gfw.report/publications/usenixsecurity25/en/) in 2025 that fragmenting and re-ordering QUIC Client Initial and its CRYPTO frames were exempted from SNI censorship in certain regions, although originally it is so-called "[Chaos Protection](https://quiche.googlesource.com/quiche/+/cb6b51054274cb2c939264faf34a1776e0a5bab7)" for preventing protocol ossification in Chromium quiche. The de facto standard Go QUIC library quic-go has integrated and adopted to this mechanism.
+- Not TLS Client Hello fragmentation, but related to it: for the TLS variant that QUIC uses, it was [reported](https://gfw.report/publications/usenixsecurity25/en/) in 2025 that fragmenting and re-ordering QUIC Client Initial and its CRYPTO frames were exempted from SNI censorship in certain regions, although originally it is so-called "[Chaos Protection](https://quiche.googlesource.com/quiche/+/cb6b51054274cb2c939264faf34a1776e0a5bab7)" for preventing protocol ossification. quic-go has [adopted to this mechanism](https://gfw.report/publications/usenixsecurity25/en/).
 
 - Do NOT abuse exemption mechanism if NOT backed into a corner.
 
