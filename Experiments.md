@@ -10,7 +10,7 @@ Set [GODEBUG](https://go.dev/doc/godebug) environment variable for `libgojni.so`
 
 Format: `key1=value1,key2=value2`
 
-Example: `x509negativeserial=1,urlstrictcolons=0,multipathtcp=0,tlsmlkem=1,tlssecpmlkem=1`
+Example: `x509negativeserial=1,urlstrictcolons=0,tlsmlkem=1,tlssecpmlkem=1`
 
 Kill and restart the app to take effect.
 
