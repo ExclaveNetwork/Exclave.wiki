@@ -66,6 +66,9 @@ No matter which provider is chosen, no certificate revocation check will be perf
 
 Kill and restart the app to take effect.
 
+- "Root CA provider" does not fully apply to NaïveProxy plugin. "Root CA provider" will partially take effect by setting `SSL_CERT_FILE` and `SSL_CERT_DIR` environment variables for NaïveProxy, but NaïveProxy will still trust its builtin Chrome root store.
+- "Root CA provider" does not apply to independently installed Shadowsocks plugins. Certificate trust is handled by Shadowsocks plugins themselves.
+
 ### IPv6 route
 
 Only set IPv4 address for VPN if disabled. Set both IPv4 address and IPv6 address for VPN if enabled.
