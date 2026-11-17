@@ -11,6 +11,10 @@ Because of how TUN works, domain strategy is only used for the cases of fake DNS
 
 The update source of `geoip.dat` and `geosite.dat` can be modified in "Settings". Custom route assets can be added and managed in "Route - Manage route assets".
 
+By default, https://github.com/v2fly/domain-list-community is used as the update source of `geosite.dat` and https://github.com/v2fly/geoip is used as the update source of `geoip.dat`.
+
+You may need to be aware of potential licensing and redistribution issues if you choose other update sources.
+
 ### Routing rule and DNS
 
 Domains in "proxy" rules use remote DNS and domains in "bypass" rules use direct DNS. Remote DNS is used for domains with no rules matched. V2Ray DNS module only supports domain rules, and does not match in order ([v2fly/v2ray-core#1855](https://github.com/v2fly/v2ray-core/issues/1855), [v2fly/v2ray-core#1558](https://github.com/v2fly/v2ray-core/issues/1558)). Non-domain rules will not applied to DNS.
