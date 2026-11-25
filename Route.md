@@ -58,7 +58,7 @@ Let the specified routing rule only applied to specified apps. On Android 10 or 
 
 "Routing rule based on application" is actually "routing rule based on UID". The owner of traffic from applications with the same UID (android:sharedUserId) is the same UID. Therefore, selecting one of these applications in the user interface will automatically select all others.
 
-Many "Android" devices from China [modified](https://web.archive.org/web/20231109124337/https://www.taf.org.cn/upload/AssociationStandard/TTAF%20108-2022%20%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%BA%94%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%88%97%E8%A1%A8%E6%9D%83%E9%99%90%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) the declare-only "query all packages" (`android.permission.QUERY_ALL_PACKAGES`) permission and break the normal behavior of software. You may need to manually grant the so-called "get installed apps" (or other similar names, `com.android.permission.GET_INSTALLED_APPS`) runtime permission in system settings or other locations.
+Many "Android" devices from China [hackily modified](https://web.archive.org/web/20231109124337/https://www.taf.org.cn/upload/AssociationStandard/TTAF%20108-2022%20%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%BA%94%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%88%97%E8%A1%A8%E6%9D%83%E9%99%90%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) the declare-only "query all packages" (`android.permission.QUERY_ALL_PACKAGES`) permission and break the normal behavior of software. You may need to manually grant the so-called "get installed apps" (or other similar names, `com.android.permission.GET_INSTALLED_APPS`) runtime permission in system settings or other locations.
 
 ### Use as a blocker
 
