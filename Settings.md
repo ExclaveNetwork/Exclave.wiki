@@ -44,7 +44,7 @@ Discard ICMP and ICMPv6 rather than forging ICMP echo replies and ICMPv6 echo re
 
 ### App traffic statistics
 
-App traffic statistics only applies to TUN under VPN mode. Many "Android" devices from China modified the permission of querying installed packages, you may need to manually grant it in system settings or other locations.
+App traffic statistics only applies to TUN under VPN mode. Many "Android" devices from China hackily modified the permission of querying installed packages, you may need to manually grant it in system settings or other locations.
 
 ### Root CA provider
 
@@ -79,7 +79,7 @@ Exclude selected applications from VPN or include selected applications in VPN.
 
 In "proxy" mode, only the traffic from selected applications are proceed by VPN. In "bypass" mode, all traffic except for those from selected applications are proceed by VPN.
 
-- Many "Android" devices from China [modified](https://web.archive.org/web/20231109124337/https://www.taf.org.cn/upload/AssociationStandard/TTAF%20108-2022%20%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%BA%94%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%88%97%E8%A1%A8%E6%9D%83%E9%99%90%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) the declare-only "query all packages" (`android.permission.QUERY_ALL_PACKAGES`) permission and break the normal behavior of software. You may need to manually grant the so-called "get installed apps" (or other similar names, `com.android.permission.GET_INSTALLED_APPS`) runtime permission in system settings or other locations.
+- Many "Android" devices from China [hackily modified](https://web.archive.org/web/20231109124337/https://www.taf.org.cn/upload/AssociationStandard/TTAF%20108-2022%20%E7%A7%BB%E5%8A%A8%E7%BB%88%E7%AB%AF%E5%BA%94%E7%94%A8%E8%BD%AF%E4%BB%B6%E5%88%97%E8%A1%A8%E6%9D%83%E9%99%90%E5%AE%9E%E6%96%BD%E6%8C%87%E5%8D%97.pdf) the declare-only "query all packages" (`android.permission.QUERY_ALL_PACKAGES`) permission and break the normal behavior of software. You may need to manually grant the so-called "get installed apps" (or other similar names, `com.android.permission.GET_INSTALLED_APPS`) runtime permission in system settings or other locations.
 
 - Applications without the "have full network access" permission (`android.permission.internet`) are not shown. e.g. Gemini (com.google.android.apps.bard) does not have Internet permission and it connects to the Internet through the app named "Google" (com.google.android.googlequicksearchbox). You should search for "Google" rather than "Gemini".
 
