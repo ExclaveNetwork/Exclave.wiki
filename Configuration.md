@@ -293,20 +293,25 @@ TCP multiplexing. It is called "Mux" in V2Ray. It is actually a private protocol
 
 * It is incompatible with and not related to other popular multiplexing protocols (e.g. sing-mux, Smux).
 * Mux.Cool operates on UDP in the form of "UDP over TCP".
-* This protocol uses the domain name [`v1.mux.cool`](https://github.com/v2fly/v2ray-core/blob/1cf24f44b4f984a98616bf037a4555fc595cbb80/common/mux/client.go#L189) as the magic address. `mux.cool` is an existing real domain name rather than a reserved one. While it appears to be controlled by V2Fly members and not used, this will not always be true and could cause issues if it is actually used in the future.
-* What's worse, this protocol was forked by Xray and became part of XUDP and became mandatory in XTLS, while the magic address remains unchanged.
+* Mux.Cool operates via a magic address (domain name [`v1.mux.cool`](https://github.com/v2fly/v2ray-core/blob/1cf24f44b4f984a98616bf037a4555fc595cbb80/common/mux/client.go#L189)) for protocols other than VMess and VLESS; for VMess and VLESS, dedicated fields are used (however, the magic address is used for internal communication and cannot be used as destination address). `mux.cool` is an existing real domain name rather than a reserved one. While it appears to be controlled by V2Fly members and not used, this will not always be true and could cause issues if it is actually used in the future.
+* What's worse, this protocol was forked by Xray and became part of XUDP and became mandatory in XTLS, and the magic address remains unchanged.
 
 ## PacketEncoding
 
-* Due to protocol design flaw, for VMess, VLESS and Mux.Cool, only the first packet of a UDP socket can carry the destination address because of design flaw. Some sub-protocols (i.e. "XUDP" and "Packet") that use magic address and are not forward-compatible are needed to carry the destination address in each and every packets correctly. These sub-protocols are not part of the original protocols.
+* Due to protocol design flaw, for VMess, VLESS and Mux.Cool, only the first packet of a UDP socket can carry the destination address because of design flaw. Some sub-protocols (i.e. "XUDP" and "Packet") that are not forward-compatible are needed to carry the destination address in each and every packets correctly. These sub-protocols are not part of the original protocols.
   * Other correctly-designed protocols (e.g. Shadowsocks, Trojan, SOCKS, etc.) do not have this protocol design flaw and do not need "packetEncoding".
+
 * Due to infrastructure design flaw, even correctly-designed protocols are also affected by the above issue in V2Ray and Xray.
   * V2Ray internally optionally applies "packetEncoding" to these protocols to "solve" this infrastructure design flaw, and makes domain-based or IP-based or port-based routing rules ineffective for traffic with "packetEncoding" enabled.
   * This software “solves” this infrastructure design flaw by using an approach similar to of Xray rather than use the approach of V2Ray, thus "packetEncoding" setting does not exist in such protocols.
+
 * **XUDP**: [Seen in Xray](https://github.com/XTLS/Xray-core/discussions/252).
   * ["Global ID" and "UoT Migration"](https://github.com/XTLS/Xray-core/commit/be23d5d3b741268ef86f27dfcb06389e97447e87) is not supported.
+  * Magic address `v1.mux.cool` is used for internal communication, and therefore the magic address can'e be used as destination address.
   * Xray enforces XUDP in many ways, so some software uses XUDP for VLESS-related protocols, even if not explicitly set.
+
 * **Packet (PacketAddr)**: [Seen in V2Ray](https://github.com/v2fly/v2ray-core/pull/1507).
+  * Magic address `sp.packet-addr.v2fly.arpa` is used.
   * The destination address only supports IPv4 and IPv6. It is impossible to use domain name as the destination address without extending the current sub-protocol. This software does not apply this sub-protocol when the destination address of UDP is a domain name.
 
 ## Transport
