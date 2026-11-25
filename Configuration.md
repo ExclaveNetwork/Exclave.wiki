@@ -305,13 +305,12 @@ TCP multiplexing. It is called "Mux" in V2Ray. It is actually a private protocol
   * V2Ray internally optionally applies "packetEncoding" to these protocols to "solve" this infrastructure design flaw, and makes domain-based or IP-based or port-based routing rules ineffective for traffic with "packetEncoding" enabled.
   * This software “solves” this infrastructure design flaw by using an approach similar to of Xray rather than use the approach of V2Ray, thus "packetEncoding" setting does not exist in such protocols.
 
-* **XUDP**: [Seen in Xray](https://github.com/XTLS/Xray-core/discussions/252).
+* **XUDP**: [Seen in Xray](https://github.com/XTLS/Xray-core/discussions/252). It is modified from Mux.Cool.
   * ["Global ID" and "UoT Migration"](https://github.com/XTLS/Xray-core/commit/be23d5d3b741268ef86f27dfcb06389e97447e87) is not supported.
   * Magic address `v1.mux.cool` is used for internal communication, and therefore the magic address can'e be used as destination address.
   * Xray enforces XUDP in many ways, so some software uses XUDP for VLESS-related protocols, even if not explicitly set.
 
-* **Packet (PacketAddr)**: [Seen in V2Ray](https://github.com/v2fly/v2ray-core/pull/1507).
-  * Magic address `sp.packet-addr.v2fly.arpa` is used.
+* **Packet (PacketAddr)**: [Seen in V2Ray](https://github.com/v2fly/v2ray-core/pull/1507). It is a magic address protocol.
   * The destination address only supports IPv4 and IPv6. It is impossible to use domain name as the destination address without extending the current sub-protocol. This software does not apply this sub-protocol when the destination address of UDP is a domain name.
 
 ## Transport
@@ -553,7 +552,7 @@ These protocols do exist in this software but are not shown to the users by defa
 
 This is a magic address [private protocol](https://sing-box.sagernet.org/configuration/shared/udp-over-tcp/) for UDP over TCP (also known as "UoT") invented by sing-box. It is NOT part of the original protocol (i.e. Shadowsocks, Shadowsocks 2022, TUIC, SOCKS5, SOCKS4A and NaïveProxy).
 
-UDP over stream: This is the [variant](https://sing-box.sagernet.org/zh/configuration/outbound/tuic/#udp_over_stream) on QUIC of the private UDP over TCP protocol v2 from sing-box. It uses QUIC stream to proxy UDP.
+UDP over stream: This is the [variant](https://sing-box.sagernet.org/zh/configuration/outbound/tuic/#udp_over_stream) on QUIC of the private UDP over TCP protocol from sing-box. It uses QUIC stream to proxy UDP.
 
 ### sing-mux
 
