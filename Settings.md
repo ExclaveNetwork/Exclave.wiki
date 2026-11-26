@@ -68,6 +68,7 @@ Kill and restart the app to take effect.
 
 - "Root CA provider" does not fully apply to NaïveProxy plugin. "Root CA provider" will partially take effect by setting `SSL_CERT_FILE` and `SSL_CERT_DIR` environment variables for NaïveProxy, but NaïveProxy will still trust its builtin Chrome root store.
 - "Root CA provider" does not apply to independently installed Shadowsocks plugins. Certificate trust is handled by Shadowsocks plugins themselves.
+- "Root CA provider" does not apply to browser forwarder/browser dialer.
 
 ### IPv6 route
 
