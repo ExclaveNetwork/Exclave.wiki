@@ -66,10 +66,10 @@ Since 0.16.16/0.17.0:
 * `fakeDNSIPv6Pool`: fake DNS IPv6 address pool, `fc00::/18` by default
 * `fakeDNSIPv6PoolSize`: fake DNS IPv4 address pool size, `65535` by default
 
-Since 0.17.42-beta.3:
+~~0.17.42-beta.3 - 0.17.71:~~
 
-* `overrideUTLSFingerprintForTLS`: If the value is not empty, the uTLS fingerprint of all TLS profiles will be overridden; [available values](https://github.com/ExclaveNetwork/Exclave/blob/614e115ba3b308508219d6c8076442ddfa2f8aca/app/src/main/res/values/arrays.xml#L506-L551)
-* `overrideUTLSFingerprintForREALITY`: If the value is not empty, the uTLS fingerprint of all REALITY profiles will be overridden; [available values](https://github.com/ExclaveNetwork/Exclave/blob/614e115ba3b308508219d6c8076442ddfa2f8aca/app/src/main/res/values/arrays.xml#L555-L601)
+~~* `overrideUTLSFingerprintForTLS`: If the value is not empty, the uTLS fingerprint of all TLS profiles will be overridden; [available values](https://github.com/ExclaveNetwork/Exclave/blob/614e115ba3b308508219d6c8076442ddfa2f8aca/app/src/main/res/values/arrays.xml#L506-L551)~~
+~~* `overrideUTLSFingerprintForREALITY`: If the value is not empty, the uTLS fingerprint of all REALITY profiles will be overridden; [available values](https://github.com/ExclaveNetwork/Exclave/blob/614e115ba3b308508219d6c8076442ddfa2f8aca/app/src/main/res/values/arrays.xml#L555-L601)~~
 
 #### Keys in string array format or integer array format (`key=value`, `key=value1,value2`)
 
@@ -109,5 +109,9 @@ Since 0.17.43:
 Since 0.17.47-beta.4:
 
 * `setNavigationBarColor`: Set the theme color as the navigation bar color. On Android 7.1 or lower, the theme color is always used as the navigation bar color so this option is not applicable; on Android 15 to Android 17, this option has no effect for gesture navigation; on Android versions in the future, this option may have no effect completely.
+
+Since 0.17.73:
+
+* `unifiedDelay`: So-called "uniform delay". In latency test, two consecutive HTTP requests are sent over the same connection, and the lower of the two latency values ​​is taken. Not applicable to latency tests used for node selection in balancer.
 
 <!--Exclave wiki by dyhkwong is marked CC0 1.0 Universal. To view a copy of this mark, visit https://creativecommons.org/publicdomain/zero/1.0/.-->
